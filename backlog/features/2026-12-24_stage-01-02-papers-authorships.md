@@ -1,7 +1,7 @@
 ---
 id: "2026-12-24_stage-01-02-papers-authorships"
 title: "Stages 01 and 02: papers and author/editor appearances"
-status: "In Progress"
+status: "Completed"
 priority: "High"
 created: "2026-12-24"
 last_updated: "2026-12-24"
@@ -24,7 +24,7 @@ Implement `01_papers.md` (explode volume→paper from the citeproc records) and 
 
 - [x] One row per paper with `id`, `volume`, `issued` year, `container-title`, `edit`
 - [x] One row per appearance, author order preserved, editors tagged by `role`
-- [ ] Appearance count on three sample volumes matches the published pages
+- [x] Appearance count on three sample volumes matches the published pages
 - [x] Architecture test and an upstream-unchanged end-to-end check pass
 
 ## Implementation Notes
@@ -47,4 +47,4 @@ Stores are gzip JSON, not parquet, because the parquet writer rejects columns th
 
 A `type: precompute` review hook only runs on the focused row, so a year computed there reached one paper only; whole-frame computes belong in top-level `compute:`.
 
-Outstanding: compare author counts on three volumes with the published HTML pages. The counts from citeproc are v362 = 101, r16 = 355, v184 = 128 author appearances.
+Spot check against the published volume pages: v362 (22 papers, 101 authors), r16 (104, 355) and v184 (28, 128) match paper by paper, with names in order, once a name is rendered as given, prefix, family. The parquet gap is raised as lawrennd/lynguine#144. Completed.
