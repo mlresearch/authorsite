@@ -1,7 +1,7 @@
 # Jekyll-style site settings for this DODS study.
 # Referia reads `ghub` from this file and exposes the keys as constants
 # on every stage page. `referia.urls: permalink` addresses pages by YAML
-# permalink (e.g. 00_volumes.md -> /00_volumes/).
+# permalink (e.g. 00_fetch.md -> /00_fetch/).
 
 title: "PMLR author database"
 description: >

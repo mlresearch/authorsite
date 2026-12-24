@@ -40,4 +40,4 @@ Follow `tenets/dods/`: the stage reads its inputs and writes only its own output
 ### 2026-12-24
 Task created on branch `cip0001-author-database`.
 
-Completed on the work branch. Added `_config.yml`, `pytest.ini`, `local.example.yml`, `_compute/`, `_data/corpus/constants.yml`, `install_and_run.sh` and ignore rules. The two stage-presence tests in the architecture test skip until `00_volumes.md` exists. `install_and_run.sh --local` now installs lynguine with its dependencies, because `--no-deps` left python-liquid 3, which lynguine cannot import.
+Completed on the work branch. Added `_config.yml`, `pytest.ini`, `local.example.yml`, `_compute/`, `_data/corpus/constants.yml`, `install_and_run.sh` and ignore rules. The two stage-presence tests in the architecture test skip until `00_fetch.md` exists. `install_and_run.sh --local` now installs lynguine with its dependencies, because `--no-deps` left python-liquid 3, which lynguine cannot import.

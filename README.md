@@ -20,6 +20,7 @@ pip install pytest
 pytest                      # data-flow architecture tests
 referia check --root .      # validate stage configs
 referia serve --root .      # review UI
+referia run --root . --only 00_fetch --compute-profile development --candidate-path _compute/fetch.py --allow-partial --yes   # headless fetch
 ```
 
 Without `--local` the script installs referia from GitHub. Copy `local.example.yml` to `local.yml` for machine-specific settings.

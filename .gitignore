@@ -81,4 +81,5 @@ files/*
 # Runtime stores: keep constants and curated decisions only
 _data/corpus/*
 !_data/corpus/constants.yml
+!_data/corpus/volumes.yml
 !_data/corpus/decisions.yml

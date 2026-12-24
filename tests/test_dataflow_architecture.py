@@ -95,8 +95,8 @@ def _walk_compute_specs(node: Any) -> list[dict[str, Any]]:
 
 
 def test_stages_are_discovered():
-    if not (ROOT / "00_volumes.md").exists():
-        pytest.skip("scaffold only: first stage 00_volumes.md not yet written")
+    if not (ROOT / "00_fetch.md").exists():
+        pytest.skip("scaffold only: first stage 00_fetch.md not yet written")
     assert STAGES, "no NN_*.md stage configs found at the repository root"
 
 

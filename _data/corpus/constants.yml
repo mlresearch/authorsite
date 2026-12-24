@@ -3,5 +3,5 @@
 # Parameter keys must stay disjoint from these keys and across the chain.
 - index: pmlr-v1
   proceedings_index_url: https://proceedings.mlr.press/proceedings.yaml
-  files_directory: files
-  citeproc_subdirectory: citeproc
+  proceedings_snapshot: "2026-12-24"
+  n_volumes: 353
