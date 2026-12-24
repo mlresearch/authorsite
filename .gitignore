@@ -72,6 +72,8 @@ _site/
 .jekyll-cache/
 .llm_cache/
 *.parquet
+.referia-run/
+_runs/
 **/*_cache.yml.gz
 
 # Fetched upstream data (citeproc.yaml per volume); never tracked
