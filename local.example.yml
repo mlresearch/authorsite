@@ -1,0 +1,3 @@
+# Copy to local.yml (gitignored). Machine-specific settings for local runs.
+# Fetched citeproc.yaml files are written under files/citeproc/ (gitignored).
+files_directory: files

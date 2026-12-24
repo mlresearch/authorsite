@@ -1,7 +1,7 @@
 ---
 id: "2026-12-24_study-scaffold"
 title: "Set up the DODS study scaffold"
-status: "Ready"
+status: "Completed"
 priority: "High"
 created: "2026-12-24"
 last_updated: "2026-12-24"
@@ -22,10 +22,10 @@ Create the directory layout and environment a referia study needs, modelled on m
 
 ## Acceptance Criteria
 
-- [ ] Directory layout matches the example study's conventions
-- [ ] `pytest` runs (the architecture test passes trivially with no stages)
-- [ ] README says how to install and run
-- [ ] No personal data or fetched files are tracked (`files/` ignored)
+- [x] Directory layout matches the example study's conventions
+- [x] `pytest` runs (the architecture test passes trivially with no stages)
+- [x] README says how to install and run
+- [x] No personal data or fetched files are tracked (`files/` ignored)
 
 ## Implementation Notes
 
@@ -39,3 +39,5 @@ Follow `tenets/dods/`: the stage reads its inputs and writes only its own output
 
 ### 2026-12-24
 Task created on branch `cip0001-author-database`.
+
+Completed on the work branch. Added `_config.yml`, `pytest.ini`, `local.example.yml`, `_compute/`, `_data/corpus/constants.yml`, `install_and_run.sh` and ignore rules. The two stage-presence tests in the architecture test skip until `00_volumes.md` exists. `install_and_run.sh --local` now installs lynguine with its dependencies, because `--no-deps` left python-liquid 3, which lynguine cannot import.

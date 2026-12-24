@@ -57,3 +57,28 @@ docs/yaml_frontmatter_examples.md
 *.code-workspace
 *~
 __pycache__/
+
+# Study runtime (DODS scaffold, CIP-0001)
+.venv/
+.venv-test/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+local.yml
+lynguine.log
+referia-server.log
+_site/
+.jekyll-cache/
+.llm_cache/
+*.parquet
+**/*_cache.yml.gz
+
+# Fetched upstream data (citeproc.yaml per volume); never tracked
+files/*
+!files/.gitkeep
+
+# Runtime stores: keep constants and curated decisions only
+_data/corpus/*
+!_data/corpus/constants.yml
+!_data/corpus/decisions.yml

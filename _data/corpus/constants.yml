@@ -1,0 +1,7 @@
+# Frozen study facts (lynguine constants store). Not editable in the review UI.
+# Stage knobs live in each stage's parameters.yml and flow downstream via inherit.
+# Parameter keys must stay disjoint from these keys and across the chain.
+- index: pmlr-v1
+  proceedings_index_url: https://proceedings.mlr.press/proceedings.yaml
+  files_directory: files
+  citeproc_subdirectory: citeproc
