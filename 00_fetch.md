@@ -67,6 +67,7 @@ output:
     - n_records
     - fetch_note
     - local_file
+    - citeproc_file
     - fetched
     - refresh
 
@@ -93,6 +94,7 @@ viewer:
 
 execute:
   - _fetch
+  - _locate
 
 review:
   - type: precompute
@@ -100,6 +102,7 @@ review:
       - function: citeproc_presence
         field:
           - local_file
+          - citeproc_file
           - fetched
         refresh: true
         row_args:
@@ -127,8 +130,30 @@ review:
           - n_records
           - fetch_note
           - local_file
+          - citeproc_file
           - fetched
           - refresh
+        refresh: true
+        row_args:
+          volume_url: volume_url
+          citeproc_url: citeproc_url
+          root: root
+          refresh: refresh
+
+  - type: PopulateButton
+    field: _locate
+    args:
+      description: Locate
+      target: citeproc_file
+      once: true
+      once_blocked: Local copy already recorded.
+      batch: 50
+      compute:
+        function: citeproc_presence
+        field:
+          - local_file
+          - citeproc_file
+          - fetched
         refresh: true
         row_args:
           volume_url: volume_url

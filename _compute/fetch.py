@@ -64,7 +64,7 @@ def _download(url: str) -> bytes:
     "citeproc_presence",
     Spec(
         inputs={"volume_url": "str", "citeproc_url": "str", "root": "str", "refresh": "bool"},
-        outputs={"local_file": "str", "fetched": "str"},
+        outputs={"local_file": "str", "citeproc_file": "str", "fetched": "str"},
         effect="read-io",
     ),
     note="Which volume files are already on disk; no network.",
@@ -72,12 +72,16 @@ def _download(url: str) -> bytes:
 def citeproc_presence(
     volume_url: str, citeproc_url: str, root: str = "files", refresh: bool = False
 ) -> Dict[str, Any]:
-    """Return the local copy (relative to ``root``) and whether Fetch is done."""
+    """Return the local copy (relative to ``root``), its basename and whether Fetch is done.
+
+    ``citeproc_file`` is the key ``01_papers`` joins its directory read on.
+    """
     key = _volume_key(clean_str(volume_url), clean_str(citeproc_url))
     relative = f"citeproc/{key}.yaml" if key else ""
     present = bool(relative) and (Path(clean_str(root, "files")) / relative).is_file()
     return {
         "local_file": relative if present else "",
+        "citeproc_file": f"{key}.yaml" if present else "",
         "fetched": "yes" if present and not _flag(refresh) else "",
     }
 
@@ -94,6 +98,7 @@ def citeproc_presence(
             "n_records": "int",
             "fetch_note": "str",
             "local_file": "str",
+            "citeproc_file": "str",
             "fetched": "str",
             "refresh": "bool",
         },
@@ -128,6 +133,7 @@ def fetch_citeproc(
             "n_records": n_records,
             "fetch_note": note,
             "local_file": relative if keep_file else "",
+            "citeproc_file": f"{key}.yaml" if keep_file else "",
             "fetched": "yes" if keep_file else "",
             "refresh": False,
         }

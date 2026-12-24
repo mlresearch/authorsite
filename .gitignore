@@ -73,6 +73,7 @@ _site/
 .llm_cache/
 *.parquet
 .referia-run/
+_snapshots/
 _runs/
 **/*_cache.yml.gz
 
