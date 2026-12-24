@@ -1,7 +1,7 @@
 ---
 id: "2026-12-24_lynguine-nested-explode"
 title: "Check lynguine explode for nested citeproc lists"
-status: "Ready"
+status: "In Progress"
 priority: "High"
 created: "2026-12-24"
 last_updated: "2026-12-24"
@@ -38,3 +38,5 @@ Follow `tenets/dods/`: the stage reads its inputs and writes only its own output
 
 ### 2026-12-24
 Task created on branch `cip0001-author-database`.
+
+The gap is in lynguine. Explode did not handle a list of keyless mappings: it could not add a source column, a per-parent position, or a composite key. This is now raised as lynguine CIP-0035 and implemented in [lawrennd/lynguine#142](https://github.com/lawrennd/lynguine/pull/142), using `explode.source`, `explode.position` and `explode.key`. The remaining work on this task is the authorsite fixture, plus recording the answer in CIP-0001 once the PR merges.
