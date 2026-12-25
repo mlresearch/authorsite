@@ -1,0 +1,46 @@
+# Jekyll-style site settings for this DODS study.
+# Referia reads `ghub` from this file and exposes the keys as constants
+# on every stage page. `referia.urls: permalink` addresses pages by YAML
+# permalink (e.g. 00_fetch.md -> /00_fetch/).
+
+title: "PMLR author database"
+description: >
+  DODS study that builds a database of authors from every volume
+  published by the Proceedings of Machine Learning Research.
+url: https://mlresearch.github.io
+baseurl: /authorsite
+repository: mlresearch/authorsite
+github_username: mlresearch
+ghub:
+  edit: true
+  organization: mlresearch
+  repository: authorsite
+  branch: main
+referia:
+  urls: permalink
+
+markdown: kramdown
+encoding: utf-8
+future: true
+exclude:
+  - README.md
+  - local.yml
+  - local.example.yml
+  - lynguine.log
+  - referia-server.log
+  - vendor
+  - .github
+  - .bundle
+  - .jekyll-cache
+  - scripts
+  - tests
+  - pytest.ini
+  - install_and_run.sh
+  - "**/parameters.yml"
+  - _data
+  - files
+  - backlog
+  - cip
+  - requirements
+  - tenets
+  - "*.code-workspace"
