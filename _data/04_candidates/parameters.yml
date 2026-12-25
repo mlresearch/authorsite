@@ -1,0 +1,4 @@
+- index: pmlr-v1
+  min_shared_coauthors: 1
+  editor_coauthors: false
+  homonym_min_papers: 2
