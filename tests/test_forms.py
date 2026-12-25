@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from _compute.forms import FIX_OPTIONS, flagged_forms, form_fingerprint, form_id
+from _compute.forms import FIX_OPTIONS, GROUP_OPTIONS, flagged_forms, form_fingerprint, form_id
 
 
 def _call(rows, **kwargs):
@@ -47,7 +47,23 @@ def test_groups_appearances_by_form_and_lists_papers():
     assert group["examples"] == ["v1/a1", "v1/a2"]
     assert len(group["edit_urls"]) == 2
     assert group["pdf_urls"] == ["https://example.org/v1/a1.pdf", "https://example.org/v1/a2.pdf"]
-    assert group["fix_options"] == list(FIX_OPTIONS)
+    assert group["fix_options"] == list(GROUP_OPTIONS)
+    assert group["pdf_file_1"] == "v1/a1.pdf"
+    assert group["pdf_file_3"] == ""
+    person = next(i for i in out["form_items"] if i["form_id"] == "Ann|SMITH")
+    assert person["fix_options"] == list(FIX_OPTIONS)
+
+
+def test_group_form_carries_suggested_group_name():
+    out = flagged_forms(
+        papers=["a1"], paper_ids=["a1"], citeproc_files=["v1.yaml"], edits=[""], pdfs=[""],
+        givens=[""], families=["the ADNI Consortium"], prefixes=[""], suffixes=[""],
+        name_norms=["the ADNI Consortium"], name_flags=[["non_person"]],
+        group_names=["ADNI Consortium"])
+    item = out["form_items"][0]
+    assert item["suggested_group"] == "ADNI Consortium"
+    assert item["pdf_urls"] == []
+    assert "Suggested group" in item["evidence"]
 
 
 def test_ignore_flags_and_priority_order():

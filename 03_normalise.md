@@ -18,6 +18,8 @@ permalink: /03_normalise/
 # name and first initial. The raw given/family/prefix/suffix stay in
 # authorships.json.gz; this stage writes only the derived fields. name_flags
 # lists what it changed or could not resolve, for review in 07_name_forms and 09_name_review.
+# A non-person name (a consortium or team) gets no block key; it gets a
+# group_name and group_key instead, and 04_candidates clusters it as a group.
 # =============================================================================
 
 referia_config_version: 2
@@ -60,6 +62,8 @@ output:
     - name_norm
     - block_key
     - name_flags
+    - group_name
+    - group_key
 
 viewer:
   - liquid: |
@@ -94,6 +98,8 @@ compute:
       - name_norm
       - block_key
       - name_flags
+      - group_name
+      - group_key
     refresh: true
     row_args:
       given: given

@@ -80,6 +80,12 @@ output:
     - n_appearances
     - n_volumes_edited
     - papers
+    - paper_edits
+    - paper_pdfs
+    - pdf_urls
+    - pdf_file_1
+    - pdf_file_2
+    - pdf_file_3
     - coauthors
     - decision_options
     - fingerprint

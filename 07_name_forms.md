@@ -126,6 +126,7 @@ review:
           suffixes: suffix
           name_norms: name_norm
           name_flags: name_flags
+          group_names: group_name
         row_args:
           ignore_flags: ignore_flags
           example_papers: example_papers

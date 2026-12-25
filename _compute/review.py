@@ -20,6 +20,7 @@ from datetime import date
 from typing import Any, Dict, List, Sequence
 
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
+from _compute.fetch import pdf_files
 
 UNDECIDED = "undecided"
 _SAMPLE_SPACE = float(16 ** 40)
@@ -90,9 +91,16 @@ def cluster_evidence(cluster: Dict[str, Any], why: str, options: Sequence[str], 
     if cluster.get("coauthors"):
         lines += ["", "**Frequent coauthors:** " + "; ".join(cluster["coauthors"])]
     papers = list(cluster.get("papers") or [])
-    lines += ["", f"**Papers ({len(papers)}; open to check the author list):**", ""]
-    for p in papers[:max_papers]:
-        lines.append(f"- [`{p}`](https://proceedings.mlr.press/{p}.html)")
+    edits = list(cluster.get("paper_edits") or [])
+    pdfs = list(cluster.get("paper_pdfs") or [])
+    lines += ["", f"**Papers ({len(papers)}; links open in a new tab):**", ""]
+    for k, p in enumerate(papers[:max_papers]):
+        links = [f"[`{p}`](https://proceedings.mlr.press/{p}.html)"]
+        if k < len(pdfs) and pdfs[k]:
+            links.append(f"[PDF]({pdfs[k]})")
+        if k < len(edits) and edits[k]:
+            links.append(f"[edit the post]({edits[k]})")
+        lines.append("- " + " · ".join(links))
     if len(papers) > max_papers:
         lines.append(f"- … and {len(papers) - max_papers} more")
     lines += ["", "**What the decisions mean**", ""]
@@ -139,6 +147,7 @@ def review_queue(
             continue
         counts[f"{band}:{why}"] = counts.get(f"{band}:{why}", 0) + 1
         options = decision_options(cluster)
+        pdf_urls = [u for u in (cluster.get("paper_pdfs") or []) if u][:3]
         reason_text = (
             "ambiguous: fits several clusters" if band == "ambiguous"
             else (", ".join(cluster.get("reasons") or []) or "spot check")
@@ -161,6 +170,10 @@ def review_queue(
             "n_appearances": int(cluster.get("n_appearances") or 0),
             "n_volumes_edited": int(cluster.get("n_volumes_edited") or 0),
             "papers": list(cluster.get("papers") or []),
+            "paper_edits": list(cluster.get("paper_edits") or []),
+            "paper_pdfs": list(cluster.get("paper_pdfs") or []),
+            "pdf_urls": pdf_urls,
+            **pdf_files(pdf_urls),
             "coauthors": list(cluster.get("coauthors") or []),
             "decision_options": options,
             "fingerprint": evidence_fingerprint(cluster),

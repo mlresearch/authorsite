@@ -69,6 +69,10 @@ output:
     - examples
     - edit_urls
     - pdf_urls
+    - pdf_file_1
+    - pdf_file_2
+    - pdf_file_3
+    - suggested_group
     - fix_options
     - fingerprint
 

@@ -36,3 +36,5 @@ Names are corrected in the volume repositories through each paper's edit link an
 
 ### 2026-12-25
 Implemented and run on the full corpus. 150 tests pass.
+
+Consortia and PDFs added. A non-person flag now proposes a group: `03_normalise` derives `group_name` and `group_key`, `04_candidates` clusters group appearances in a `group` band apart from people, and `09_name_review` offers a `group` decision with a suggested canonical name. Every example paper now has its own PDF, proceedings and edit links (new tab). A Fetch PDFs button downloads a row's PDFs into the gitignored `files/pdf/` and shows them in collapsed viewers; the button status is written to a gitignored cache store (`_name_review_pdf_cache.yml.gz`, `_review_pdf_cache.yml.gz`), so `name_fixes.yml` and `decisions.yml` stay clean. Group pages in `10_authors` are still to be built. 155 tests pass.

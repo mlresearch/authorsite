@@ -8,6 +8,10 @@ appears, so a reviewer can open the paper and check the name against the PDF.
 The published name lives in the volume repositories (the ``edit`` link on each
 paper points to the post), so a correction is made there and the next fetch
 picks it up. Nothing here changes the stored names (CIP-0001).
+
+A form flagged ``non_person`` is a candidate group (a consortium or team).
+Its options start with ``group``: the reviewer confirms it and gives the
+canonical group name, and spellings given the same name become one group.
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ import re
 from typing import Any, Dict, List, Sequence
 
 from _compute._candidate import Spec, candidate, clean_str
+from _compute.fetch import pdf_files
 
 # Lower number = look at it sooner.
 _PRIORITY = {
@@ -45,6 +50,7 @@ def form_id(given: str, family: str, prefix: str = "", suffix: str = "") -> str:
 
 
 FIX_OPTIONS = ("undecided", "fix_at_source", "not_a_person", "leave_as_published", "defer")
+GROUP_OPTIONS = ("undecided", "group", "fix_at_source", "leave_as_published", "defer")
 
 
 def form_fingerprint(form: str, flags: Sequence[str]) -> str:
@@ -97,6 +103,10 @@ def form_evidence(item: Dict[str, Any], papers: Dict[str, Any], shown: Sequence[
     lines += ["", "**As published:** " + (", ".join(parts) or "(empty)")]
     if item["suggestion"]:
         lines += ["", f"**Normalised form that the pipeline would use:** {item['suggestion']}"]
+    if item.get("suggested_group"):
+        lines += ["", f"**Suggested group:** {item['suggested_group']}. Choose `group` to confirm it; "
+                      "leave the group name blank to accept this name, or type the canonical name "
+                      "so that other spellings join the same group."]
     lines += ["", f"**Check against the paper** ({_plural(item['n_papers'], 'paper')}, "
                   f"{_plural(item['n_appearances'], 'appearance')}):", ""]
     for key in shown:
@@ -128,6 +138,7 @@ def _volume(citeproc_file: str) -> str:
             "suffixes": "sequence",
             "name_norms": "sequence",
             "name_flags": "sequence",
+            "group_names": "sequence",
             "ignore_flags": "sequence",
             "example_papers": "int",
         },
@@ -148,15 +159,17 @@ def flagged_forms(
     suffixes: Sequence[Any],
     name_norms: Sequence[Any],
     name_flags: Sequence[Any],
+    group_names: Sequence[Any] = (),
     ignore_flags: Sequence[str] = (),
     example_papers: int = 3,
 ) -> Dict[str, Any]:
     """Return one item per published form that carries a flag not in *ignore_flags*."""
+    group_names = list(group_names) or [""] * len(papers)
     ignored = {str(f) for f in (ignore_flags or [])}
     forms: Dict[str, Dict[str, Any]] = {}
     columns = (papers, paper_ids, citeproc_files, edits, pdfs, givens, families, prefixes, suffixes,
-               name_norms, name_flags)
-    for paper, pid, cfile, edit, pdf, given, family, prefix, suffix, norm, flags in zip(*columns):
+               name_norms, name_flags, group_names)
+    for paper, pid, cfile, edit, pdf, given, family, prefix, suffix, norm, flags, group in zip(*columns):
         flags = [str(f) for f in (flags if isinstance(flags, (list, tuple)) else []) if str(f)]
         flags = [f for f in flags if _flag_kind(f) not in ignored]
         if not flags:
@@ -168,6 +181,7 @@ def flagged_forms(
             item = forms[key] = {
                 "form_id": key, "given": g, "family": f, "prefix": p, "suffix": s,
                 "name_norm": clean_str(norm), "flags": set(), "papers": {}, "n_appearances": 0,
+                "group": clean_str(group, allow_empty=True),
             }
         item["flags"].update(flags)
         item["n_appearances"] += 1
@@ -188,7 +202,9 @@ def flagged_forms(
         record = {"given": item["given"], "family": item["family"], "prefix": item["prefix"],
                   "suffix": item["suffix"], "flags": flags,
                   "suggestion": item["name_norm"] if item["name_norm"] != published else "",
+                  "suggested_group": item["group"],
                   "n_papers": len(item["papers"]), "n_appearances": item["n_appearances"]}
+        pdf_urls = [item["papers"][p][1] for p in shown if item["papers"][p][1]]
         items.append({
             "form_id": item["form_id"],
             "title": f"{published or '(empty name)'} · {', '.join(flag_kinds)}",
@@ -207,8 +223,10 @@ def flagged_forms(
             "suggestion": item["name_norm"] if item["name_norm"] != published else "",
             "examples": shown,
             "edit_urls": [item["papers"][p][0] for p in shown if item["papers"][p][0]],
-            "pdf_urls": [item["papers"][p][1] for p in shown],
-            "fix_options": list(FIX_OPTIONS),
+            "pdf_urls": pdf_urls,
+            **pdf_files(pdf_urls),
+            "suggested_group": item["group"],
+            "fix_options": list(GROUP_OPTIONS if "non_person" in flag_kinds else FIX_OPTIONS),
             "fingerprint": form_fingerprint(item["form_id"], flags),
         })
     items.sort(key=lambda i: (i["priority"], i["form_id"]))

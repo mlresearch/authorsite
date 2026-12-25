@@ -130,3 +130,30 @@ def test_unblocked_and_coverage():
     assert sum(c["n_appearances"] for c in out["clusters"]) == out["n_appearances"] == 3
     assert clusters[of["a3"]]["n_volumes_edited"] == 1
     assert out["n_clusters"] == sum(out["band_counts"].values())
+
+
+def test_group_appearances_cluster_on_group_key():
+    out = author_candidates(
+        appearances=["a1", "a2", "a3"],
+        papers=["v1:p1", "v2:p1", "v2:p2"],
+        roles=["author"] * 3,
+        given_norms=["", "", "Ann"],
+        name_norms=["the ADNI", "ADNI", "Ann Smith"],
+        block_keys=["adni|", "adni|", "smith|a"],
+        group_keys=["adni", "adni", ""],
+        group_names=["ADNI", "ADNI", ""],
+        paper_ids=["p1", "p1", "p2"],
+        citeproc_files=["v1.yaml", "v2.yaml", "v2.yaml"],
+        edits=["e1", "e2", "e3"],
+        pdfs=["https://x.org/v1/p1.pdf", "https://x.org/v2/p1.pdf", ""],
+    )
+    of = dict(zip(out["appearance_ids"], out["cluster_ids"]))
+    clusters = {c["cluster_id"]: c for c in out["clusters"]}
+    assert of["a1"] == of["a2"] == "group:adni"
+    group = clusters["group:adni"]
+    assert group["band"] == "group"
+    assert group["name"] == "ADNI"
+    assert group["papers"] == ["v1/p1", "v2/p1"]
+    assert group["paper_edits"] == ["e1", "e2"]
+    assert group["paper_pdfs"] == ["https://x.org/v1/p1.pdf", "https://x.org/v2/p1.pdf"]
+    assert clusters[of["a3"]]["band"] != "group"

@@ -1,4 +1,4 @@
-"""Candidates for stage ``00_fetch`` (access only).
+"""Access candidates: volume files for ``00_fetch`` and paper PDFs for the review stages.
 
 ``fetch_citeproc`` downloads one volume's published ``citeproc.yaml`` into
 ``files/citeproc/`` and reports provenance. It never raises for a failed
@@ -8,6 +8,11 @@ fetched is visible rather than silently missing (CIP-0001).
 ``fetched`` is ``"yes"`` when the file is on disk, the last fetch succeeded and
 the row is not marked for refresh. It is the Fetch button's target, so a
 present file greys the button and Fetch all skips it.
+
+``fetch_pdfs`` downloads the PDFs of a review row (``06_review``,
+``09_name_review``) into ``files/pdf/``, which is not committed. The rows carry
+``pdf_file_1`` ... ``pdf_file_3`` (from ``pdf_files``), the paths the viewer
+shows once the files are on disk.
 """
 
 from __future__ import annotations
@@ -155,3 +160,69 @@ def fetch_citeproc(
     target.write_bytes(raw)
     note = "" if n_records else "citeproc.yaml has no records"
     return outcome("ok" if n_records else "empty", note, raw, n_records, keep_file=True)
+
+
+def pdf_local_path(url: Any) -> str:
+    """Where a proceedings PDF is kept under ``root/pdf/``: the URL path, ``v1/x07a/x07a.pdf``.
+
+    Returns ``""`` for a missing URL or one that does not end ``.pdf``.
+    """
+    text = clean_str(url)
+    path = urlparse(text).path.strip("/") if text else ""
+    if not path.lower().endswith(".pdf") or ".." in path.split("/"):
+        return ""
+    return path
+
+
+def pdf_files(pdf_urls: Any, limit: int = 3) -> Dict[str, str]:
+    """``pdf_file_1`` ... ``pdf_file_<limit>``: local paths for the first *limit* PDF URLs."""
+    paths = [pdf_local_path(u) for u in (pdf_urls or [])]
+    paths = [p for p in paths if p][:limit]
+    return {f"pdf_file_{k + 1}": (paths[k] if k < len(paths) else "") for k in range(limit)}
+
+
+@candidate(
+    "fetch_pdfs",
+    Spec(
+        inputs={"pdf_urls": "sequence", "root": "str"},
+        outputs={"pdf_status": "str"},
+        effect="external",
+    ),
+    note=(
+        "Access only: downloads a review row's paper PDFs under root/pdf/ so the "
+        "row can show them. Files already on disk are kept. Never raises; "
+        "failures are reported in pdf_status."
+    ),
+)
+def fetch_pdfs(pdf_urls: Any = (), root: str = "files") -> Dict[str, Any]:
+    """Fetch the PDFs listed in *pdf_urls*; report how many are on disk."""
+    pdf_root = Path(clean_str(root, "files")) / "pdf"
+    have, failed = 0, []
+    urls = [clean_str(u) for u in (pdf_urls or []) if clean_str(u)]
+    for url in urls:
+        relative = pdf_local_path(url)
+        if not relative:
+            failed.append(f"not a PDF URL: {url}")
+            continue
+        target = pdf_root / relative
+        if target.is_file():
+            have += 1
+            continue
+        try:
+            raw = _download(url)
+        except urllib.error.HTTPError as err:
+            failed.append(f"HTTP {err.code} for {url}")
+            continue
+        except (urllib.error.URLError, OSError, TimeoutError) as err:
+            failed.append(f"{type(err).__name__} for {url}")
+            continue
+        if not raw.startswith(b"%PDF"):
+            failed.append(f"not a PDF: {url}")
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        have += 1
+    if not urls:
+        return {"pdf_status": "no PDF links"}
+    status = f"{have} of {len(urls)} PDFs on disk"
+    return {"pdf_status": "; ".join([status, *failed])}

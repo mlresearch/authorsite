@@ -58,3 +58,34 @@ def test_presence_reports_local_copy(tmp_path):
     fetch_citeproc(volume_url, citeproc_url, root, False)
     assert citeproc_presence(volume_url, citeproc_url, root, False)["fetched"] == "yes"
     assert citeproc_presence(volume_url, citeproc_url, root, True)["fetched"] == ""
+
+
+def test_pdf_local_path_and_files():
+    from _compute.fetch import pdf_files, pdf_local_path
+    assert pdf_local_path("https://proceedings.mlr.press/v1/x07a/x07a.pdf") == "v1/x07a/x07a.pdf"
+    assert pdf_local_path("https://proceedings.mlr.press/v1/x07a.html") == ""
+    assert pdf_local_path("https://x.org/../etc/a.pdf") == ""
+    assert pdf_local_path(None) == ""
+    files = pdf_files(["https://x.org/v1/a.pdf", "", "https://x.org/v2/b.pdf"])
+    assert files == {"pdf_file_1": "v1/a.pdf", "pdf_file_2": "v2/b.pdf", "pdf_file_3": ""}
+
+
+def test_fetch_pdfs_downloads_once_and_reports(tmp_path, monkeypatch):
+    import _compute.fetch as fetch
+    calls = []
+
+    def fake(url):
+        calls.append(url)
+        return b"%PDF-1.4 body" if url.endswith("good.pdf") else b"<html>"
+
+    monkeypatch.setattr(fetch, "_download", fake)
+    root = str(tmp_path / "files")
+    urls = ["https://x.org/v1/good.pdf", "https://x.org/v1/bad.pdf", "https://x.org/v1/page.html"]
+    out = fetch.fetch_pdfs(urls, root)
+    assert out["pdf_status"].startswith("1 of 3 PDFs on disk")
+    assert "not a PDF: https://x.org/v1/bad.pdf" in out["pdf_status"]
+    assert (tmp_path / "files" / "pdf" / "v1" / "good.pdf").read_bytes().startswith(b"%PDF")
+    again = fetch.fetch_pdfs(urls[:1], root)
+    assert again["pdf_status"] == "1 of 1 PDFs on disk"
+    assert calls.count("https://x.org/v1/good.pdf") == 1
+    assert fetch.fetch_pdfs([], root)["pdf_status"] == "no PDF links"

@@ -57,6 +57,7 @@ output:
     - decision
     - correct_given
     - correct_family
+    - group_name
     - reviewer
     - note
     - reconfirm
@@ -65,6 +66,28 @@ output:
     - basis
     - review_status
 
+cache:
+  type: yaml
+  filename: _name_review_pdf_cache.yml.gz
+  directory: _data/corpus
+  index: form_id
+  compress: gzip
+  strict_columns: false
+  columns:
+    - form_id
+    - pdf_status
+
+localpdf:
+  - field: pdf_file_1
+    directory: files/pdf
+    name: "PDF 1"
+  - field: pdf_file_2
+    directory: files/pdf
+    name: "PDF 2"
+  - field: pdf_file_3
+    directory: files/pdf
+    name: "PDF 3"
+
 viewer:
   - liquid: |
       ## Access / Assess / Address
@@ -72,12 +95,17 @@ viewer:
       **Access.** The flagged name forms selected by `07_name_forms`
       (`_data/corpus/name_queue.json.gz`), with example papers.
 
-      **Assess.** Open **Evidence** under each row for the reason it was flagged and the links to its papers, then compare the name in the PDF with
-      the published form.
+      **Assess.** Open **Evidence** under each row for the reason it was
+      flagged and the links to its papers (they open in a new tab).
+      **Fetch PDFs** downloads the example papers to `files/pdf/`, which is
+      not committed, and shows them in viewers under the row. Compare the
+      name in the PDF with the published form.
 
-      **Address.** Choose a decision, type the correct names when the form
-      needs a fix, give your handle and a note, and **Save** to
-      `_data/corpus/name_fixes.yml`. The correction itself is made in the
+      **Address.** Choose a decision. Type the correct names when the form
+      needs a fix. For a consortium or team choose `group` and give its
+      canonical name; a blank name accepts the suggested group, and
+      spellings given the same name become one group. Give your handle and
+      a note, and **Save** to `_data/corpus/name_fixes.yml`. The correction itself is made in the
       volume repository (the *edit* link opens the post).
 
 compute:
@@ -97,6 +125,19 @@ compute:
       reconfirm: reconfirm
 
 review:
+  - type: PopulateButton
+    field: _fetch_pdfs
+    args:
+      description: Fetch PDFs
+      target: pdf_status
+      compute:
+        function: fetch_pdfs
+        field:
+          - pdf_status
+        refresh: true
+        row_args:
+          pdf_urls: pdf_urls
+          root: root
   - type: Dropdown
     field: decision
     args:
@@ -110,6 +151,10 @@ review:
     field: correct_family
     args:
       description: Correct family name
+  - type: Text
+    field: group_name
+    args:
+      description: Group name (for a group decision; blank accepts the suggestion)
   - type: Text
     field: reviewer
     args:

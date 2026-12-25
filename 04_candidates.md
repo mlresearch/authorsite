@@ -18,7 +18,8 @@ permalink: /04_candidates/
 # into candidate authors. Compatible given-name forms merge on shared
 # coauthors; a form that fits exactly one group merges on name alone; a form
 # that fits several stays apart and is flagged ambiguous. Each cluster gets a
-# confidence band (high, medium, ambiguous, unblocked), its member forms, the
+# confidence band (high, medium, ambiguous, unblocked, or group for a
+# consortium clustered on its group key rather than as a person), its member forms, the
 # clusters an ambiguous form fits, its papers and its most frequent coauthors,
 # for review in 06_review. The button runs once on the first row (grain: corpus).
 # =============================================================================
@@ -139,6 +140,10 @@ review:
           given_norms: given_norm
           name_norms: name_norm
           block_keys: block_key
+          group_keys: group_key
+          group_names: group_name
+          edits: edit
+          pdfs: PDF
         row_args:
           min_shared_coauthors: min_shared_coauthors
           editor_coauthors: editor_coauthors

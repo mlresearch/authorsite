@@ -17,7 +17,8 @@ node. Forms are merged in three steps:
 Each cluster gets a confidence band: ``high`` (identical forms or coauthor
 evidence only), ``medium`` (a name-only merge, or author papers that split
 into separate coauthor communities, a possible homonym), ``ambiguous`` (a
-form that fits several groups) and ``unblocked`` (no block key). Prolific
+form that fits several groups), ``group`` (a consortium or team, clustered on
+its group key rather than blocked) and ``unblocked`` (no block key). Prolific
 authors routinely work with disjoint groups, so a coauthor split alone is
 not treated as ambiguous.
 """
@@ -32,7 +33,7 @@ from _compute._candidate import Spec, candidate, is_missing_scalar
 from _compute.normalise import _fold
 
 _TOKEN_SPLIT_RE = re.compile(r"[\s.\-]+")
-_BAND_ORDER = ("unblocked", "ambiguous", "medium", "high")
+_BAND_ORDER = ("unblocked", "group", "ambiguous", "medium", "high")
 
 
 def given_tokens(given: Any) -> Tuple[str, ...]:
@@ -116,6 +117,10 @@ def _coauthor_components(papers: Dict[str, set], min_papers: int) -> int:
             "paper_ids": "sequence",
             "citeproc_files": "sequence",
             "top_coauthors": "int",
+            "group_keys": "sequence",
+            "group_names": "sequence",
+            "edits": "sequence",
+            "pdfs": "sequence",
         },
         outputs={
             "appearance_ids": "sequence",
@@ -143,13 +148,23 @@ def author_candidates(
     paper_ids: Sequence[Any] = (),
     citeproc_files: Sequence[Any] = (),
     top_coauthors: int = 5,
+    group_keys: Sequence[Any] = (),
+    group_names: Sequence[Any] = (),
+    edits: Sequence[Any] = (),
+    pdfs: Sequence[Any] = (),
 ) -> Dict[str, Any]:
     """Return a cluster id for every appearance and one summary record per cluster.
 
     Each record lists its member given-name ``forms``, the clusters an
     ambiguous form ``fits``, its author ``papers`` as ``<volume>/<id>``
     proceedings paths (when *paper_ids* and *citeproc_files* are given) and
-    its most frequent ``coauthors``, as evidence for review.
+    its most frequent ``coauthors``, as evidence for review. When *edits* and
+    *pdfs* are given, ``paper_edits`` and ``paper_pdfs`` run parallel to
+    ``papers`` with each paper's edit link and PDF link.
+
+    Appearances with a *group_keys* entry (consortia and teams from
+    ``03_normalise``) form one ``group:<key>`` cluster per key, in band
+    ``group``, whatever their spelling; they take no part in person blocking.
     """
     appearances = [str(a) for a in appearances]
     papers = [str(p) for p in papers]
@@ -170,6 +185,21 @@ def author_candidates(
             continue
         volume = str(citeproc_files[i]).rsplit("/", 1)[-1].removesuffix(".yaml")
         paper_path.setdefault(papers[i], f"{volume}/{paper_ids[i]}")
+
+    def _column(values: Sequence[Any], name: str) -> List[str]:
+        values = ["" if is_missing_scalar(v) else str(v) for v in values]
+        if values and len(values) != n:
+            raise ValueError(f"author_candidates: {name} must match appearances")
+        return values or [""] * n
+
+    group_keys = _column(group_keys, "group_keys")
+    group_names = _column(group_names, "group_names")
+    edits = _column(edits, "edits")
+    pdfs = _column(pdfs, "pdfs")
+    paper_links: Dict[str, Tuple[str, str]] = {}
+    for i in range(n):
+        paper_links.setdefault(papers[i], (edits[i], pdfs[i]))
+    block_keys = ["" if group_keys[i] else block_keys[i] for i in range(n)]
 
     tokens = [given_tokens(g) for g in given_norms]
     family = [b.split("|", 1)[0] for b in block_keys]
@@ -259,8 +289,11 @@ def author_candidates(
         for i in rows:
             if roles[i] == "author":
                 coauthors.update(name_norms[j] for j in on_paper[(papers[i], roles[i])] if j != i)
+        ordered = sorted(author_papers, key=lambda p: paper_path.get(p, p))
         return {
-            "papers": sorted(paper_path.get(p, p) for p in author_papers),
+            "papers": [paper_path.get(p, p) for p in ordered],
+            "paper_edits": [paper_links[p][0] for p in ordered],
+            "paper_pdfs": [paper_links[p][1] for p in ordered],
             "coauthors": [name for name, _ in coauthors.most_common(top_coauthors)],
         }
 
@@ -290,8 +323,23 @@ def author_candidates(
         record.update(_evidence(rows, author_papers))
         clusters.append(record)
 
+    group_rows: Dict[str, List[int]] = defaultdict(list)
     for i in range(n):
-        if not form[i]:
+        if group_keys[i]:
+            group_rows[group_keys[i]].append(i)
+    for key, rows in group_rows.items():
+        cid = f"group:{key}"
+        for i in rows:
+            cluster_of[i] = cid
+        author_papers = {papers[i]: set() for i in rows if roles[i] == "author"}
+        record = _cluster_record(cid, rows, [], "group", ["non_person"], block_keys,
+                                 name_norms, papers, roles, author_papers)
+        record["name"] = Counter(group_names[i] for i in rows).most_common(1)[0][0]
+        record.update({"forms": [], "fits": []}, **_evidence(rows, author_papers))
+        clusters.append(record)
+
+    for i in range(n):
+        if not form[i] and not group_keys[i]:
             cid = f"unblocked:{appearances[i]}"
             cluster_of[i] = cid
             author_papers = {papers[i]: set()} if roles[i] == "author" else {}
