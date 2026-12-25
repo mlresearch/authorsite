@@ -17,7 +17,7 @@ permalink: /03_normalise/
 # booleans (family "No"), and builds a blocking key from the folded family
 # name and first initial. The raw given/family/prefix/suffix stay in
 # authorships.json.gz; this stage writes only the derived fields. name_flags
-# lists what it changed or could not resolve, for review in 06_review.
+# lists what it changed or could not resolve, for review in 07_name_forms and 09_name_review.
 # =============================================================================
 
 referia_config_version: 2
@@ -75,7 +75,7 @@ viewer:
       consortia. **Save** writes the derived fields to
       `_data/corpus/normalised.json.gz`; the published name is not changed.
 
-      **Address.** None. Flagged names are reviewed in `06_review`.
+      **Address.** None. Flagged names are reviewed in `07_name_forms` and `09_name_review`; fixes are made at source in the volume repositories.
 
   - liquid: |
       ## `{{ appearance }}` ({{ role }}, {{ year }})

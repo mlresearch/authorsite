@@ -1,0 +1,38 @@
+---
+id: "2026-12-25_stage-07-09-name-forms-review"
+title: "Stages 07-09: flagged name forms and review at source"
+status: "Completed"
+priority: "Medium"
+created: "2026-12-25"
+last_updated: "2026-12-25"
+category: "features"
+related_cips: ["0001"]
+owner: "Neil Lawrence"
+dependencies: ["2026-12-24_stage-03-normalise"]
+tags:
+- backlog
+- dods
+---
+
+# Task: Stages 07-09: flagged name forms and review at source
+
+## Description
+
+Give the reviewer a worklist of published names that carry a normalisation flag (affiliations or consortia in name fields, all-caps surnames, YAML booleans, stray quotes, parentheticals, missing given names), with a PDF link and a proceedings-page link for each example paper.
+
+## Acceptance Criteria
+
+- [x] `07_name_forms` groups flagged appearances by published form (side branch off `03_normalise`; `latex_decoded` ignored).
+- [x] `08_name_queue` explodes them to one row per form with example papers, edit links and PDF links.
+- [x] `09_name_review` records `fix_at_source`, `not_a_person`, `leave_as_published` or `defer` with the correct name, in the committed `name_fixes.yml`.
+- [x] `PDF` carried through `02_authorships` so the link matches each volume's layout.
+- [x] Tests for `flagged_forms`; architecture test passes.
+
+## Implementation Notes
+
+Names are corrected in the volume repositories through each paper's edit link and arrive on the next fetch. No stage rewrites a name. The full corpus yields 451 flagged forms.
+
+## Progress Updates
+
+### 2026-12-25
+Implemented and run on the full corpus. 150 tests pass.
