@@ -38,6 +38,7 @@ exclude:
   - install_and_run.sh
   - "**/parameters.yml"
   - _data
+  - _snapshots
   - files
   - backlog
   - cip
