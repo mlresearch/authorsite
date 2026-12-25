@@ -113,6 +113,9 @@ def _coauthor_components(papers: Dict[str, set], min_papers: int) -> int:
             "min_shared_coauthors": "int",
             "editor_coauthors": "bool",
             "homonym_min_papers": "int",
+            "paper_ids": "sequence",
+            "citeproc_files": "sequence",
+            "top_coauthors": "int",
         },
         outputs={
             "appearance_ids": "sequence",
@@ -137,8 +140,17 @@ def author_candidates(
     min_shared_coauthors: int = 1,
     editor_coauthors: bool = False,
     homonym_min_papers: int = 2,
+    paper_ids: Sequence[Any] = (),
+    citeproc_files: Sequence[Any] = (),
+    top_coauthors: int = 5,
 ) -> Dict[str, Any]:
-    """Return a cluster id for every appearance and one summary record per cluster."""
+    """Return a cluster id for every appearance and one summary record per cluster.
+
+    Each record lists its member given-name ``forms``, the clusters an
+    ambiguous form ``fits``, its author ``papers`` as ``<volume>/<id>``
+    proceedings paths (when *paper_ids* and *citeproc_files* are given) and
+    its most frequent ``coauthors``, as evidence for review.
+    """
     appearances = [str(a) for a in appearances]
     papers = [str(p) for p in papers]
     roles = [str(r) for r in roles]
@@ -148,6 +160,16 @@ def author_candidates(
     n = len(appearances)
     if not all(len(col) == n for col in (papers, roles, given_norms, name_norms, block_keys)):
         raise ValueError("author_candidates: input columns differ in length")
+    paper_ids = list(paper_ids)
+    citeproc_files = list(citeproc_files)
+    if (paper_ids or citeproc_files) and not (len(paper_ids) == len(citeproc_files) == n):
+        raise ValueError("author_candidates: paper_ids and citeproc_files must match appearances")
+    paper_path: Dict[str, str] = {}
+    for i in range(len(paper_ids)):
+        if is_missing_scalar(paper_ids[i]) or is_missing_scalar(citeproc_files[i]):
+            continue
+        volume = str(citeproc_files[i]).rsplit("/", 1)[-1].removesuffix(".yaml")
+        paper_path.setdefault(papers[i], f"{volume}/{paper_ids[i]}")
 
     tokens = [given_tokens(g) for g in given_norms]
     family = [b.split("|", 1)[0] for b in block_keys]
@@ -180,6 +202,7 @@ def author_candidates(
     uf = _UnionFind(form_rows)
     name_merged: set = set()
     multi_fit: set = set()
+    fit_targets: Dict[str, set] = {}
     for forms in block_forms.values():
         forms.sort()
         toks = {f: tokens[form_rows[f][0]] for f in forms}
@@ -214,6 +237,7 @@ def author_candidates(
         several = {g for g in groups if len(fits[g]) > 1}
         for g in several:
             multi_fit.update(groups[g])
+            fit_targets[g] = set(fits[g])
         for g in groups:
             if g in several or len(fits[g]) != 1:
                 continue
@@ -226,10 +250,23 @@ def author_candidates(
     for f in form_rows:
         members[uf.find(f)].append(f)
 
-    cluster_of = [""] * n
-    clusters: List[Dict[str, Any]] = []
     for forms in members.values():
         forms.sort(key=lambda f: _specificity(tokens[form_rows[f][0]]), reverse=True)
+    cid_of_root = {root: forms[0] for root, forms in members.items()}
+
+    def _evidence(rows: List[int], author_papers: Dict[str, set]) -> Dict[str, Any]:
+        coauthors: Counter = Counter()
+        for i in rows:
+            if roles[i] == "author":
+                coauthors.update(name_norms[j] for j in on_paper[(papers[i], roles[i])] if j != i)
+        return {
+            "papers": sorted(paper_path.get(p, p) for p in author_papers),
+            "coauthors": [name for name, _ in coauthors.most_common(top_coauthors)],
+        }
+
+    cluster_of = [""] * n
+    clusters: List[Dict[str, Any]] = []
+    for root, forms in members.items():
         cid = forms[0]
         rows = [i for f in forms for i in form_rows[f]]
         for i in rows:
@@ -246,16 +283,22 @@ def author_candidates(
         if any(f in name_merged for f in forms):
             reasons.append("name_only_merge")
         band = "ambiguous" if "fits_several" in reasons else ("medium" if reasons else "high")
-        clusters.append(_cluster_record(cid, rows, forms, band, reasons, block_keys,
-                                        name_norms, papers, roles, author_papers))
+        record = _cluster_record(cid, rows, forms, band, reasons, block_keys,
+                                 name_norms, papers, roles, author_papers)
+        record["forms"] = list(forms)
+        record["fits"] = sorted({cid_of_root[uf.find(h)] for h in fit_targets.get(root, ())})
+        record.update(_evidence(rows, author_papers))
+        clusters.append(record)
 
     for i in range(n):
         if not form[i]:
             cid = f"unblocked:{appearances[i]}"
             cluster_of[i] = cid
             author_papers = {papers[i]: set()} if roles[i] == "author" else {}
-            clusters.append(_cluster_record(cid, [i], [], "unblocked", ["empty_block_key"],
-                                            block_keys, name_norms, papers, roles, author_papers))
+            record = _cluster_record(cid, [i], [], "unblocked", ["empty_block_key"],
+                                     block_keys, name_norms, papers, roles, author_papers)
+            record.update({"forms": [], "fits": []}, **_evidence([i], author_papers))
+            clusters.append(record)
 
     clusters.sort(key=lambda c: c["cluster_id"])
     sizes = Counter(c["n_appearances"] for c in clusters)

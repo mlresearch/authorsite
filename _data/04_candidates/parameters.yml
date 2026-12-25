@@ -2,3 +2,4 @@
   min_shared_coauthors: 1
   editor_coauthors: false
   homonym_min_papers: 2
+  top_coauthors: 5

@@ -53,6 +53,27 @@ def test_initial_fitting_two_names_is_ambiguous():
     assert len({of["a1"], of["a2"], of["a3"]}) == 3
     assert clusters[of["a3"]]["band"] == "ambiguous"
     assert clusters[of["a1"]]["band"] == "high"
+    assert clusters[of["a3"]]["fits"] == ["lawrence|neil", "lawrence|nigel"]
+    assert clusters[of["a1"]]["fits"] == []
+
+
+def test_records_carry_review_evidence():
+    rows = [
+        ("a1", "v1.yaml:1", "author", "Neil D.", "Lawrence"),
+        ("a2", "v1.yaml:1", "author", "Carl", "Ek"),
+        ("a3", "v2.yaml:4", "author", "N.", "Lawrence"),
+    ]
+    cols = {k: [] for k in ("appearances", "papers", "roles", "given_norms", "name_norms", "block_keys")}
+    for app, paper, role, given, family in rows:
+        for key, value in zip(cols, (app, paper, role, given, f"{given} {family}",
+                                     f"{family.lower()}|{given[0].lower()}")):
+            cols[key].append(value)
+    out = author_candidates(**cols, paper_ids=["lawrence07a", "lawrence07a", "lawrence08b"],
+                            citeproc_files=["v1.yaml", "v1.yaml", "v2.yaml"])
+    neil = next(c for c in out["clusters"] if c["cluster_id"] == "lawrence|neil d")
+    assert neil["forms"] == ["lawrence|neil d", "lawrence|n"]
+    assert neil["papers"] == ["v1/lawrence07a", "v2/lawrence08b"]
+    assert neil["coauthors"] == ["Carl Ek"]
 
 
 def test_coauthor_evidence_merges_and_is_high():
