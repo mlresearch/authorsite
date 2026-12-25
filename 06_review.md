@@ -45,6 +45,9 @@ display:
   layout: inline_list
   list_page_size: 10
   list_paging: append
+  detail_fields:
+    - evidence
+  detail_markdown: true
 
 output:
   type: yaml
@@ -71,25 +74,11 @@ viewer:
       (`_data/corpus/review_queue.json.gz`), with their forms, the clusters
       they could join, their papers and coauthors.
 
-      **Assess.** The reviewer reads the evidence below.
+      **Assess.** Open **Evidence** under each row: why it was flagged or merged, the papers, and the links.
 
       **Address.** Choose a decision, give your handle and a note, and
       **Save** to `_data/corpus/decisions.yml`. A stale decision was made
       against older evidence: check it and tick **Reconfirm**.
-
-  - liquid: |
-      ## {{ name }} — `{{ cluster_id }}` ({{ band }}, {{ selected_by }})
-
-      - Status: **{{ review_status }}**{% if decided_on %} (decided {{ decided_on }}){% endif %}
-      - Reasons: {{ reasons | join: ", " }}
-      - Variants: {{ variants | join: "; " }}
-      - Forms: {{ forms | join: "; " }}
-      {% if fits.size > 0 %}- Could join: {{ fits | join: "; " }}
-      {% endif %}- {{ n_papers }} papers, {{ n_appearances }} appearances, {{ n_volumes_edited }} volumes edited
-      - Frequent coauthors: {{ coauthors | join: "; " }}
-      - Evidence fingerprint: `{{ fingerprint }}`
-
-      {% for p in papers limit: 20 %}[{{ p }}](https://proceedings.mlr.press/{{ p }}.html){% unless forloop.last %} · {% endunless %}{% endfor %}
 
 compute:
   - function: record_decision

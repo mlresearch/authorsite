@@ -65,6 +65,9 @@ output:
     index: cluster_id
   columns:
     - cluster_id
+    - title
+    - description
+    - evidence
     - block_key
     - name
     - variants

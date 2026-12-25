@@ -42,6 +42,9 @@ display:
   layout: inline_list
   list_page_size: 10
   list_paging: append
+  detail_fields:
+    - evidence
+  detail_markdown: true
 
 output:
   type: yaml
@@ -69,29 +72,13 @@ viewer:
       **Access.** The flagged name forms selected by `07_name_forms`
       (`_data/corpus/name_queue.json.gz`), with example papers.
 
-      **Assess.** Open a paper below and compare the name in the PDF with
+      **Assess.** Open **Evidence** under each row for the reason it was flagged and the links to its papers, then compare the name in the PDF with
       the published form.
 
       **Address.** Choose a decision, type the correct names when the form
       needs a fix, give your handle and a note, and **Save** to
       `_data/corpus/name_fixes.yml`. The correction itself is made in the
       volume repository (the *edit* link opens the post).
-
-  - liquid: |
-      ## {{ published }} — `{{ form_id }}`
-
-      - Status: **{{ review_status }}**{% if decided_on %} (decided {{ decided_on }}){% endif %}
-      - Flags: {{ flags | join: ", " }}
-      - Given `{{ given }}`, prefix `{{ prefix }}`, family `{{ family }}`, suffix `{{ suffix }}`
-      {% if suggestion != "" %}- Normalised: **{{ suggestion }}**
-      {% endif %}- {{ n_appearances }} appearances in {{ n_papers }} papers
-      - Evidence fingerprint: `{{ fingerprint }}`
-
-      {% for p in examples %}
-      - `{{ p }}`: [PDF]({{ pdf_urls[forloop.index0] }}) · [page](https://proceedings.mlr.press/{{ p }}.html)
-      {% endfor %}
-
-      {% for u in edit_urls %}[edit post {{ forloop.index }}]({{ u }}){% unless forloop.last %} · {% endunless %}{% endfor %}
 
 compute:
   - function: record_decision

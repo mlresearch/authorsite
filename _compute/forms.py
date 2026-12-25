@@ -61,6 +61,54 @@ def _priority(flags: Sequence[str]) -> int:
     return min((_PRIORITY.get(_flag_kind(f), 3) for f in flags), default=9)
 
 
+_EXPLANATIONS = {
+    "non_person": "Looks like a group, consortium or organisation, not a person.",
+    "missing_given": "No given name is recorded.",
+    "missing_family": "No family name is recorded.",
+    "numeric_name": "The name was read as a number.",
+    "yaml_boolean": "The name was read as a yes/no value (for example the family name Ng or No).",
+    "affiliation_suspect": "The field looks like an affiliation or has unbalanced brackets.",
+    "parenthetical": "The field contains a bracketed phrase.",
+    "stray_quote": "A stray quotation mark sits inside the name.",
+    "stray_quote_umlaut": "A double quote stands where an umlaut was probably meant.",
+    "all_caps": "The field is in capitals and probably needs normal capitalisation.",
+    "latex_unresolved": "The field holds LaTeX that could not be decoded.",
+    "latex_decoded": "The field held LaTeX accents that were decoded.",
+}
+
+
+def explain_flag(flag: str) -> str:
+    """Plain-language reason for a flag such as ``family:all_caps``."""
+    kind = _flag_kind(flag)
+    text = _EXPLANATIONS.get(kind, kind.replace("_", " "))
+    field = flag.split(":", 1)[0] if ":" in flag else ""
+    return f"{text} ({field} name)" if field else text
+
+
+def _plural(n: int, noun: str) -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
+
+
+def form_evidence(item: Dict[str, Any], papers: Dict[str, Any], shown: Sequence[str]) -> str:
+    """Markdown a reviewer reads to decide: why flagged, the parts, and per-paper links."""
+    lines = ["**Why this form was flagged**", ""]
+    lines += [f"- `{flag}`: {explain_flag(flag)}" for flag in item["flags"]]
+    parts = [f"{k} `{item[k]}`" for k in ("given", "prefix", "family", "suffix") if item[k]]
+    lines += ["", "**As published:** " + (", ".join(parts) or "(empty)")]
+    if item["suggestion"]:
+        lines += ["", f"**Normalised form that the pipeline would use:** {item['suggestion']}"]
+    lines += ["", f"**Check against the paper** ({_plural(item['n_papers'], 'paper')}, "
+                  f"{_plural(item['n_appearances'], 'appearance')}):", ""]
+    for key in shown:
+        edit, pdf = papers[key]
+        links = [f"[PDF]({pdf})" if pdf else "", f"[proceedings page](https://proceedings.mlr.press/{key}.html)",
+                 f"[edit the post]({edit})" if edit else ""]
+        lines.append(f"- `{key}`: " + " · ".join(x for x in links if x))
+    if item["n_papers"] > len(shown):
+        lines.append(f"- … and {item['n_papers'] - len(shown)} more papers")
+    return "\n".join(lines)
+
+
 def _volume(citeproc_file: str) -> str:
     return re.sub(r"\.ya?ml$", "", citeproc_file)
 
@@ -136,8 +184,16 @@ def flagged_forms(
         if item["suffix"]:
             published = f"{published}, {item['suffix']}"
         shown = sorted(item["papers"])[: max(int(example_papers), 1)]
+        flag_kinds = sorted({_flag_kind(f) for f in flags})
+        record = {"given": item["given"], "family": item["family"], "prefix": item["prefix"],
+                  "suffix": item["suffix"], "flags": flags,
+                  "suggestion": item["name_norm"] if item["name_norm"] != published else "",
+                  "n_papers": len(item["papers"]), "n_appearances": item["n_appearances"]}
         items.append({
             "form_id": item["form_id"],
+            "title": f"{published or '(empty name)'} · {', '.join(flag_kinds)}",
+            "description": f"{explain_flag(flags[0])} {_plural(len(item['papers']), 'paper')}.",
+            "evidence": form_evidence(record, item["papers"], shown),
             "given": item["given"],
             "family": item["family"],
             "prefix": item["prefix"],

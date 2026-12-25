@@ -52,6 +52,9 @@ output:
     index: form_id
   columns:
     - form_id
+    - title
+    - description
+    - evidence
     - given
     - family
     - prefix
