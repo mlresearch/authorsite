@@ -1,0 +1,111 @@
+"""Cases for ``_compute.candidates`` (stage 04_candidates)."""
+
+from __future__ import annotations
+
+from _compute.candidates import author_candidates, forms_compatible, given_tokens
+
+
+def _run(rows, **params):
+    """rows: (appearance, paper, role, given, family)."""
+    cols = {k: [] for k in ("appearances", "papers", "roles", "given_norms", "name_norms", "block_keys")}
+    for app, paper, role, given, family in rows:
+        cols["appearances"].append(app)
+        cols["papers"].append(paper)
+        cols["roles"].append(role)
+        cols["given_norms"].append(given)
+        cols["name_norms"].append(f"{given} {family}".strip())
+        cols["block_keys"].append(f"{family.lower()}|{given[0].lower()}" if given and family else "")
+    out = author_candidates(**cols, **params)
+    return out, dict(zip(out["appearance_ids"], out["cluster_ids"])), {
+        c["cluster_id"]: c for c in out["clusters"]}
+
+
+def test_given_tokens():
+    assert given_tokens("Neil D.") == ("neil", "d")
+    assert given_tokens("J.-P.") == ("j", "p")
+    assert given_tokens(None) == ()
+
+
+def test_forms_compatible():
+    assert forms_compatible(("neil", "d"), ("n",))
+    assert forms_compatible(("neil",), ("neil", "d"))
+    assert forms_compatible(("n", "d"), ("neil", "david"))
+    assert not forms_compatible(("neil",), ("nigel",))
+    assert not forms_compatible(("neil", "d"), ("neil", "j"))
+    assert not forms_compatible((), ("neil",))
+
+
+def test_initial_merges_into_unique_full_name():
+    _, of, clusters = _run([
+        ("a1", "v1:p1", "author", "Neil D.", "Lawrence"),
+        ("a2", "v2:p1", "author", "N.", "Lawrence"),
+    ])
+    assert of["a1"] == of["a2"] == "lawrence|neil d"
+    assert clusters["lawrence|neil d"]["band"] == "medium"
+
+
+def test_initial_fitting_two_names_is_ambiguous():
+    _, of, clusters = _run([
+        ("a1", "v1:p1", "author", "Neil", "Lawrence"),
+        ("a2", "v2:p1", "author", "Nigel", "Lawrence"),
+        ("a3", "v3:p1", "author", "N.", "Lawrence"),
+    ])
+    assert len({of["a1"], of["a2"], of["a3"]}) == 3
+    assert clusters[of["a3"]]["band"] == "ambiguous"
+    assert clusters[of["a1"]]["band"] == "high"
+
+
+def test_coauthor_evidence_merges_and_is_high():
+    _, of, clusters = _run([
+        ("a1", "v1:p1", "author", "Neil", "Lawrence"),
+        ("a2", "v1:p1", "author", "Carl", "Ek"),
+        ("a3", "v2:p1", "author", "N.", "Lawrence"),
+        ("a4", "v2:p1", "author", "Carl", "Ek"),
+        ("a5", "v3:p1", "author", "Nigel", "Lawrence"),
+    ])
+    assert of["a1"] == of["a3"] != of["a5"]
+    assert clusters[of["a1"]]["band"] == "high"
+    assert clusters[of["a1"]]["n_papers"] == 2
+
+
+def test_coauthor_split_flags_possible_homonym():
+    _, of, clusters = _run([
+        ("a1", "v1:p1", "author", "Wei", "Li"),
+        ("a2", "v1:p1", "author", "Ann", "Smith"),
+        ("a3", "v2:p1", "author", "Wei", "Li"),
+        ("a4", "v2:p1", "author", "Ann", "Smith"),
+        ("a5", "v3:p1", "author", "Wei", "Li"),
+        ("a6", "v3:p1", "author", "Bob", "Jones"),
+        ("a7", "v4:p1", "author", "Wei", "Li"),
+        ("a8", "v4:p1", "author", "Bob", "Jones"),
+    ], homonym_min_papers=2)
+    assert clusters[of["a1"]]["band"] == "medium"
+    assert "coauthor_split" in clusters[of["a1"]]["reasons"]
+
+
+def test_initial_cannot_chain_two_full_names_on_coauthors():
+    _, of, _ = _run([
+        ("a1", "v1:p1", "author", "Yang", "Wang"),
+        ("a2", "v1:p1", "author", "Ann", "Smith"),
+        ("a3", "v2:p1", "author", "Y.", "Wang"),
+        ("a4", "v2:p1", "author", "Ann", "Smith"),
+        ("a5", "v2:p1", "author", "Bob", "Jones"),
+        ("a6", "v3:p1", "author", "Yijun", "Wang"),
+        ("a7", "v3:p1", "author", "Bob", "Jones"),
+    ])
+    assert of["a1"] != of["a6"]
+    assert of["a3"] in (of["a1"], of["a6"])
+
+
+def test_unblocked_and_coverage():
+    out, of, clusters = _run([
+        ("a1", "v1:p1", "author", "Neil", "Lawrence"),
+        ("a2", "v1:p1", "author", "", "Consortium"),
+        ("a3", "v1:p1", "editor", "Neil", "Lawrence"),
+    ])
+    assert of["a2"] == "unblocked:a2"
+    assert clusters["unblocked:a2"]["band"] == "unblocked"
+    assert all(of[a] for a in ("a1", "a2", "a3"))
+    assert sum(c["n_appearances"] for c in out["clusters"]) == out["n_appearances"] == 3
+    assert clusters[of["a3"]]["n_volumes_edited"] == 1
+    assert out["n_clusters"] == sum(out["band_counts"].values())
