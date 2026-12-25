@@ -119,6 +119,15 @@ def form_evidence(item: Dict[str, Any], papers: Dict[str, Any], shown: Sequence[
     return "\n".join(lines)
 
 
+def _year(value: Any) -> str:
+    text = clean_str(value)
+    return text[:-2] if re.fullmatch(r"\d+\.0", text) else text
+
+
+def _group_papers(item: Dict[str, Any]) -> List[Dict[str, Any]]:
+    return sorted(item["details"].values(), key=lambda d: (d["year"], d["paper"]))
+
+
 def _volume(citeproc_file: str) -> str:
     return re.sub(r"\.ya?ml$", "", citeproc_file)
 
@@ -139,6 +148,9 @@ def _volume(citeproc_file: str) -> str:
             "name_norms": "sequence",
             "name_flags": "sequence",
             "group_names": "sequence",
+            "titles": "sequence",
+            "venues": "sequence",
+            "years": "sequence",
             "ignore_flags": "sequence",
             "example_papers": "int",
         },
@@ -160,16 +172,28 @@ def flagged_forms(
     name_norms: Sequence[Any],
     name_flags: Sequence[Any],
     group_names: Sequence[Any] = (),
+    titles: Sequence[Any] = (),
+    venues: Sequence[Any] = (),
+    years: Sequence[Any] = (),
     ignore_flags: Sequence[str] = (),
     example_papers: int = 3,
 ) -> Dict[str, Any]:
-    """Return one item per published form that carries a flag not in *ignore_flags*."""
-    group_names = list(group_names) or [""] * len(papers)
+    """Return one item per published form that carries a flag not in *ignore_flags*.
+
+    A form with a suggested group also carries ``group_papers``, every paper it
+    appears on with title, venue and year, for the group pages (stage 10).
+    """
+    n = len(papers)
+    group_names = list(group_names) or [""] * n
+    titles = list(titles) or [""] * n
+    venues = list(venues) or [""] * n
+    years = list(years) or [""] * n
     ignored = {str(f) for f in (ignore_flags or [])}
     forms: Dict[str, Dict[str, Any]] = {}
     columns = (papers, paper_ids, citeproc_files, edits, pdfs, givens, families, prefixes, suffixes,
-               name_norms, name_flags, group_names)
-    for paper, pid, cfile, edit, pdf, given, family, prefix, suffix, norm, flags, group in zip(*columns):
+               name_norms, name_flags, group_names, titles, venues, years)
+    for (paper, pid, cfile, edit, pdf, given, family, prefix, suffix, norm, flags, group,
+         title, venue, year) in zip(*columns):
         flags = [str(f) for f in (flags if isinstance(flags, (list, tuple)) else []) if str(f)]
         flags = [f for f in flags if _flag_kind(f) not in ignored]
         if not flags:
@@ -181,12 +205,17 @@ def flagged_forms(
             item = forms[key] = {
                 "form_id": key, "given": g, "family": f, "prefix": p, "suffix": s,
                 "name_norm": clean_str(norm), "flags": set(), "papers": {}, "n_appearances": 0,
-                "group": clean_str(group, allow_empty=True),
+                "group": clean_str(group, allow_empty=True), "details": {},
             }
         item["flags"].update(flags)
         item["n_appearances"] += 1
         paper_key = f"{_volume(clean_str(cfile))}/{clean_str(pid)}"
         item["papers"].setdefault(paper_key, (clean_str(edit), clean_str(pdf)))
+        item["details"].setdefault(paper_key, {
+            "paper": paper_key, "title": clean_str(title), "venue": clean_str(venue),
+            "year": _year(year), "pdf": clean_str(pdf), "edit": clean_str(edit),
+            "url": f"https://proceedings.mlr.press/{paper_key}.html",
+        })
 
     items: List[Dict[str, Any]] = []
     counts: Dict[str, int] = {}
@@ -226,6 +255,7 @@ def flagged_forms(
             "pdf_urls": pdf_urls,
             **pdf_files(pdf_urls),
             "suggested_group": item["group"],
+            "group_papers": _group_papers(item) if item["group"] else [],
             "fix_options": list(GROUP_OPTIONS if "non_person" in flag_kinds else FIX_OPTIONS),
             "fingerprint": form_fingerprint(item["form_id"], flags),
         })

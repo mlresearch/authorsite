@@ -66,6 +66,22 @@ def test_group_form_carries_suggested_group_name():
     assert "Suggested group" in item["evidence"]
 
 
+def test_group_form_lists_its_papers_with_details():
+    out = _call(
+        [("b1", "v2", "Apprimage", "Group", ["non_person"]),
+         ("a1", "v1", "Apprimage", "Group", ["non_person"]),
+         ("c1", "v2", "Ann", "SMITH", ["all_caps"])],
+        titles=["Second", "First", "Other"], venues=["PMLR 2", "PMLR 1", "PMLR 2"], years=[2021.0, 2020, 2021],
+        group_names=["Apprimage Group", "Apprimage Group", ""])
+    group = next(i for i in out["form_items"] if i["form_id"] == "Apprimage|Group")
+    assert [p["paper"] for p in group["group_papers"]] == ["v1/a1", "v2/b1"]
+    first = group["group_papers"][0]
+    assert first["title"] == "First" and first["venue"] == "PMLR 1" and first["year"] == "2020"
+    assert first["url"] == "https://proceedings.mlr.press/v1/a1.html"
+    person = next(i for i in out["form_items"] if i["form_id"] == "Ann|SMITH")
+    assert person["group_papers"] == []
+
+
 def test_ignore_flags_and_priority_order():
     rows = [
         ("a1", "v1", "Ann", "SMITH", ["all_caps"]),

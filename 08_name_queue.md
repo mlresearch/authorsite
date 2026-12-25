@@ -73,6 +73,7 @@ output:
     - pdf_file_2
     - pdf_file_3
     - suggested_group
+    - group_papers
     - fix_options
     - fingerprint
 
