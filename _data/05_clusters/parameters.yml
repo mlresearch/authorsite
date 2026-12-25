@@ -1,0 +1,5 @@
+- index: pmlr-v1
+  review_bands:
+  - ambiguous
+  medium_fraction: 0.05
+  sample_seed: 20261225

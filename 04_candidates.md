@@ -10,16 +10,17 @@ permalink: /04_candidates/
 #   inherit       03_normalise.md, same grain (authorships.json.gz joined
 #                 with normalised.json.gz on appearance)
 #   parameters    _data/04_candidates/parameters.yml (select pmlr-v1)
-#   output        _data/corpus/candidates.json.gz (one corpus row; read by
-#                                                   05_review)
+#   output        _data/corpus/candidates.json.gz (one corpus row; inherited
+#                                                   by 05_clusters)
 #
 # author_candidates reads the whole appearance table through column_args and
 # groups appearances inside each block (folded family name + first initial)
 # into candidate authors. Compatible given-name forms merge on shared
 # coauthors; a form that fits exactly one group merges on name alone; a form
 # that fits several stays apart and is flagged ambiguous. Each cluster gets a
-# confidence band (high, medium, ambiguous, unblocked) for review in
-# 05_review. The button runs once on the first row (grain: corpus).
+# confidence band (high, medium, ambiguous, unblocked), its member forms, the
+# clusters an ambiguous form fits, its papers and its most frequent coauthors,
+# for review in 06_review. The button runs once on the first row (grain: corpus).
 # =============================================================================
 
 referia_config_version: 2
@@ -83,7 +84,7 @@ viewer:
       **Address.** **Find candidates** merges compatible forms that share
       coauthors, then forms that fit exactly one group. **Save** writes one
       corpus row to `_data/corpus/candidates.json.gz`. Ambiguous clusters
-      are resolved in `05_review`.
+      are resolved in `06_review`.
 
   - watch:
       - n_clusters
@@ -132,6 +133,8 @@ review:
         column_args:
           appearances: appearance
           papers: paper
+          paper_ids: id
+          citeproc_files: citeproc_file
           roles: role
           given_norms: given_norm
           name_norms: name_norm
@@ -140,6 +143,7 @@ review:
           min_shared_coauthors: min_shared_coauthors
           editor_coauthors: editor_coauthors
           homonym_min_papers: homonym_min_papers
+          top_coauthors: top_coauthors
 
   - type: SaveButton
 ---
@@ -147,4 +151,4 @@ review:
 # PMLR names — candidate authors
 
 Address. Group appearances into candidate authors with a confidence band
-for each, ready for review in `05_review`.
+for each, ready for review in `06_review`.
