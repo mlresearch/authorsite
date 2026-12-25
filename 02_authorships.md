@@ -65,6 +65,7 @@ output:
       - id
       - year
       - edit
+      - PDF
   columns:
     - appearance
     - paper
@@ -78,6 +79,7 @@ output:
     - id
     - year
     - edit
+    - PDF
 
 viewer:
   - liquid: |
