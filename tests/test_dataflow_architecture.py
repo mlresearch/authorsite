@@ -9,6 +9,8 @@ See ``tenets/dods/`` in mlatcl/dods for the rules these tests enforce.
 
 from __future__ import annotations
 
+import gzip
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -73,7 +75,14 @@ def _parent(stage: str) -> str | None:
 
 
 def _keys_of(path: str) -> set[str]:
-    rows = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
+    if path.endswith(".json.gz"):
+        # A generated store is not committed, so a fresh clone has no keys to compare.
+        if not (ROOT / path).exists():
+            return set()
+        with gzip.open(ROOT / path, "rt", encoding="utf-8") as f:
+            rows = json.load(f)
+    else:
+        rows = yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))
     if isinstance(rows, list):
         rows = rows[0] if rows else {}
     return set(rows or {}) - {"index"}

@@ -65,6 +65,9 @@ output:
   columns:
     - appearance_ids
     - cluster_ids
+    - appearance_forms
+    - appearance_places
+    - appearance_names
     - clusters
     - n_appearances
     - n_clusters
@@ -125,6 +128,9 @@ review:
         field:
           - appearance_ids
           - cluster_ids
+          - appearance_forms
+          - appearance_places
+          - appearance_names
           - clusters
           - n_appearances
           - n_clusters
