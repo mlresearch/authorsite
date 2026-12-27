@@ -1,15 +1,42 @@
 - cluster_id: abbasiyadkori|yasin
   reconfirm: false
-  review_status: undecided
+  review_status: current
+  decision: confirm
+  reviewer: lawrennd
+  decision_modified: '2026-12-28 00:01:36.223122'
+  decision_created: '2026-12-28 00:01:36.223122'
+  reviewer_modified: '2026-12-28 00:01:51.292309'
+  reviewer_created: '2026-12-28 00:01:51.292309'
+  decided_fingerprint: f058d72c8080
+  decided_on: '2026-12-28'
+  basis: human
 - cluster_id: adenali|ishaq
   reconfirm: false
-  review_status: undecided
+  review_status: current
+  decision: confirm
+  decision_modified: '2026-12-28 00:03:14.920046'
+  decision_created: '2026-12-28 00:03:14.920046'
+  decided_fingerprint: 8917522a0d12
+  decided_on: '2026-12-28'
+  basis: human
 - cluster_id: andersen|michael riis
   reconfirm: false
-  review_status: undecided
+  review_status: current
+  decision: confirm
+  decision_modified: '2026-12-28 00:09:29.347035'
+  decision_created: '2026-12-28 00:09:29.347035'
+  decided_fingerprint: de8d26fa967f
+  decided_on: '2026-12-28'
+  basis: human
 - cluster_id: anders|christopher j
   reconfirm: false
-  review_status: undecided
+  review_status: current
+  decision: confirm
+  decision_modified: '2026-12-28 00:12:22.318982'
+  decision_created: '2026-12-28 00:12:22.318982'
+  decided_fingerprint: dcbd11fa57a0
+  decided_on: '2026-12-28'
+  basis: human
 - cluster_id: an|bo
   reconfirm: false
   review_status: undecided
@@ -165,7 +192,13 @@
   review_status: undecided
 - cluster_id: dziugaite|gintare karolina
   reconfirm: false
-  review_status: undecided
+  review_status: current
+  decision: confirm
+  decision_modified: '2026-12-28 00:13:56.802260'
+  decision_created: '2026-12-28 00:13:56.802260'
+  decided_fingerprint: c29fe1334b71
+  decided_on: '2026-12-28'
+  basis: human
 - cluster_id: elsayed|gamaleldin
   reconfirm: false
   review_status: undecided
