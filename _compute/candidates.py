@@ -125,6 +125,9 @@ def _coauthor_components(papers: Dict[str, set], min_papers: int) -> int:
         outputs={
             "appearance_ids": "sequence",
             "cluster_ids": "sequence",
+            "appearance_forms": "sequence",
+            "appearance_places": "sequence",
+            "appearance_names": "sequence",
             "clusters": "sequence",
             "n_appearances": "int",
             "n_clusters": "int",
@@ -165,6 +168,13 @@ def author_candidates(
     Appearances with a *group_keys* entry (consortia and teams from
     ``03_normalise``) form one ``group:<key>`` cluster per key, in band
     ``group``, whatever their spelling; they take no part in person blocking.
+
+    ``appearance_forms``, ``appearance_places`` and ``appearance_names`` run
+    parallel to ``appearance_ids``: the name form (empty when unblocked or a
+    group), where it was published (``v1/a07a`` for an author,
+    ``v1/#editors`` for an editor) and the normalised name. ``13_authors``
+    keys its stored identities on form and place, which survive a change of
+    paper order within a volume.
     """
     appearances = [str(a) for a in appearances]
     papers = [str(p) for p in papers]
@@ -354,12 +364,22 @@ def author_candidates(
     return {
         "appearance_ids": appearances,
         "cluster_ids": cluster_of,
+        "appearance_forms": form,
+        "appearance_places": [
+            f"{_volume(papers[i])}/#editors" if roles[i] == "editor" else paper_path.get(papers[i], papers[i])
+            for i in range(n)],
+        "appearance_names": name_norms,
         "clusters": clusters,
         "n_appearances": n,
         "n_clusters": len(clusters),
         "band_counts": {b: bands.get(b, 0) for b in _BAND_ORDER},
         "size_counts": {str(k): sizes[k] for k in sorted(sizes)},
     }
+
+
+def _volume(paper: str) -> str:
+    """Volume of a paper key: ``"v362.yaml:1"`` -> ``"v362"``."""
+    return paper.split(":", 1)[0].removesuffix(".yaml")
 
 
 def _cluster_record(cid, rows, forms, band, reasons, block_keys, name_norms, papers, roles,

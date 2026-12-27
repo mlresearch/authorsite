@@ -9,7 +9,7 @@ permalink: /06_review/
 # ------
 #   inherit       05_clusters.md along output (review_queue.json.gz)
 #   output        _data/corpus/decisions.yml (cluster grain; committed; read
-#                                             by 07_authors)
+#                                             by 13_authors)
 #
 # A reviewer picks a decision for each cluster — join it to one of the
 # clusters it fits, keep it separate, confirm a medium merge, split its
@@ -19,7 +19,7 @@ permalink: /06_review/
 # and the decision shows as stale until the reviewer ticks Reconfirm.
 # decisions.yml holds only the decision fields, keyed by cluster id; the
 # evidence stays in review_queue.json.gz. High-band clusters are accepted
-# automatically in 07_authors and never appear here.
+# automatically in 13_authors and never appear here.
 # =============================================================================
 
 referia_config_version: 2
@@ -48,6 +48,16 @@ display:
   detail_fields:
     - evidence
   detail_markdown: true
+
+filters:
+  - field: band
+    type: categorical
+    label: Band
+    values: [medium, ambiguous]
+  - field: review_status
+    type: categorical
+    label: Status
+    values: [undecided, current, stale]
 
 output:
   type: yaml
