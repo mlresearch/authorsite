@@ -30,7 +30,7 @@ Add the DBLP rules of CIP-0002 to `resolve_authors`, then discard the trial regi
 - [ ] DBLP attributions are marked with their source and never moved; a paper that DBLP moves later is reported as a conflict
 - [ ] Each author record carries `external_ids`, and conflicting ORCIDs are all kept
 - [ ] The hold-out check moves no ID, both for new volumes and for a newer DBLP snapshot
-- [ ] The registry is founded again, and none of the 408 mixed clusters found in the trial has a single ID unless a reviewer confirmed it
+- [ ] The registry is founded again, and none of the 531 high clusters that hold papers of two or more DBLP people (CIP-0002; 408 of them have no paper on an ambiguous page) has a single ID unless a reviewer confirmed it
 
 ## Implementation Notes
 

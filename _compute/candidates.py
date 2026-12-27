@@ -172,7 +172,7 @@ def author_candidates(
     ``appearance_forms``, ``appearance_places`` and ``appearance_names`` run
     parallel to ``appearance_ids``: the name form (empty when unblocked or a
     group), where it was published (``v1/a07a`` for an author,
-    ``v1/#editors`` for an editor) and the normalised name. ``13_authors``
+    ``v1/#editors`` for an editor) and the normalised name. ``15_authors``
     keys its stored identities on form and place, which survive a change of
     paper order within a volume.
     """

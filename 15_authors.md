@@ -1,8 +1,8 @@
 ---
 layout: referia
-permalink: /13_authors/
+permalink: /15_authors/
 # =============================================================================
-# PMLR author database — 13 stable author IDs
+# PMLR author database — 15 stable author IDs
 # =============================================================================
 #
 # Stores
@@ -11,7 +11,7 @@ permalink: /13_authors/
 #                 the decisions in decisions.yml, by cluster_id)
 #   constants     _data/corpus/candidates.json.gz (the corpus row written by
 #                 04_candidates, read only)
-#   parameters    _data/13_authors/parameters.yml (select pmlr-v1)
+#   parameters    _data/15_authors/parameters.yml (select pmlr-v1)
 #   output        _data/corpus/authors.json.gz (one corpus row; the ID
 #                 registry and the appearance-to-ID map)
 #
@@ -31,7 +31,7 @@ description: >
   IDs and write the registry and the appearance map to
   _data/corpus/authors.json.gz.
 date: 2026-12-27
-seq: 14
+seq: 16
 
 inherit:
   directory: .
@@ -59,7 +59,7 @@ constants:
 
 parameters:
   type: yaml
-  directory: _data/13_authors
+  directory: _data/15_authors
   filename: parameters.yml
   index: index
   select: pmlr-v1

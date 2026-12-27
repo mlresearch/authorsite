@@ -1,4 +1,4 @@
-"""Cases for ``_compute.authors`` (stage 13_authors): IDs that outlive re-runs."""
+"""Cases for ``_compute.authors`` (stage 15_authors): IDs that outlive re-runs."""
 
 from __future__ import annotations
 

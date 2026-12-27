@@ -1,0 +1,11 @@
+- source: dblp
+  status: ok
+  release: 2026-12-26T20:09:04+0100
+  retrieved: '2026-12-27T23:45:20Z'
+  sha256: 665fed12cc1e5bdfdc5be5feafec2ed69e9cf1be63de173def6c005020b7d4f2
+  n_papers: 30036
+  n_signatures: 123262
+  n_people: 54310
+  n_people_with_orcid: 13853
+  n_ambiguous: 4328
+  local_file: dblp/signatures.json.gz

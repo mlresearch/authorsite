@@ -1,4 +1,4 @@
-"""Candidate for stage ``13_authors``: stable author IDs.
+"""Candidate for stage ``15_authors``: stable author IDs.
 
 ``resolve_authors`` turns the candidate clusters of ``04_candidates`` and the
 decisions of ``06_review`` into author identities (CIP-0001, REQ-0001 and
