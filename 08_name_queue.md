@@ -52,6 +52,9 @@ output:
     index: form_id
   columns:
     - form_id
+    - title
+    - description
+    - evidence
     - given
     - family
     - prefix
@@ -66,6 +69,11 @@ output:
     - examples
     - edit_urls
     - pdf_urls
+    - pdf_file_1
+    - pdf_file_2
+    - pdf_file_3
+    - suggested_group
+    - group_papers
     - fix_options
     - fingerprint
 

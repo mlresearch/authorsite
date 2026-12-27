@@ -45,6 +45,9 @@ display:
   layout: inline_list
   list_page_size: 10
   list_paging: append
+  detail_fields:
+    - evidence
+  detail_markdown: true
 
 output:
   type: yaml
@@ -63,6 +66,28 @@ output:
     - basis
     - review_status
 
+cache:
+  type: yaml
+  filename: _review_pdf_cache.yml.gz
+  directory: _data/corpus
+  index: cluster_id
+  compress: gzip
+  strict_columns: false
+  columns:
+    - cluster_id
+    - pdf_status
+
+localpdf:
+  - field: pdf_file_1
+    directory: files/pdf
+    name: "PDF 1"
+  - field: pdf_file_2
+    directory: files/pdf
+    name: "PDF 2"
+  - field: pdf_file_3
+    directory: files/pdf
+    name: "PDF 3"
+
 viewer:
   - liquid: |
       ## Access / Assess / Address
@@ -71,25 +96,15 @@ viewer:
       (`_data/corpus/review_queue.json.gz`), with their forms, the clusters
       they could join, their papers and coauthors.
 
-      **Assess.** The reviewer reads the evidence below.
+      **Assess.** Open **Evidence** under each row: why it was flagged or
+      merged, and each paper with its proceedings page, PDF and edit links
+      (they open in a new tab). **Fetch PDFs** downloads the first three
+      papers to `files/pdf/`, which is not committed, and shows them in
+      viewers under the row.
 
       **Address.** Choose a decision, give your handle and a note, and
       **Save** to `_data/corpus/decisions.yml`. A stale decision was made
       against older evidence: check it and tick **Reconfirm**.
-
-  - liquid: |
-      ## {{ name }} — `{{ cluster_id }}` ({{ band }}, {{ selected_by }})
-
-      - Status: **{{ review_status }}**{% if decided_on %} (decided {{ decided_on }}){% endif %}
-      - Reasons: {{ reasons | join: ", " }}
-      - Variants: {{ variants | join: "; " }}
-      - Forms: {{ forms | join: "; " }}
-      {% if fits.size > 0 %}- Could join: {{ fits | join: "; " }}
-      {% endif %}- {{ n_papers }} papers, {{ n_appearances }} appearances, {{ n_volumes_edited }} volumes edited
-      - Frequent coauthors: {{ coauthors | join: "; " }}
-      - Evidence fingerprint: `{{ fingerprint }}`
-
-      {% for p in papers limit: 20 %}[{{ p }}](https://proceedings.mlr.press/{{ p }}.html){% unless forloop.last %} · {% endunless %}{% endfor %}
 
 compute:
   - function: record_decision
@@ -108,6 +123,19 @@ compute:
       reconfirm: reconfirm
 
 review:
+  - type: PopulateButton
+    field: _fetch_pdfs
+    args:
+      description: Fetch PDFs
+      target: pdf_status
+      compute:
+        function: fetch_pdfs
+        field:
+          - pdf_status
+        refresh: true
+        row_args:
+          pdf_urls: pdf_urls
+          root: root
   - type: Dropdown
     field: decision
     args:

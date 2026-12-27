@@ -64,6 +64,8 @@ output:
       - citeproc_file
       - id
       - year
+      - title
+      - container-title
       - edit
       - PDF
   columns:
@@ -78,6 +80,8 @@ output:
     - citeproc_file
     - id
     - year
+    - title
+    - container-title
     - edit
     - PDF
 

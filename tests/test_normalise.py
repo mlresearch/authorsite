@@ -98,3 +98,13 @@ def test_normalise_name_flags_what_it_cannot_resolve():
     assert "given:affiliation_suspect" in flags
     assert "family:parenthetical" in flags
     assert normalise_name(given="Yuan", family="(Alan)Qi")["block_key"] == "qi|y"
+
+
+def test_group_names_leave_person_blocking():
+    out = normalise_name(family="for the Alzheimer\u2019s Disease Neuroimaging Initiative")
+    assert out["block_key"] == ""
+    assert out["group_name"] == "Alzheimer\u2019s Disease Neuroimaging Initiative"
+    assert out["group_key"] == normalise_name(
+        family="The Alzheimer\u2019s Disease Neuroimaging Initiative")["group_key"]
+    person = normalise_name(given="Ann", family="Smith")
+    assert person["group_name"] == person["group_key"] == ""

@@ -87,6 +87,8 @@ _PAREN_RE = re.compile(r"\([^()]*\)")
 _NON_PERSON_RE = re.compile(
     r"\b(Initiative|Consortium|Group|Collaboration|Team|Network)\b", re.I
 )
+# Lead-ins a group name is published with ("for the ADNI", "on behalf of the ...").
+_GROUP_LEAD_RE = re.compile(r"^(?:for\s+|on\s+behalf\s+of\s+)?(?:the\s+)?", re.I)
 _AFFILIATION_RE = re.compile(
     r"\b(Institute|University|Universit[éy]|Lab|Laboratory|INRIA|Inria|LIP6|Lip6|"
     r"NeurIPS|Department|Finland|Paris|Rocquencourt)\b|[;&*/@0-9]"
@@ -191,6 +193,8 @@ def _fold(text: str) -> str:
             "name_norm": "str",
             "block_key": "str",
             "name_flags": "list",
+            "group_name": "str",
+            "group_key": "str",
         },
         effect="pure",
     ),
@@ -204,6 +208,11 @@ def normalise_name(
     The blocking key is the ASCII-folded family name (without prefix or
     parentheticals) and the first given initial, ``"lawrence|n"``. Prefixes are
     left out because PMLR records "van der Maaten" both ways.
+
+    A name flagged ``non_person`` (a consortium, initiative or team) gets no
+    blocking key, so it stays out of person clustering. It gets a
+    ``group_name`` instead, the name with lead-ins such as "for the" removed,
+    and a ``group_key`` (the folded group name) on which its spellings meet.
     """
     parts = {key: tidy_name_part(value) for key, value in
              (("given", given), ("family", family), ("prefix", prefix), ("suffix", suffix))}
@@ -223,16 +232,20 @@ def normalise_name(
             flags.append(f"{key}:affiliation_suspect")
         if len(text) > 3 and text.isupper():
             flags.append(f"{key}:all_caps")
-    if _NON_PERSON_RE.search(" ".join((g, f))):
+    is_group = bool(_NON_PERSON_RE.search(" ".join((g, f))))
+    if is_group:
         flags.append("non_person")
 
     family_key = _fold(f)
     given_key = _fold(g)
-    block_key = f"{family_key}|{given_key[:1]}" if family_key else ""
+    block_key = f"{family_key}|{given_key[:1]}" if family_key and not is_group else ""
     name_norm = " ".join(t for t in (g, p, f) if t)
     if s:
         name_norm = f"{name_norm}, {s}" if name_norm else s
+    group_name = _GROUP_LEAD_RE.sub("", name_norm, count=1).strip() if is_group else ""
     return {
+        "group_name": group_name,
+        "group_key": _fold(group_name),
         "given_norm": g,
         "family_norm": f,
         "prefix_norm": p,

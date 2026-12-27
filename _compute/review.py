@@ -20,6 +20,7 @@ from datetime import date
 from typing import Any, Dict, List, Sequence
 
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
+from _compute.fetch import pdf_files
 
 UNDECIDED = "undecided"
 _SAMPLE_SPACE = float(16 ** 40)
@@ -47,6 +48,68 @@ def decision_options(cluster: Dict[str, Any]) -> List[str]:
     if (cluster.get("n_forms") or 0) > 1:
         options.append("split_forms")
     return [*options, "homonym", "defer"]
+
+
+_REASONS = {
+    "fits_several": "A form here is compatible with several other clusters, so it was not merged into any of them. "
+                    "Decide which cluster, if any, it belongs to.",
+    "name_only_merge": "These forms were merged on name compatibility alone, with no coauthor in common. "
+                       "Confirm that they are one person.",
+    "coauthor_split": "The papers fall into groups with no coauthors in common. "
+                      "This may be one person with several collaborations or several people who share a name.",
+}
+_DECISIONS = {
+    "separate": "different person from every cluster it could join",
+    "confirm": "the merge is right, one person",
+    "split_forms": "the forms are different people and should not share a cluster",
+    "homonym": "several people share this name",
+    "defer": "decide later",
+}
+
+
+def _plural(n: int, noun: str) -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
+
+
+def cluster_evidence(cluster: Dict[str, Any], why: str, options: Sequence[str], max_papers: int = 15) -> str:
+    """Markdown a reviewer reads to decide: why selected, what it fits, who and where."""
+    reasons = list(cluster.get("reasons") or [])
+    lines = ["**Why this cluster is in the queue**", ""]
+    if cluster.get("band") == "ambiguous":
+        lines.append("- Ambiguous: it could be the same person as more than one other cluster.")
+    elif why == "sample":
+        lines.append("- A medium-confidence cluster picked at random as a spot check.")
+    lines += [f"- {_REASONS.get(r, r)}" for r in reasons]
+    forms = list(cluster.get("forms") or [])
+    lines += ["", f"**Name forms merged here ({len(forms)}):** " + "; ".join(f"`{f}`" for f in forms)]
+    if cluster.get("variants"):
+        lines.append("")
+        lines.append("**Published spellings:** " + "; ".join(cluster["variants"]))
+    fits = list(cluster.get("fits") or [])
+    if fits:
+        lines += ["", "**Could be the same person as:** " + "; ".join(f"`{f}`" for f in fits)]
+    if cluster.get("coauthors"):
+        lines += ["", "**Frequent coauthors:** " + "; ".join(cluster["coauthors"])]
+    papers = list(cluster.get("papers") or [])
+    edits = list(cluster.get("paper_edits") or [])
+    pdfs = list(cluster.get("paper_pdfs") or [])
+    lines += ["", f"**Papers ({len(papers)}; links open in a new tab):**", ""]
+    for k, p in enumerate(papers[:max_papers]):
+        links = [f"[`{p}`](https://proceedings.mlr.press/{p}.html)"]
+        if k < len(pdfs) and pdfs[k]:
+            links.append(f"[PDF]({pdfs[k]})")
+        if k < len(edits) and edits[k]:
+            links.append(f"[edit the post]({edits[k]})")
+        lines.append("- " + " · ".join(links))
+    if len(papers) > max_papers:
+        lines.append(f"- … and {len(papers) - max_papers} more")
+    lines += ["", "**What the decisions mean**", ""]
+    for opt in options:
+        if opt.startswith("join:"):
+            lines.append(f"- `{opt}`: the same person as `{opt[5:]}`")
+        elif opt in _DECISIONS:
+            lines.append(f"- `{opt}`: {_DECISIONS[opt]}")
+    return "\n".join(lines)
 
 
 @candidate(
@@ -83,8 +146,18 @@ def review_queue(
         else:
             continue
         counts[f"{band}:{why}"] = counts.get(f"{band}:{why}", 0) + 1
+        options = decision_options(cluster)
+        pdf_urls = [u for u in (cluster.get("paper_pdfs") or []) if u][:3]
+        reason_text = (
+            "ambiguous: fits several clusters" if band == "ambiguous"
+            else (", ".join(cluster.get("reasons") or []) or "spot check")
+        )
         items.append({
             "cluster_id": cid,
+            "title": f"{cluster.get('name', '')} · {band}",
+            "description": f"{reason_text} · {_plural(int(cluster.get('n_papers') or 0), 'paper')}, "
+                           f"{_plural(len(cluster.get('forms') or []), 'form')}",
+            "evidence": cluster_evidence(cluster, why, options),
             "block_key": cluster.get("block_key", ""),
             "name": cluster.get("name", ""),
             "variants": list(cluster.get("variants") or []),
@@ -97,8 +170,12 @@ def review_queue(
             "n_appearances": int(cluster.get("n_appearances") or 0),
             "n_volumes_edited": int(cluster.get("n_volumes_edited") or 0),
             "papers": list(cluster.get("papers") or []),
+            "paper_edits": list(cluster.get("paper_edits") or []),
+            "paper_pdfs": list(cluster.get("paper_pdfs") or []),
+            "pdf_urls": pdf_urls,
+            **pdf_files(pdf_urls),
             "coauthors": list(cluster.get("coauthors") or []),
-            "decision_options": decision_options(cluster),
+            "decision_options": options,
             "fingerprint": evidence_fingerprint(cluster),
         })
     items.sort(key=lambda item: item["cluster_id"])
