@@ -1,0 +1,4 @@
+- index: pmlr-v1
+  ignore_flags:
+  - latex_decoded
+  example_papers: 3

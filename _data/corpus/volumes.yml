@@ -1,0 +1,1433 @@
+# Read-only input of stage 00_fetch: the volumes listed in
+# https://proceedings.mlr.press/proceedings.yaml (snapshot in constants.yml).
+- volume: '362'
+  description: Proceedings of AfriLang 2026
+  volume_url: https://proceedings.mlr.press/v362
+  citeproc_url: https://proceedings.mlr.press/v362/assets/bib/citeproc.yaml
+- volume: '356'
+  description: Proceedings of AI4Law 2026
+  volume_url: https://proceedings.mlr.press/v356
+  citeproc_url: https://proceedings.mlr.press/v356/assets/bib/citeproc.yaml
+- volume: '355'
+  description: Proceedings of ICGI 2026
+  volume_url: https://proceedings.mlr.press/v355
+  citeproc_url: https://proceedings.mlr.press/v355/assets/bib/citeproc.yaml
+- volume: r16
+  description: Proceedings of UAI 2018
+  volume_url: https://proceedings.mlr.press/r16
+  citeproc_url: https://proceedings.mlr.press/r16/assets/bib/citeproc.yaml
+- volume: r15
+  description: Proceedings of UAI 2017
+  volume_url: https://proceedings.mlr.press/r15
+  citeproc_url: https://proceedings.mlr.press/r15/assets/bib/citeproc.yaml
+- volume: r14
+  description: Proceedings of UAI 2016
+  volume_url: https://proceedings.mlr.press/r14
+  citeproc_url: https://proceedings.mlr.press/r14/assets/bib/citeproc.yaml
+- volume: r13
+  description: Proceedings of UAI 2015
+  volume_url: https://proceedings.mlr.press/r13
+  citeproc_url: https://proceedings.mlr.press/r13/assets/bib/citeproc.yaml
+- volume: r12
+  description: Proceedings of UAI 2014
+  volume_url: https://proceedings.mlr.press/r12
+  citeproc_url: https://proceedings.mlr.press/r12/assets/bib/citeproc.yaml
+- volume: r11
+  description: Proceedings of UAI 2013
+  volume_url: https://proceedings.mlr.press/r11
+  citeproc_url: https://proceedings.mlr.press/r11/assets/bib/citeproc.yaml
+- volume: r10
+  description: Proceedings of UAI 2012
+  volume_url: https://proceedings.mlr.press/r10
+  citeproc_url: https://proceedings.mlr.press/r10/assets/bib/citeproc.yaml
+- volume: r9
+  description: Proceedings of UAI 2011
+  volume_url: https://proceedings.mlr.press/r9
+  citeproc_url: https://proceedings.mlr.press/r9/assets/bib/citeproc.yaml
+- volume: r8
+  description: Proceedings of UAI 2010
+  volume_url: https://proceedings.mlr.press/r8
+  citeproc_url: https://proceedings.mlr.press/r8/assets/bib/citeproc.yaml
+- volume: r7
+  description: Proceedings of UAI 2009
+  volume_url: https://proceedings.mlr.press/r7
+  citeproc_url: https://proceedings.mlr.press/r7/assets/bib/citeproc.yaml
+- volume: '350'
+  description: Proceedings of ECAF 2026
+  volume_url: https://proceedings.mlr.press/v350
+  citeproc_url: https://proceedings.mlr.press/v350/assets/bib/citeproc.yaml
+- volume: '348'
+  description: Proceedings of UK AI 2026
+  volume_url: https://proceedings.mlr.press/v348
+  citeproc_url: https://proceedings.mlr.press/v348/assets/bib/citeproc.yaml
+- volume: '344'
+  description: Proceedings of AFAA 2026
+  volume_url: https://proceedings.mlr.press/v344
+  citeproc_url: https://proceedings.mlr.press/v344/assets/bib/citeproc.yaml
+- volume: '343'
+  description: Proceedings of PGM 2026
+  volume_url: https://proceedings.mlr.press/v343
+  citeproc_url: https://proceedings.mlr.press/v343/assets/bib/citeproc.yaml
+- volume: '341'
+  description: Proceedings of ProbNum 2026
+  volume_url: https://proceedings.mlr.press/v341
+  citeproc_url: https://proceedings.mlr.press/v341/assets/bib/citeproc.yaml
+- volume: '340'
+  description: Proceedings of MLHC 2026
+  volume_url: https://proceedings.mlr.press/v340
+  citeproc_url: https://proceedings.mlr.press/v340/assets/bib/citeproc.yaml
+- volume: '339'
+  description: Proceedings of RAISE 2026
+  volume_url: https://proceedings.mlr.press/v339
+  citeproc_url: https://proceedings.mlr.press/v339/assets/bib/citeproc.yaml
+- volume: '337'
+  description: Proceedings of UAI 2026
+  volume_url: https://proceedings.mlr.press/v337
+  citeproc_url: https://proceedings.mlr.press/v337/assets/bib/citeproc.yaml
+- volume: '336'
+  description: Proceedings of COLT 2026
+  volume_url: https://proceedings.mlr.press/v336
+  citeproc_url: https://proceedings.mlr.press/v336/assets/bib/citeproc.yaml
+- volume: '335'
+  description: Proceedings of STAI-X 2026
+  volume_url: https://proceedings.mlr.press/v335
+  citeproc_url: https://proceedings.mlr.press/v335/assets/bib/citeproc.yaml
+- volume: '334'
+  description: Proceedings of Topology, Algebra, and Geometry in Data Science 2026
+  volume_url: https://proceedings.mlr.press/v334
+  citeproc_url: https://proceedings.mlr.press/v334/assets/bib/citeproc.yaml
+- volume: '333'
+  description: Proceedings of CHIL 2026
+  volume_url: https://proceedings.mlr.press/v333
+  citeproc_url: https://proceedings.mlr.press/v333/assets/bib/citeproc.yaml
+- volume: '332'
+  description: AAAI Bias in Multimodal AI Workshop 2026
+  volume_url: https://proceedings.mlr.press/v332
+  citeproc_url: https://proceedings.mlr.press/v332/assets/bib/citeproc.yaml
+- volume: '331'
+  description: Proceedings of L4DC 2026
+  volume_url: https://proceedings.mlr.press/v331
+  citeproc_url: https://proceedings.mlr.press/v331/assets/bib/citeproc.yaml
+- volume: '330'
+  description: Proceedings of CoLLAs 2025
+  volume_url: https://proceedings.mlr.press/v330
+  citeproc_url: https://proceedings.mlr.press/v330/assets/bib/citeproc.yaml
+- volume: '329'
+  description: Proceedings of COPA 2026
+  volume_url: https://proceedings.mlr.press/v329
+  citeproc_url: https://proceedings.mlr.press/v329/assets/bib/citeproc.yaml
+- volume: '328'
+  description: Proceedings of CPAL 2026
+  volume_url: https://proceedings.mlr.press/v328
+  citeproc_url: https://proceedings.mlr.press/v328/assets/bib/citeproc.yaml
+- volume: '327'
+  description: Proceedings of ProbML 2026
+  volume_url: https://proceedings.mlr.press/v327
+  citeproc_url: https://proceedings.mlr.press/v327/assets/bib/citeproc.yaml
+- volume: '326'
+  description: Proceedings of the ICLR GRaM Workshop 2026
+  volume_url: https://proceedings.mlr.press/v326
+  citeproc_url: https://proceedings.mlr.press/v326/assets/bib/citeproc.yaml
+- volume: '325'
+  description: Proceedings of GTML 2025
+  volume_url: https://proceedings.mlr.press/v325
+  citeproc_url: https://proceedings.mlr.press/v325/assets/bib/citeproc.yaml
+- volume: '323'
+  description: Proceedings of CLeaR 2026
+  volume_url: https://proceedings.mlr.press/v323
+  citeproc_url: https://proceedings.mlr.press/v323/assets/bib/citeproc.yaml
+- volume: '322'
+  description: Proceedings of Unireps 2025
+  volume_url: https://proceedings.mlr.press/v322
+  citeproc_url: https://proceedings.mlr.press/v322/assets/bib/citeproc.yaml
+- volume: '321'
+  description: Proceedings of Topology, Algebra and Geometry in Data Science 2025
+  volume_url: https://proceedings.mlr.press/v321
+  citeproc_url: https://proceedings.mlr.press/v321/assets/bib/citeproc.yaml
+- volume: '320'
+  description: Proceedings of Analytical Connectionism 2026
+  volume_url: https://proceedings.mlr.press/v320
+  citeproc_url: https://proceedings.mlr.press/v320/assets/bib/citeproc.yaml
+- volume: '319'
+  description: Proceedings of IndabaX Nigeria 2026
+  volume_url: https://proceedings.mlr.press/v319
+  citeproc_url: https://proceedings.mlr.press/v319/assets/bib/citeproc.yaml
+- volume: '318'
+  description: Proceedings of Canadian Conference on AI
+  volume_url: https://proceedings.mlr.press/v318
+  citeproc_url: https://proceedings.mlr.press/v318/assets/bib/citeproc.yaml
+- volume: '317'
+  description: Proceedings of The Second AAAI Bridge Program on AI for Medicine and
+    Healthcare
+  volume_url: https://proceedings.mlr.press/v317
+  citeproc_url: https://proceedings.mlr.press/v317/assets/bib/citeproc.yaml
+- volume: '316'
+  description: Proceedings of COMPAYL 2025
+  volume_url: https://proceedings.mlr.press/v316
+  citeproc_url: https://proceedings.mlr.press/v316/assets/bib/citeproc.yaml
+- volume: '315'
+  description: Proceedings of MIDL 2026
+  volume_url: https://proceedings.mlr.press/v315
+  citeproc_url: https://proceedings.mlr.press/v315/assets/bib/citeproc.yaml
+- volume: '314'
+  description: Proceedings of AfriLang 2025
+  volume_url: https://proceedings.mlr.press/v314
+  citeproc_url: https://proceedings.mlr.press/v314/assets/bib/citeproc.yaml
+- volume: '313'
+  description: Proceedings of ALT 2026
+  volume_url: https://proceedings.mlr.press/v313
+  citeproc_url: https://proceedings.mlr.press/v313/assets/bib/citeproc.yaml
+- volume: '312'
+  description: Proceedings of Audio-AAAI 2026
+  volume_url: https://proceedings.mlr.press/v312
+  citeproc_url: https://proceedings.mlr.press/v312/assets/bib/citeproc.yaml
+- volume: '311'
+  description: Proceedings of MLCB 2025
+  volume_url: https://proceedings.mlr.press/v311
+  citeproc_url: https://proceedings.mlr.press/v311/assets/bib/citeproc.yaml
+- volume: '310'
+  description: Proceedings of Reliable AI Workshop at ACML
+  volume_url: https://proceedings.mlr.press/v310
+  citeproc_url: https://proceedings.mlr.press/v310/assets/bib/citeproc.yaml
+- volume: '309'
+  description: Proceedings of Swiss AI Days 2026
+  volume_url: https://proceedings.mlr.press/v309
+  citeproc_url: https://proceedings.mlr.press/v309/assets/bib/citeproc.yaml
+- volume: '308'
+  description: Proceedings of the AAAI NeuroAI Multimodal Workshop
+  volume_url: https://proceedings.mlr.press/v308
+  citeproc_url: https://proceedings.mlr.press/v308/assets/bib/citeproc.yaml
+- volume: '307'
+  description: Northern Lights Deep Learning Conference 2026
+  volume_url: https://proceedings.mlr.press/v307
+  citeproc_url: https://proceedings.mlr.press/v307/assets/bib/citeproc.yaml
+- volume: '306'
+  description: Proceedings of ICML 2026
+  volume_url: https://proceedings.mlr.press/v306
+  citeproc_url: https://proceedings.mlr.press/v306/assets/bib/citeproc.yaml
+- volume: '305'
+  description: Proceedings of CoRL 2025
+  volume_url: https://proceedings.mlr.press/v305
+  citeproc_url: https://proceedings.mlr.press/v305/assets/bib/citeproc.yaml
+- volume: '304'
+  description: Proceedings of ACML 2025
+  volume_url: https://proceedings.mlr.press/v304
+  citeproc_url: https://proceedings.mlr.press/v304/assets/bib/citeproc.yaml
+- volume: '303'
+  description: Emerging AI Technologies for Music
+  volume_url: https://proceedings.mlr.press/v303
+  citeproc_url: https://proceedings.mlr.press/v303/assets/bib/citeproc.yaml
+- volume: '302'
+  description: Deep Learning Indaba 2025
+  volume_url: https://proceedings.mlr.press/v302
+  citeproc_url: https://proceedings.mlr.press/v302/assets/bib/citeproc.yaml
+- volume: '301'
+  description: Proceedings of MIDL 2025
+  volume_url: https://proceedings.mlr.press/v301
+  citeproc_url: https://proceedings.mlr.press/v301/assets/bib/citeproc.yaml
+- volume: '300'
+  description: Proceedings of AISTATS 2026
+  volume_url: https://proceedings.mlr.press/v300
+  citeproc_url: https://proceedings.mlr.press/v300/assets/bib/citeproc.yaml
+- volume: '299'
+  description: Proceedings of CAMLIS 2025
+  volume_url: https://proceedings.mlr.press/v299
+  citeproc_url: https://proceedings.mlr.press/v299/assets/bib/citeproc.yaml
+- volume: '298'
+  description: Proceedings of MLHC 2025
+  volume_url: https://proceedings.mlr.press/v298
+  citeproc_url: https://proceedings.mlr.press/v298/assets/bib/citeproc.yaml
+- volume: '268'
+  description: AAAI 2024 Bridge Program on Continual Causality
+  volume_url: https://proceedings.mlr.press/v268
+  citeproc_url: https://proceedings.mlr.press/v268/assets/bib/citeproc.yaml
+- volume: '271'
+  description: Proceedings of ProbNum 2025
+  volume_url: https://proceedings.mlr.press/v271
+  citeproc_url: https://proceedings.mlr.press/v271/assets/bib/citeproc.yaml
+- volume: '276'
+  description: Proceedings of the NeurIPS 2023 Competitions and Demonstrations Track
+  volume_url: https://proceedings.mlr.press/v276
+  citeproc_url: https://proceedings.mlr.press/v276/assets/bib/citeproc.yaml
+- volume: '266'
+  description: Proceedings of COPA 2025
+  volume_url: https://proceedings.mlr.press/v266
+  citeproc_url: https://proceedings.mlr.press/v266/assets/bib/citeproc.yaml
+- volume: '269'
+  description: Proceedings of Learning on Graphs 2024
+  volume_url: https://proceedings.mlr.press/v269
+  citeproc_url: https://proceedings.mlr.press/v269/assets/bib/citeproc.yaml
+- volume: '284'
+  description: Proceedings of NeSy 2025
+  volume_url: https://proceedings.mlr.press/v284
+  citeproc_url: https://proceedings.mlr.press/v284/assets/bib/citeproc.yaml
+- volume: '278'
+  description: Proceedings of MLIC 2025
+  volume_url: https://proceedings.mlr.press/v278
+  citeproc_url: https://proceedings.mlr.press/v278/assets/bib/citeproc.yaml
+- volume: '277'
+  description: Proceedings of ML-DE 2025
+  volume_url: https://proceedings.mlr.press/v277
+  citeproc_url: https://proceedings.mlr.press/v277/assets/bib/citeproc.yaml
+- volume: '282'
+  description: Proceedings of NeuReps 2025
+  volume_url: https://proceedings.mlr.press/v282
+  citeproc_url: https://proceedings.mlr.press/v282/assets/bib/citeproc.yaml
+- volume: '297'
+  description: Proceedings of ML4H 2025
+  volume_url: https://proceedings.mlr.press/v297
+  citeproc_url: https://proceedings.mlr.press/v297/assets/bib/citeproc.yaml
+- volume: '267'
+  description: Proceedings of ICML 2025
+  volume_url: https://proceedings.mlr.press/v267
+  citeproc_url: https://proceedings.mlr.press/v267/assets/bib/citeproc.yaml
+- volume: '296'
+  description: '&quot;I Can&#39;t Believe It&#39;s Not Better&quot; ICLR Workshop
+    2025'
+  volume_url: https://proceedings.mlr.press/v296
+  citeproc_url: https://proceedings.mlr.press/v296/assets/bib/citeproc.yaml
+- volume: '295'
+  description: Proceedings of UK AI Conference 2024
+  volume_url: https://proceedings.mlr.press/v295
+  citeproc_url: https://proceedings.mlr.press/v295/assets/bib/citeproc.yaml
+- volume: '286'
+  description: Proceedings of UAI 2025
+  volume_url: https://proceedings.mlr.press/v286
+  citeproc_url: https://proceedings.mlr.press/v286/assets/bib/citeproc.yaml
+- volume: '294'
+  description: Proceedings of European Workshop on Algorithmic Fairness
+  volume_url: https://proceedings.mlr.press/v294
+  citeproc_url: https://proceedings.mlr.press/v294/assets/bib/citeproc.yaml
+- volume: '293'
+  description: Proceedings of AutoML 2025
+  volume_url: https://proceedings.mlr.press/v293
+  citeproc_url: https://proceedings.mlr.press/v293/assets/bib/citeproc.yaml
+- volume: '280'
+  description: Proceedings of CPAL 2025
+  volume_url: https://proceedings.mlr.press/v280
+  citeproc_url: https://proceedings.mlr.press/v280/assets/bib/citeproc.yaml
+- volume: '287'
+  description: Proceedings of CHIL 2025
+  volume_url: https://proceedings.mlr.press/v287
+  citeproc_url: https://proceedings.mlr.press/v287/assets/bib/citeproc.yaml
+- volume: '292'
+  description: TerraBytes at ICML 2025
+  volume_url: https://proceedings.mlr.press/v292
+  citeproc_url: https://proceedings.mlr.press/v292/assets/bib/citeproc.yaml
+- volume: '275'
+  description: Proceedings of CLeaR 2025
+  volume_url: https://proceedings.mlr.press/v275
+  citeproc_url: https://proceedings.mlr.press/v275/assets/bib/citeproc.yaml
+- volume: '285'
+  description: Proceedings of Unireps 2024
+  volume_url: https://proceedings.mlr.press/v285
+  citeproc_url: https://proceedings.mlr.press/v285/assets/bib/citeproc.yaml
+- volume: '291'
+  description: Proceedings of COLT 2025
+  volume_url: https://proceedings.mlr.press/v291
+  citeproc_url: https://proceedings.mlr.press/v291/assets/bib/citeproc.yaml
+- volume: '290'
+  description: Proceedings of ISIPTA 2025
+  volume_url: https://proceedings.mlr.press/v290
+  citeproc_url: https://proceedings.mlr.press/v290/assets/bib/citeproc.yaml
+- volume: '288'
+  description: Proceedings of Neurosymbolic Systems 2025
+  volume_url: https://proceedings.mlr.press/v288
+  citeproc_url: https://proceedings.mlr.press/v288/assets/bib/citeproc.yaml
+- volume: '289'
+  description: Proceedings of AABI 2025
+  volume_url: https://proceedings.mlr.press/v289
+  citeproc_url: https://proceedings.mlr.press/v289/assets/bib/citeproc.yaml
+- volume: '283'
+  description: Proceedings of L4DC 2025
+  volume_url: https://proceedings.mlr.press/v283
+  citeproc_url: https://proceedings.mlr.press/v283/assets/bib/citeproc.yaml
+- volume: '279'
+  description: Proceedings of Algorithmic Fairness Through the Lens of Metrics and
+    Evaluation 2024
+  volume_url: https://proceedings.mlr.press/v279
+  citeproc_url: https://proceedings.mlr.press/v279/assets/bib/citeproc.yaml
+- volume: '258'
+  description: Proceedings of AISTATS 2025
+  volume_url: https://proceedings.mlr.press/v258
+  citeproc_url: https://proceedings.mlr.press/v258/assets/bib/citeproc.yaml
+- volume: '281'
+  description: Proceedings of The First AAAI Bridge Program on AI for Medicine and
+    Healthcare
+  volume_url: https://proceedings.mlr.press/v281
+  citeproc_url: https://proceedings.mlr.press/v281/assets/bib/citeproc.yaml
+- volume: '273'
+  description: Proceedings of iRAISE 2025
+  volume_url: https://proceedings.mlr.press/v273
+  citeproc_url: https://proceedings.mlr.press/v273/assets/bib/citeproc.yaml
+- volume: '274'
+  description: Proceedings of CoLLAs 2024
+  volume_url: https://proceedings.mlr.press/v274
+  citeproc_url: https://proceedings.mlr.press/v274/assets/bib/citeproc.yaml
+- volume: '272'
+  description: Proceedings of ALT 2025
+  volume_url: https://proceedings.mlr.press/v272
+  citeproc_url: https://proceedings.mlr.press/v272/assets/bib/citeproc.yaml
+- volume: '259'
+  description: Proceedings or ML4H 2024
+  volume_url: https://proceedings.mlr.press/v259
+  citeproc_url: https://proceedings.mlr.press/v259/assets/bib/citeproc.yaml
+- volume: '264'
+  description: Proceedings of Large Foundation Models for Educational Assessment
+  volume_url: https://proceedings.mlr.press/v264
+  citeproc_url: https://proceedings.mlr.press/v264/assets/bib/citeproc.yaml
+- volume: '260'
+  description: Proceedings of ACML 2024
+  volume_url: https://proceedings.mlr.press/v260
+  citeproc_url: https://proceedings.mlr.press/v260/assets/bib/citeproc.yaml
+- volume: '265'
+  description: Proceedings of the Northern Lights Deep Learning Conference 2025
+  volume_url: https://proceedings.mlr.press/v265
+  citeproc_url: https://proceedings.mlr.press/v265/assets/bib/citeproc.yaml
+- volume: '270'
+  description: Proceedings of CoRL 2024
+  volume_url: https://proceedings.mlr.press/v270
+  citeproc_url: https://proceedings.mlr.press/v270/assets/bib/citeproc.yaml
+- volume: '250'
+  description: Proceedings of MIDL 2024
+  volume_url: https://proceedings.mlr.press/v250
+  citeproc_url: https://proceedings.mlr.press/v250/assets/bib/citeproc.yaml
+- volume: '251'
+  description: Proceedings of GRaM at ICML 2024
+  volume_url: https://proceedings.mlr.press/v251
+  citeproc_url: https://proceedings.mlr.press/v251/assets/bib/citeproc.yaml
+- volume: '262'
+  description: Proceedings of Efficient Natural Language and Signal Processing Workshop
+    at NeurIPS 2024
+  volume_url: https://proceedings.mlr.press/v262
+  citeproc_url: https://proceedings.mlr.press/v262/assets/bib/citeproc.yaml
+- volume: '263'
+  description: Proceedings of CLDD 2024
+  volume_url: https://proceedings.mlr.press/v263
+  citeproc_url: https://proceedings.mlr.press/v263/assets/bib/citeproc.yaml
+- volume: '252'
+  description: Proceedings of MLHC 2024
+  volume_url: https://proceedings.mlr.press/v252
+  citeproc_url: https://proceedings.mlr.press/v252/assets/bib/citeproc.yaml
+- volume: '254'
+  description: Proceedings of MICCAI COMPAYL 2024
+  volume_url: https://proceedings.mlr.press/v254
+  citeproc_url: https://proceedings.mlr.press/v254/assets/bib/citeproc.yaml
+- volume: '261'
+  description: Proceedings of MLCB 2024
+  volume_url: https://proceedings.mlr.press/v261
+  citeproc_url: https://proceedings.mlr.press/v261/assets/bib/citeproc.yaml
+- volume: r6
+  description: Proceedings of UAI 2008
+  volume_url: https://proceedings.mlr.press/r6
+  citeproc_url: https://proceedings.mlr.press/r6/assets/bib/citeproc.yaml
+- volume: '256'
+  description: Proceedings of AutoML 2024
+  volume_url: https://proceedings.mlr.press/v256
+  citeproc_url: https://proceedings.mlr.press/v256/assets/bib/citeproc.yaml
+- volume: '255'
+  description: Proceedings of ML Meets Differential Equations
+  volume_url: https://proceedings.mlr.press/v255
+  citeproc_url: https://proceedings.mlr.press/v255/assets/bib/citeproc.yaml
+- volume: '244'
+  description: Proceedings of UAI 2024
+  volume_url: https://proceedings.mlr.press/v244
+  citeproc_url: https://proceedings.mlr.press/v244/assets/bib/citeproc.yaml
+- volume: '230'
+  description: Proceedings of COPA 2024
+  volume_url: https://proceedings.mlr.press/v230
+  citeproc_url: https://proceedings.mlr.press/v230/assets/bib/citeproc.yaml
+- volume: '246'
+  description: Proceedings of PGM 2024
+  volume_url: https://proceedings.mlr.press/v246
+  citeproc_url: https://proceedings.mlr.press/v246/assets/bib/citeproc.yaml
+- volume: '249'
+  description: Proceedings of the 1st ContinualAI Unconference
+  volume_url: https://proceedings.mlr.press/v249
+  citeproc_url: https://proceedings.mlr.press/v249/assets/bib/citeproc.yaml
+- volume: '257'
+  description: AI for Education Workshop 2024
+  volume_url: https://proceedings.mlr.press/v257
+  citeproc_url: https://proceedings.mlr.press/v257/assets/bib/citeproc.yaml
+- volume: '228'
+  description: Proceedings of NeuReps 2023
+  volume_url: https://proceedings.mlr.press/v228
+  citeproc_url: https://proceedings.mlr.press/v228/assets/bib/citeproc.yaml
+- volume: '245'
+  description: Proceedings of MLIC 2024
+  volume_url: https://proceedings.mlr.press/v245
+  citeproc_url: https://proceedings.mlr.press/v245/assets/bib/citeproc.yaml
+- volume: '253'
+  description: AABI 2024 Proceedings
+  volume_url: https://proceedings.mlr.press/v253
+  citeproc_url: https://proceedings.mlr.press/v253/assets/bib/citeproc.yaml
+- volume: '248'
+  description: Proceedings of CHIL 2024
+  volume_url: https://proceedings.mlr.press/v248
+  citeproc_url: https://proceedings.mlr.press/v248/assets/bib/citeproc.yaml
+- volume: '235'
+  description: Proceedings of ICML 2024
+  volume_url: https://proceedings.mlr.press/v235
+  citeproc_url: https://proceedings.mlr.press/v235/assets/bib/citeproc.yaml
+- volume: '247'
+  description: Proceedings of COLT 2024
+  volume_url: https://proceedings.mlr.press/v247
+  citeproc_url: https://proceedings.mlr.press/v247/assets/bib/citeproc.yaml
+- volume: '242'
+  description: Proceedings of L4DC 2024
+  volume_url: https://proceedings.mlr.press/v242
+  citeproc_url: https://proceedings.mlr.press/v242/assets/bib/citeproc.yaml
+- volume: '241'
+  description: Proceedings of LIDTA 2023
+  volume_url: https://proceedings.mlr.press/v241
+  citeproc_url: https://proceedings.mlr.press/v241/assets/bib/citeproc.yaml
+- volume: '243'
+  description: Proceedings of UniReps
+  volume_url: https://proceedings.mlr.press/v243
+  citeproc_url: https://proceedings.mlr.press/v243/assets/bib/citeproc.yaml
+- volume: '226'
+  description: Proceedings of the NeurIPS 2023 Gaze Meets ML Workshop
+  volume_url: https://proceedings.mlr.press/v226
+  citeproc_url: https://proceedings.mlr.press/v226/assets/bib/citeproc.yaml
+- volume: '239'
+  description: '&quot;I Can&#39;t Believe It&#39;s Not Better&quot; NeurIPS Workshop
+    2023'
+  volume_url: https://proceedings.mlr.press/v239
+  citeproc_url: https://proceedings.mlr.press/v239/assets/bib/citeproc.yaml
+- volume: '238'
+  description: Proceedings of AISTATS 2024
+  volume_url: https://proceedings.mlr.press/v238
+  citeproc_url: https://proceedings.mlr.press/v238/assets/bib/citeproc.yaml
+- volume: '231'
+  description: Proceedings of Learning on Graphs 2023
+  volume_url: https://proceedings.mlr.press/v231
+  citeproc_url: https://proceedings.mlr.press/v231/assets/bib/citeproc.yaml
+- volume: '236'
+  description: Proceedings of CLeaR 2024
+  volume_url: https://proceedings.mlr.press/v236
+  citeproc_url: https://proceedings.mlr.press/v236/assets/bib/citeproc.yaml
+- volume: '240'
+  description: Proceedings of MLCB 2024
+  volume_url: https://proceedings.mlr.press/v240
+  citeproc_url: https://proceedings.mlr.press/v240/assets/bib/citeproc.yaml
+- volume: '237'
+  description: Proceedings of ALT 2024
+  volume_url: https://proceedings.mlr.press/v237
+  citeproc_url: https://proceedings.mlr.press/v237/assets/bib/citeproc.yaml
+- volume: '222'
+  description: Proceedings of ACML 2023
+  volume_url: https://proceedings.mlr.press/v222
+  citeproc_url: https://proceedings.mlr.press/v222/assets/bib/citeproc.yaml
+- volume: '227'
+  description: Proceedings of Medical Imaging with Deep Learning 2023
+  volume_url: https://proceedings.mlr.press/v227
+  citeproc_url: https://proceedings.mlr.press/v227/assets/bib/citeproc.yaml
+- volume: '233'
+  description: Proceedings of the Northern Lights Deep Learning Conference 2024
+  volume_url: https://proceedings.mlr.press/v233
+  citeproc_url: https://proceedings.mlr.press/v233/assets/bib/citeproc.yaml
+- volume: '234'
+  description: Proceedings of Conference on Parsimony and Learning 2024
+  volume_url: https://proceedings.mlr.press/v234
+  citeproc_url: https://proceedings.mlr.press/v234/assets/bib/citeproc.yaml
+- volume: '219'
+  description: Proceedings of Machine Learning for Healthcare 2023
+  volume_url: https://proceedings.mlr.press/v219
+  citeproc_url: https://proceedings.mlr.press/v219/assets/bib/citeproc.yaml
+- volume: '225'
+  description: Proceedings of the 3rd Machine Learning for Health Symposium
+  volume_url: https://proceedings.mlr.press/v225
+  citeproc_url: https://proceedings.mlr.press/v225/assets/bib/citeproc.yaml
+- volume: '207'
+  description: Proceedings of the 3rd TeachML Workshop
+  volume_url: https://proceedings.mlr.press/v207
+  citeproc_url: https://proceedings.mlr.press/v207/assets/bib/citeproc.yaml
+- volume: '224'
+  description: Proceedings of AutoML 2023
+  volume_url: https://proceedings.mlr.press/v224
+  citeproc_url: https://proceedings.mlr.press/v224/assets/bib/citeproc.yaml
+- volume: '229'
+  description: Proceedings of CoRL 2023
+  volume_url: https://proceedings.mlr.press/v229
+  citeproc_url: https://proceedings.mlr.press/v229/assets/bib/citeproc.yaml
+- volume: '223'
+  description: Proceedings of CAWS 2023
+  volume_url: https://proceedings.mlr.press/v223
+  citeproc_url: https://proceedings.mlr.press/v223/assets/bib/citeproc.yaml
+- volume: '232'
+  description: Proceedings of CoLLAs 2023
+  volume_url: https://proceedings.mlr.press/v232
+  citeproc_url: https://proceedings.mlr.press/v232/assets/bib/citeproc.yaml
+- volume: '221'
+  description: Proceedings of the 2nd Annual Topology, Algebra, and Geometry in Machine
+    Learning (TAG-ML)
+  volume_url: https://proceedings.mlr.press/v221
+  citeproc_url: https://proceedings.mlr.press/v221/assets/bib/citeproc.yaml
+- volume: '220'
+  description: Proceedings of the NeurIPS 2022 Competitions Track
+  volume_url: https://proceedings.mlr.press/v220
+  citeproc_url: https://proceedings.mlr.press/v220/assets/bib/citeproc.yaml
+- volume: '204'
+  description: COPA 2023 Proceedings
+  volume_url: https://proceedings.mlr.press/v204
+  citeproc_url: https://proceedings.mlr.press/v204/assets/bib/citeproc.yaml
+- volume: '213'
+  description: Proceedings of CLeaR 2023
+  volume_url: https://proceedings.mlr.press/v213
+  citeproc_url: https://proceedings.mlr.press/v213/assets/bib/citeproc.yaml
+- volume: '218'
+  description: Proceedings of KDD Workshop on Causal Discovery, Prediction and Decision
+    2023
+  volume_url: https://proceedings.mlr.press/v218
+  citeproc_url: https://proceedings.mlr.press/v218/assets/bib/citeproc.yaml
+- volume: '195'
+  description: Proceedings of COLT 2023
+  volume_url: https://proceedings.mlr.press/v195
+  citeproc_url: https://proceedings.mlr.press/v195/assets/bib/citeproc.yaml
+- volume: '215'
+  description: Proceedings of ISIPTA 2023
+  volume_url: https://proceedings.mlr.press/v215
+  citeproc_url: https://proceedings.mlr.press/v215/assets/bib/citeproc.yaml
+- volume: '217'
+  description: Proceedings of ICGI 2023
+  volume_url: https://proceedings.mlr.press/v217
+  citeproc_url: https://proceedings.mlr.press/v217/assets/bib/citeproc.yaml
+- volume: '202'
+  description: Proceedings of ICML 2023
+  volume_url: https://proceedings.mlr.press/v202
+  citeproc_url: https://proceedings.mlr.press/v202/assets/bib/citeproc.yaml
+- volume: '216'
+  description: Proceedings of UAI 2023
+  volume_url: https://proceedings.mlr.press/v216
+  citeproc_url: https://proceedings.mlr.press/v216/assets/bib/citeproc.yaml
+- volume: '209'
+  description: Proceedings of Conference on Health, Inference, and Learning 2023
+  volume_url: https://proceedings.mlr.press/v209
+  citeproc_url: https://proceedings.mlr.press/v209/assets/bib/citeproc.yaml
+- volume: '211'
+  description: Proceedings of L4DC 2023
+  volume_url: https://proceedings.mlr.press/v211
+  citeproc_url: https://proceedings.mlr.press/v211/assets/bib/citeproc.yaml
+- volume: '214'
+  description: Proceedings of AFCP 2022
+  volume_url: https://proceedings.mlr.press/v214
+  citeproc_url: https://proceedings.mlr.press/v214/assets/bib/citeproc.yaml
+- volume: '208'
+  description: Proceedings of the AAAI Bridge Symposium on Continual Causality 2023
+  volume_url: https://proceedings.mlr.press/v208
+  citeproc_url: https://proceedings.mlr.press/v208/assets/bib/citeproc.yaml
+- volume: '212'
+  description: Proceedings of the NeurIPS Cell Segmentation Challenge 2022
+  volume_url: https://proceedings.mlr.press/v212
+  citeproc_url: https://proceedings.mlr.press/v212/assets/bib/citeproc.yaml
+- volume: '189'
+  description: Proceedings of ACML 2022
+  volume_url: https://proceedings.mlr.press/v189
+  citeproc_url: https://proceedings.mlr.press/v189/assets/bib/citeproc.yaml
+- volume: '206'
+  description: Proceedings of AISTATS 2023
+  volume_url: https://proceedings.mlr.press/v206
+  citeproc_url: https://proceedings.mlr.press/v206/assets/bib/citeproc.yaml
+- volume: '210'
+  description: Proceedings of the NeurIPS 2022 Gaze Meets ML Workshop
+  volume_url: https://proceedings.mlr.press/v210
+  citeproc_url: https://proceedings.mlr.press/v210/assets/bib/citeproc.yaml
+- volume: '192'
+  description: Proceedings of the 3rd Workshop on Self-Supervised Learning
+  volume_url: https://proceedings.mlr.press/v192
+  citeproc_url: https://proceedings.mlr.press/v192/assets/bib/citeproc.yaml
+- volume: '205'
+  description: Proceedings of CoRL 2022
+  volume_url: https://proceedings.mlr.press/v205
+  citeproc_url: https://proceedings.mlr.press/v205/assets/bib/citeproc.yaml
+- volume: '187'
+  description: '&quot;I Can&#39;t Believe It&#39;s Not Better&quot; NeurIPS Workshop
+    2022'
+  volume_url: https://proceedings.mlr.press/v187
+  citeproc_url: https://proceedings.mlr.press/v187/assets/bib/citeproc.yaml
+- volume: '201'
+  description: Proceedings of ALT 2023
+  volume_url: https://proceedings.mlr.press/v201
+  citeproc_url: https://proceedings.mlr.press/v201/assets/bib/citeproc.yaml
+- volume: '197'
+  description: Proceedings of NeurReps Workshop 2022
+  volume_url: https://proceedings.mlr.press/v197
+  citeproc_url: https://proceedings.mlr.press/v197/assets/bib/citeproc.yaml
+- volume: '182'
+  description: Proceedings of MLHC 2022
+  volume_url: https://proceedings.mlr.press/v182
+  citeproc_url: https://proceedings.mlr.press/v182/assets/bib/citeproc.yaml
+- volume: '203'
+  description: Proceedings of Transfer Learning for NLP 2022
+  volume_url: https://proceedings.mlr.press/v203
+  citeproc_url: https://proceedings.mlr.press/v203/assets/bib/citeproc.yaml
+- volume: '166'
+  description: Proceedings of HEAR 2021
+  volume_url: https://proceedings.mlr.press/v166
+  citeproc_url: https://proceedings.mlr.press/v166/assets/bib/citeproc.yaml
+- volume: '191'
+  description: Proceedings of ECML/PKDD Workshop on Meta-Knowledge Transfer 2022
+  volume_url: https://proceedings.mlr.press/v191
+  citeproc_url: https://proceedings.mlr.press/v191/assets/bib/citeproc.yaml
+- volume: '198'
+  description: Proceedings of Learning on Graphs 2022
+  volume_url: https://proceedings.mlr.press/v198
+  citeproc_url: https://proceedings.mlr.press/v198/assets/bib/citeproc.yaml
+- volume: '200'
+  description: Proceedings of MLCB 2022
+  volume_url: https://proceedings.mlr.press/v200
+  citeproc_url: https://proceedings.mlr.press/v200/assets/bib/citeproc.yaml
+- volume: '172'
+  description: Proceedings of Medical Imaging with Deep Learning
+  volume_url: https://proceedings.mlr.press/v172
+  citeproc_url: https://proceedings.mlr.press/v172/assets/bib/citeproc.yaml
+- volume: '194'
+  description: Proceedings of Geometric Deep Learning in Medical Image Analysis
+  volume_url: https://proceedings.mlr.press/v194
+  citeproc_url: https://proceedings.mlr.press/v194/assets/bib/citeproc.yaml
+- volume: '199'
+  description: Proceedings of CoLLAs 2022
+  volume_url: https://proceedings.mlr.press/v199
+  citeproc_url: https://proceedings.mlr.press/v199/assets/bib/citeproc.yaml
+- volume: '193'
+  description: Proceedings of 2nd Machine Learning for Health Symposium
+  volume_url: https://proceedings.mlr.press/v193
+  citeproc_url: https://proceedings.mlr.press/v193/assets/bib/citeproc.yaml
+- volume: '196'
+  description: Proceedings of Topological, Algebraic and Geometric Learning Workshops
+    2022
+  volume_url: https://proceedings.mlr.press/v196
+  citeproc_url: https://proceedings.mlr.press/v196/assets/bib/citeproc.yaml
+- volume: '183'
+  description: Proceedings of LIDTA 2022
+  volume_url: https://proceedings.mlr.press/v183
+  citeproc_url: https://proceedings.mlr.press/v183/assets/bib/citeproc.yaml
+- volume: '181'
+  description: Proceedings of the NeurIPS 2021 Workshop on Pre-registration in Machine
+    Learning
+  volume_url: https://proceedings.mlr.press/v181
+  citeproc_url: https://proceedings.mlr.press/v181/assets/bib/citeproc.yaml
+- volume: '188'
+  description: Proceedings of AutoML-Conf 2022
+  volume_url: https://proceedings.mlr.press/v188
+  citeproc_url: https://proceedings.mlr.press/v188/assets/bib/citeproc.yaml
+- volume: '186'
+  description: Proceedings of PGM 2022
+  volume_url: https://proceedings.mlr.press/v186
+  citeproc_url: https://proceedings.mlr.press/v186/assets/bib/citeproc.yaml
+- volume: '190'
+  description: Proceedings of MSML 2022
+  volume_url: https://proceedings.mlr.press/v190
+  citeproc_url: https://proceedings.mlr.press/v190/assets/bib/citeproc.yaml
+- volume: '179'
+  description: Proceedings of the 11th Symposium on Conformal and Probabilistic Prediction
+    with Applications
+  volume_url: https://proceedings.mlr.press/v179
+  citeproc_url: https://proceedings.mlr.press/v179/assets/bib/citeproc.yaml
+- volume: '180'
+  description: Proceedings of UAI 2022
+  volume_url: https://proceedings.mlr.press/v180
+  citeproc_url: https://proceedings.mlr.press/v180/assets/bib/citeproc.yaml
+- volume: '185'
+  description: Proceedings of KDD Workshop on Causal Discovery 2022
+  volume_url: https://proceedings.mlr.press/v185
+  citeproc_url: https://proceedings.mlr.press/v185/assets/bib/citeproc.yaml
+- volume: '184'
+  description: Proceedings of ICML 2022 Workshop on Healthcare AI and COVID-19
+  volume_url: https://proceedings.mlr.press/v184
+  citeproc_url: https://proceedings.mlr.press/v184/assets/bib/citeproc.yaml
+- volume: '176'
+  description: Proceedings of the NeurIPS 2021 Competitions and Demonstrations Track
+  volume_url: https://proceedings.mlr.press/v176
+  citeproc_url: https://proceedings.mlr.press/v176/assets/bib/citeproc.yaml
+- volume: '162'
+  description: Proceedings of ICML 2022
+  volume_url: https://proceedings.mlr.press/v162
+  citeproc_url: https://proceedings.mlr.press/v162/assets/bib/citeproc.yaml
+- volume: '177'
+  description: Proceedings of CLeaR 2022
+  volume_url: https://proceedings.mlr.press/v177
+  citeproc_url: https://proceedings.mlr.press/v177/assets/bib/citeproc.yaml
+- volume: '178'
+  description: Proceedings of COLT 2022
+  volume_url: https://proceedings.mlr.press/v178
+  citeproc_url: https://proceedings.mlr.press/v178/assets/bib/citeproc.yaml
+- volume: '168'
+  description: Proceedings of Learning for Dynamics and Control 2022
+  volume_url: https://proceedings.mlr.press/v168
+  citeproc_url: https://proceedings.mlr.press/v168/assets/bib/citeproc.yaml
+- volume: '151'
+  description: Proceedings of AISTATS 2022
+  volume_url: https://proceedings.mlr.press/v151
+  citeproc_url: https://proceedings.mlr.press/v151/assets/bib/citeproc.yaml
+- volume: r0
+  description: Pre-proceedings of AISTATS 1995
+  volume_url: https://proceedings.mlr.press/r0
+  citeproc_url: https://proceedings.mlr.press/r0/assets/bib/citeproc.yaml
+- volume: '145'
+  description: Proceedings of MSML 2021
+  volume_url: https://proceedings.mlr.press/v145
+  citeproc_url: https://proceedings.mlr.press/v145/assets/bib/citeproc.yaml
+- volume: '159'
+  description: Proceedings of IWSSL 2021
+  volume_url: https://proceedings.mlr.press/v159
+  citeproc_url: https://proceedings.mlr.press/v159/assets/bib/citeproc.yaml
+- volume: '174'
+  description: Proceedings of CHIL 2022
+  volume_url: https://proceedings.mlr.press/v174
+  citeproc_url: https://proceedings.mlr.press/v174/assets/bib/citeproc.yaml
+- volume: '173'
+  description: Proceedings of ICCV 2021 DYAD Workshop
+  volume_url: https://proceedings.mlr.press/v173
+  citeproc_url: https://proceedings.mlr.press/v173/assets/bib/citeproc.yaml
+- volume: '167'
+  description: ALT 2022 Proceedings
+  volume_url: https://proceedings.mlr.press/v167
+  citeproc_url: https://proceedings.mlr.press/v167/assets/bib/citeproc.yaml
+- volume: '170'
+  description: Proceedings of the 2nd Teaching Machine Learning and Artificial Intelligence
+    Workshop
+  volume_url: https://proceedings.mlr.press/v170
+  citeproc_url: https://proceedings.mlr.press/v170/assets/bib/citeproc.yaml
+- volume: '171'
+  description: Proceedings of AFCR 2021
+  volume_url: https://proceedings.mlr.press/v171
+  citeproc_url: https://proceedings.mlr.press/v171/assets/bib/citeproc.yaml
+- volume: '163'
+  description: '&quot;I Can&#39;t Believe It&#39;s Not Better&quot; NeurIPS Workshop
+    2021'
+  volume_url: https://proceedings.mlr.press/v163
+  citeproc_url: https://proceedings.mlr.press/v163/assets/bib/citeproc.yaml
+- volume: '164'
+  description: Proceedings of CoRL 2021
+  volume_url: https://proceedings.mlr.press/v164
+  citeproc_url: https://proceedings.mlr.press/v164/assets/bib/citeproc.yaml
+- volume: '165'
+  description: Proceedings of MLCB 2021
+  volume_url: https://proceedings.mlr.press/v165
+  citeproc_url: https://proceedings.mlr.press/v165/assets/bib/citeproc.yaml
+- volume: '161'
+  description: Proceedings of UAI 2021
+  volume_url: https://proceedings.mlr.press/v161
+  citeproc_url: https://proceedings.mlr.press/v161/assets/bib/citeproc.yaml
+- volume: '160'
+  description: Proceedings of Causal Analysis Workshop 2021
+  volume_url: https://proceedings.mlr.press/v160
+  citeproc_url: https://proceedings.mlr.press/v160/assets/bib/citeproc.yaml
+- volume: '158'
+  description: ML4H Symposium 2021
+  volume_url: https://proceedings.mlr.press/v158
+  citeproc_url: https://proceedings.mlr.press/v158/assets/bib/citeproc.yaml
+- volume: '157'
+  description: Proceedings of ACML 2021
+  volume_url: https://proceedings.mlr.press/v157
+  citeproc_url: https://proceedings.mlr.press/v157/assets/bib/citeproc.yaml
+- volume: '149'
+  description: Proceedings of Machine Learning for Healthcare 2021
+  volume_url: https://proceedings.mlr.press/v149
+  citeproc_url: https://proceedings.mlr.press/v149/assets/bib/citeproc.yaml
+- volume: '155'
+  description: Proceedings of CoRL 2020
+  volume_url: https://proceedings.mlr.press/v155
+  citeproc_url: https://proceedings.mlr.press/v155/assets/bib/citeproc.yaml
+- volume: '154'
+  description: Proceedings of LIDTA 2021
+  volume_url: https://proceedings.mlr.press/v154
+  citeproc_url: https://proceedings.mlr.press/v154/assets/bib/citeproc.yaml
+- volume: '152'
+  description: COPA 2021 Proceedings
+  volume_url: https://proceedings.mlr.press/v152
+  citeproc_url: https://proceedings.mlr.press/v152/assets/bib/citeproc.yaml
+- volume: '142'
+  description: Proceedings of 2nd Workshop on Diversity in Artificial Intelligence
+  volume_url: https://proceedings.mlr.press/v142
+  citeproc_url: https://proceedings.mlr.press/v142/assets/bib/citeproc.yaml
+- volume: '156'
+  description: Proceedings of COMPAY 2021
+  volume_url: https://proceedings.mlr.press/v156
+  citeproc_url: https://proceedings.mlr.press/v156/assets/bib/citeproc.yaml
+- volume: '153'
+  description: Proceedings of ICGI 2020
+  volume_url: https://proceedings.mlr.press/v153
+  citeproc_url: https://proceedings.mlr.press/v153/assets/bib/citeproc.yaml
+- volume: '143'
+  description: Proceedings of MIDL 2021
+  volume_url: https://proceedings.mlr.press/v143
+  citeproc_url: https://proceedings.mlr.press/v143/assets/bib/citeproc.yaml
+- volume: '140'
+  description: Proceedings of AAAI Workshop on Meta-Learning and MetaDL Challenge
+  volume_url: https://proceedings.mlr.press/v140
+  citeproc_url: https://proceedings.mlr.press/v140/assets/bib/citeproc.yaml
+- volume: '147'
+  description: Proceedings of ISIPTA 2021
+  volume_url: https://proceedings.mlr.press/v147
+  citeproc_url: https://proceedings.mlr.press/v147/assets/bib/citeproc.yaml
+- volume: '133'
+  description: NeurIPS 2020 Competition and Demonstration Track
+  volume_url: https://proceedings.mlr.press/v133
+  citeproc_url: https://proceedings.mlr.press/v133/assets/bib/citeproc.yaml
+- volume: '150'
+  description: Proceedings of KDD Workshop on Causal Discovery 2021
+  volume_url: https://proceedings.mlr.press/v150
+  citeproc_url: https://proceedings.mlr.press/v150/assets/bib/citeproc.yaml
+- volume: '134'
+  description: Proceedings of COLT 2021
+  volume_url: https://proceedings.mlr.press/v134
+  citeproc_url: https://proceedings.mlr.press/v134/assets/bib/citeproc.yaml
+- volume: '148'
+  description: Workshop on Preregistration in Machine Learning
+  volume_url: https://proceedings.mlr.press/v148
+  citeproc_url: https://proceedings.mlr.press/v148/assets/bib/citeproc.yaml
+- volume: '139'
+  description: Proceedings of ICML 2021
+  volume_url: https://proceedings.mlr.press/v139
+  citeproc_url: https://proceedings.mlr.press/v139/assets/bib/citeproc.yaml
+- volume: '144'
+  description: Proceedings of Learning for Dynamics and Control 2021
+  volume_url: https://proceedings.mlr.press/v144
+  citeproc_url: https://proceedings.mlr.press/v144/assets/bib/citeproc.yaml
+- volume: '146'
+  description: Proceedings of AAAI Symposium on Survival Prediction - Algorithms,
+    Challenges, and Applications
+  volume_url: https://proceedings.mlr.press/v146
+  citeproc_url: https://proceedings.mlr.press/v146/assets/bib/citeproc.yaml
+- volume: r5
+  description: Proceedings of AISTATS 2005
+  volume_url: https://proceedings.mlr.press/r5
+  citeproc_url: https://proceedings.mlr.press/r5/assets/bib/citeproc.yaml
+- volume: r4
+  description: Proceedings of AISTATS 2003
+  volume_url: https://proceedings.mlr.press/r4
+  citeproc_url: https://proceedings.mlr.press/r4/assets/bib/citeproc.yaml
+- volume: r3
+  description: Proceedings of AISTATS 2001
+  volume_url: https://proceedings.mlr.press/r3
+  citeproc_url: https://proceedings.mlr.press/r3/assets/bib/citeproc.yaml
+- volume: r2
+  description: Proceedings of AISTATS 1999
+  volume_url: https://proceedings.mlr.press/r2
+  citeproc_url: https://proceedings.mlr.press/r2/assets/bib/citeproc.yaml
+- volume: r1
+  description: Proceedings of AISTATS 1997
+  volume_url: https://proceedings.mlr.press/r1
+  citeproc_url: https://proceedings.mlr.press/r1/assets/bib/citeproc.yaml
+- volume: '141'
+  description: Proceedings of the First Teaching Machine Learning and Artificial Intelligence
+    Workshop
+  volume_url: https://proceedings.mlr.press/v141
+  citeproc_url: https://proceedings.mlr.press/v141/assets/bib/citeproc.yaml
+- volume: '130'
+  description: Proceedings of AISTATS 2021
+  volume_url: https://proceedings.mlr.press/v130
+  citeproc_url: https://proceedings.mlr.press/v130/assets/bib/citeproc.yaml
+- volume: '132'
+  description: ALT 2021 Proceedings
+  volume_url: https://proceedings.mlr.press/v132
+  citeproc_url: https://proceedings.mlr.press/v132/assets/bib/citeproc.yaml
+- volume: '137'
+  description: '&quot;I Can&#39;t Believe It&#39;s Not Better&quot; NeurIPS Workshop
+    2020'
+  volume_url: https://proceedings.mlr.press/v137
+  citeproc_url: https://proceedings.mlr.press/v137/assets/bib/citeproc.yaml
+- volume: '138'
+  description: Proceedings of PGM 2020
+  volume_url: https://proceedings.mlr.press/v138
+  citeproc_url: https://proceedings.mlr.press/v138/assets/bib/citeproc.yaml
+- volume: '136'
+  description: NeurIPS 2020 ML4H Workshop
+  volume_url: https://proceedings.mlr.press/v136
+  citeproc_url: https://proceedings.mlr.press/v136/assets/bib/citeproc.yaml
+- volume: '122'
+  description: Proceedings of 3rd Workshop on AI in Affective Computing
+  volume_url: https://proceedings.mlr.press/v122
+  citeproc_url: https://proceedings.mlr.press/v122/assets/bib/citeproc.yaml
+- volume: '119'
+  description: Proceedings of ICML 2020
+  volume_url: https://proceedings.mlr.press/v119
+  citeproc_url: https://proceedings.mlr.press/v119/assets/bib/citeproc.yaml
+- volume: '129'
+  description: Proceedings of ACML 2020
+  volume_url: https://proceedings.mlr.press/v129
+  citeproc_url: https://proceedings.mlr.press/v129/assets/bib/citeproc.yaml
+- volume: '121'
+  description: Proceedings of MIDL 2020
+  volume_url: https://proceedings.mlr.press/v121
+  citeproc_url: https://proceedings.mlr.press/v121/assets/bib/citeproc.yaml
+- volume: '126'
+  description: Proceedings of Machine Learning for Healthcare 2020
+  volume_url: https://proceedings.mlr.press/v126
+  citeproc_url: https://proceedings.mlr.press/v126/assets/bib/citeproc.yaml
+- volume: '131'
+  description: Proceedings of the International Workshop on Self-Supervised Learning
+  volume_url: https://proceedings.mlr.press/v131
+  citeproc_url: https://proceedings.mlr.press/v131/assets/bib/citeproc.yaml
+- volume: '124'
+  description: Proceedings of UAI 2020
+  volume_url: https://proceedings.mlr.press/v124
+  citeproc_url: https://proceedings.mlr.press/v124/assets/bib/citeproc.yaml
+- volume: '127'
+  description: KDD 2020 Workshop on Causal Discovery
+  volume_url: https://proceedings.mlr.press/v127
+  citeproc_url: https://proceedings.mlr.press/v127/assets/bib/citeproc.yaml
+- volume: '123'
+  description: NeurIPS 2019 Competition and Demonstration Track
+  volume_url: https://proceedings.mlr.press/v123
+  citeproc_url: https://proceedings.mlr.press/v123/assets/bib/citeproc.yaml
+- volume: '107'
+  description: Proceedings of MSML 2020
+  volume_url: https://proceedings.mlr.press/v107
+  citeproc_url: https://proceedings.mlr.press/v107/assets/bib/citeproc.yaml
+- volume: '128'
+  description: COPA 2020 Proceedings
+  volume_url: https://proceedings.mlr.press/v128
+  citeproc_url: https://proceedings.mlr.press/v128/assets/bib/citeproc.yaml
+- volume: '115'
+  description: Proceedings of UAI 2019
+  volume_url: https://proceedings.mlr.press/v115
+  citeproc_url: https://proceedings.mlr.press/v115/assets/bib/citeproc.yaml
+- volume: '120'
+  description: Proceedings of Learning for Dynamics and Control
+  volume_url: https://proceedings.mlr.press/v120
+  citeproc_url: https://proceedings.mlr.press/v120/assets/bib/citeproc.yaml
+- volume: '125'
+  description: COLT 2020 Proceedings
+  volume_url: https://proceedings.mlr.press/v125
+  citeproc_url: https://proceedings.mlr.press/v125/assets/bib/citeproc.yaml
+- volume: '108'
+  description: Proceedings of AISTATS 2020
+  volume_url: https://proceedings.mlr.press/v108
+  citeproc_url: https://proceedings.mlr.press/v108/assets/bib/citeproc.yaml
+- volume: '116'
+  description: NeurIPS 2019 ML4H Workshop
+  volume_url: https://proceedings.mlr.press/v116
+  citeproc_url: https://proceedings.mlr.press/v116/assets/bib/citeproc.yaml
+- volume: '86'
+  description: IJCAI workshop on AI and Affective Computing
+  volume_url: https://proceedings.mlr.press/v86
+  citeproc_url: https://proceedings.mlr.press/v86/assets/bib/citeproc.yaml
+- volume: '118'
+  description: AABI 2019 Proceedings
+  volume_url: https://proceedings.mlr.press/v118
+  citeproc_url: https://proceedings.mlr.press/v118/assets/bib/citeproc.yaml
+- volume: '117'
+  description: ALT 2020 Proceedings
+  volume_url: https://proceedings.mlr.press/v117
+  citeproc_url: https://proceedings.mlr.press/v117/assets/bib/citeproc.yaml
+- volume: '106'
+  description: Proceedings of Machine Learning for Healthcare 2019
+  volume_url: https://proceedings.mlr.press/v106
+  citeproc_url: https://proceedings.mlr.press/v106/assets/bib/citeproc.yaml
+- volume: '101'
+  description: ACML 2019 Proceedings
+  volume_url: https://proceedings.mlr.press/v101
+  citeproc_url: https://proceedings.mlr.press/v101/assets/bib/citeproc.yaml
+- volume: '109'
+  description: Workshop on Online Recommender Systems and User Modeling 2019
+  volume_url: https://proceedings.mlr.press/v109
+  citeproc_url: https://proceedings.mlr.press/v109/assets/bib/citeproc.yaml
+- volume: '105'
+  description: Workshop on Conformal and Probabilistic Prediction with Applications
+    (COPA) 2019
+  volume_url: https://proceedings.mlr.press/v105
+  citeproc_url: https://proceedings.mlr.press/v105/assets/bib/citeproc.yaml
+- volume: '104'
+  description: KDD Workshop on Causal Discovery 2019
+  volume_url: https://proceedings.mlr.press/v104
+  citeproc_url: https://proceedings.mlr.press/v104/assets/bib/citeproc.yaml
+- volume: '103'
+  description: ISIPTA 2019
+  volume_url: https://proceedings.mlr.press/v103
+  citeproc_url: https://proceedings.mlr.press/v103/assets/bib/citeproc.yaml
+- volume: '102'
+  description: Proceedings of MIDL 2019
+  volume_url: https://proceedings.mlr.press/v102
+  citeproc_url: https://proceedings.mlr.press/v102/assets/bib/citeproc.yaml
+- volume: '97'
+  description: Proceedings of ICML 2019
+  volume_url: https://proceedings.mlr.press/v97
+  citeproc_url: https://proceedings.mlr.press/v97/assets/bib/citeproc.yaml
+- volume: '96'
+  description: AABI 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v96
+  citeproc_url: https://proceedings.mlr.press/v96/assets/bib/citeproc.yaml
+- volume: '89'
+  description: Proceedings of AISTATS 2019
+  volume_url: https://proceedings.mlr.press/v89
+  citeproc_url: https://proceedings.mlr.press/v89/assets/bib/citeproc.yaml
+- volume: '93'
+  description: ICGI 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v93
+  citeproc_url: https://proceedings.mlr.press/v93/assets/bib/citeproc.yaml
+- volume: '100'
+  description: CoRL 2019
+  volume_url: https://proceedings.mlr.press/v100
+  citeproc_url: https://proceedings.mlr.press/v100/assets/bib/citeproc.yaml
+- volume: '99'
+  description: COLT 2019
+  volume_url: https://proceedings.mlr.press/v99
+  citeproc_url: https://proceedings.mlr.press/v99/assets/bib/citeproc.yaml
+- volume: '98'
+  description: ALT 2019 Proceedings
+  volume_url: https://proceedings.mlr.press/v98
+  citeproc_url: https://proceedings.mlr.press/v98/assets/bib/citeproc.yaml
+- volume: '85'
+  description: Proceedings of Machine Learning for Healthcare 2018
+  volume_url: https://proceedings.mlr.press/v85
+  citeproc_url: https://proceedings.mlr.press/v85/assets/bib/citeproc.yaml
+- volume: '94'
+  description: LIDTA 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v94
+  citeproc_url: https://proceedings.mlr.press/v94/assets/bib/citeproc.yaml
+- volume: '95'
+  description: ACML 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v95
+  citeproc_url: https://proceedings.mlr.press/v95/assets/bib/citeproc.yaml
+- volume: '87'
+  description: CoRL 2018
+  volume_url: https://proceedings.mlr.press/v87
+  citeproc_url: https://proceedings.mlr.press/v87/assets/bib/citeproc.yaml
+- volume: '92'
+  description: 2018 KDD Workshop on Causal Discovery
+  volume_url: https://proceedings.mlr.press/v92
+  citeproc_url: https://proceedings.mlr.press/v92/assets/bib/citeproc.yaml
+- volume: '82'
+  description: Proceedings of PAPIs 2017
+  volume_url: https://proceedings.mlr.press/v82
+  citeproc_url: https://proceedings.mlr.press/v82/assets/bib/citeproc.yaml
+- volume: '88'
+  description: Proceedings of COST 2018
+  volume_url: https://proceedings.mlr.press/v88
+  citeproc_url: https://proceedings.mlr.press/v88/assets/bib/citeproc.yaml
+- volume: '75'
+  description: Proceedings of COLT 2018
+  volume_url: https://proceedings.mlr.press/v75
+  citeproc_url: https://proceedings.mlr.press/v75/assets/bib/citeproc.yaml
+- volume: '80'
+  description: Proceedings of ICML 2018
+  volume_url: https://proceedings.mlr.press/v80
+  citeproc_url: https://proceedings.mlr.press/v80/assets/bib/citeproc.yaml
+- volume: '91'
+  description: COPA 2018
+  volume_url: https://proceedings.mlr.press/v91
+  citeproc_url: https://proceedings.mlr.press/v91/assets/bib/citeproc.yaml
+- volume: '90'
+  description: ADE Identification
+  volume_url: https://proceedings.mlr.press/v90
+  citeproc_url: https://proceedings.mlr.press/v90/assets/bib/citeproc.yaml
+- volume: '83'
+  description: ALT 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v83
+  citeproc_url: https://proceedings.mlr.press/v83/assets/bib/citeproc.yaml
+- volume: '84'
+  description: AISTATS 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v84
+  citeproc_url: https://proceedings.mlr.press/v84/assets/bib/citeproc.yaml
+- volume: '81'
+  description: FAT* 2018 Proceedings
+  volume_url: https://proceedings.mlr.press/v81
+  citeproc_url: https://proceedings.mlr.press/v81/assets/bib/citeproc.yaml
+- volume: '79'
+  description: Open Algorithm Selection Challenge 2017
+  volume_url: https://proceedings.mlr.press/v79
+  citeproc_url: https://proceedings.mlr.press/v79/assets/bib/citeproc.yaml
+- volume: '68'
+  description: Proceedings of Machine Learning for Healthcare 2017
+  volume_url: https://proceedings.mlr.press/v68
+  citeproc_url: https://proceedings.mlr.press/v68/assets/bib/citeproc.yaml
+- volume: '77'
+  description: ACML 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v77
+  citeproc_url: https://proceedings.mlr.press/v77/assets/bib/citeproc.yaml
+- volume: '78'
+  description: CoRL 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v78
+  citeproc_url: https://proceedings.mlr.press/v78/assets/bib/citeproc.yaml
+- volume: '74'
+  description: LIDTA 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v74
+  citeproc_url: https://proceedings.mlr.press/v74/assets/bib/citeproc.yaml
+- volume: '76'
+  description: ALT 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v76
+  citeproc_url: https://proceedings.mlr.press/v76/assets/bib/citeproc.yaml
+- volume: '72'
+  description: Conference on Probabilistic Graphical Models 2018
+  volume_url: https://proceedings.mlr.press/v72
+  citeproc_url: https://proceedings.mlr.press/v72/assets/bib/citeproc.yaml
+- volume: '73'
+  description: 2017 Workshop on Advanced Methodologies for Bayesian Networks
+  volume_url: https://proceedings.mlr.press/v73
+  citeproc_url: https://proceedings.mlr.press/v73/assets/bib/citeproc.yaml
+- volume: '71'
+  description: Proceedings of the KDD 2017 Workshop on Anomaly Detection in Finance
+  volume_url: https://proceedings.mlr.press/v71
+  citeproc_url: https://proceedings.mlr.press/v71/assets/bib/citeproc.yaml
+- volume: '70'
+  description: Proceedings of ICML 2017
+  volume_url: https://proceedings.mlr.press/v70
+  citeproc_url: https://proceedings.mlr.press/v70/assets/bib/citeproc.yaml
+- volume: '69'
+  description: MIH 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v69
+  citeproc_url: https://proceedings.mlr.press/v69/assets/bib/citeproc.yaml
+- volume: '67'
+  description: 3rd International Conference on Predictive Applications and APIs
+  volume_url: https://proceedings.mlr.press/v67
+  citeproc_url: https://proceedings.mlr.press/v67/assets/bib/citeproc.yaml
+- volume: '66'
+  description: 1st IJCAI Workshop on Artificial Intelligence in Affective Computing
+  volume_url: https://proceedings.mlr.press/v66
+  citeproc_url: https://proceedings.mlr.press/v66/assets/bib/citeproc.yaml
+- volume: '65'
+  description: COLT 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v65
+  citeproc_url: https://proceedings.mlr.press/v65/assets/bib/citeproc.yaml
+- volume: '62'
+  description: ISIPTA &#39;17 Proceedings
+  volume_url: https://proceedings.mlr.press/v62
+  citeproc_url: https://proceedings.mlr.press/v62/assets/bib/citeproc.yaml
+- volume: '60'
+  description: Workshop on Conformal and Probabilistic Prediction with Applications
+    (COPA) 2017
+  volume_url: https://proceedings.mlr.press/v60
+  citeproc_url: https://proceedings.mlr.press/v60/assets/bib/citeproc.yaml
+- volume: '58'
+  description: NIPS 2016 Workshop on Imperfect Decision Makers
+  volume_url: https://proceedings.mlr.press/v58
+  citeproc_url: https://proceedings.mlr.press/v58/assets/bib/citeproc.yaml
+- volume: '54'
+  description: AISTATS 2017 Proceedings
+  volume_url: https://proceedings.mlr.press/v54
+  citeproc_url: https://proceedings.mlr.press/v54/assets/bib/citeproc.yaml
+- volume: '64'
+  description: AutoML 2016 Workshop Proceedings
+  volume_url: https://proceedings.mlr.press/v64
+  citeproc_url: https://proceedings.mlr.press/v64/assets/bib/citeproc.yaml
+- volume: '63'
+  description: ACML 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v63
+  citeproc_url: https://proceedings.mlr.press/v63/assets/bib/citeproc.yaml
+- volume: '57'
+  description: ICGI 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v57
+  citeproc_url: https://proceedings.mlr.press/v57/assets/bib/citeproc.yaml
+- volume: '56'
+  description: Proceedings of Machine Learning for Healthcare 2016
+  volume_url: https://proceedings.mlr.press/v56
+  citeproc_url: https://proceedings.mlr.press/v56/assets/bib/citeproc.yaml
+- volume: '55'
+  description: NIPS 2016 Time Series Workshop
+  volume_url: https://proceedings.mlr.press/v55
+  citeproc_url: https://proceedings.mlr.press/v55/assets/bib/citeproc.yaml
+- volume: '53'
+  description: BigMine 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v53
+  citeproc_url: https://proceedings.mlr.press/v53/assets/bib/citeproc.yaml
+- volume: '52'
+  description: PGM 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v52
+  citeproc_url: https://proceedings.mlr.press/v52/assets/bib/citeproc.yaml
+- volume: '51'
+  description: AISTATS 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v51
+  citeproc_url: https://proceedings.mlr.press/v51/assets/bib/citeproc.yaml
+- volume: '50'
+  description: PAPIs 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v50
+  citeproc_url: https://proceedings.mlr.press/v50/assets/bib/citeproc.yaml
+- volume: '49'
+  description: COLT 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v49
+  citeproc_url: https://proceedings.mlr.press/v49/assets/bib/citeproc.yaml
+- volume: '48'
+  description: ICML 2016 Proceedings
+  volume_url: https://proceedings.mlr.press/v48
+  citeproc_url: https://proceedings.mlr.press/v48/assets/bib/citeproc.yaml
+- volume: '47'
+  description: ECML/PKDD Workshop on Statistically Sound Data Mining 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v47
+  citeproc_url: https://proceedings.mlr.press/v47/assets/bib/citeproc.yaml
+- volume: '46'
+  description: Neural Connectomics Workshop 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v46
+  citeproc_url: https://proceedings.mlr.press/v46/assets/bib/citeproc.yaml
+- volume: '45'
+  description: ACML 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v45
+  citeproc_url: https://proceedings.mlr.press/v45/assets/bib/citeproc.yaml
+- volume: '44'
+  description: NIPS Workshop on Feature Extraction 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v44
+  citeproc_url: https://proceedings.mlr.press/v44/assets/bib/citeproc.yaml
+- volume: '43'
+  description: MLIS 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v43
+  citeproc_url: https://proceedings.mlr.press/v43/assets/bib/citeproc.yaml
+- volume: '42'
+  description: HEPML 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v42
+  citeproc_url: https://proceedings.mlr.press/v42/assets/bib/citeproc.yaml
+- volume: '41'
+  description: BigMine 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v41
+  citeproc_url: https://proceedings.mlr.press/v41/assets/bib/citeproc.yaml
+- volume: '40'
+  description: COLT 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v40
+  citeproc_url: https://proceedings.mlr.press/v40/assets/bib/citeproc.yaml
+- volume: '39'
+  description: ACML 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v39
+  citeproc_url: https://proceedings.mlr.press/v39/assets/bib/citeproc.yaml
+- volume: '38'
+  description: AISTATS 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v38
+  citeproc_url: https://proceedings.mlr.press/v38/assets/bib/citeproc.yaml
+- volume: '37'
+  description: ICML 2015 Proceedings
+  volume_url: https://proceedings.mlr.press/v37
+  citeproc_url: https://proceedings.mlr.press/v37/assets/bib/citeproc.yaml
+- volume: '36'
+  description: BIGMINE 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v36
+  citeproc_url: https://proceedings.mlr.press/v36/assets/bib/citeproc.yaml
+- volume: '35'
+  description: COLT 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v35
+  citeproc_url: https://proceedings.mlr.press/v35/assets/bib/citeproc.yaml
+- volume: '34'
+  description: ICGI 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v34
+  citeproc_url: https://proceedings.mlr.press/v34/assets/bib/citeproc.yaml
+- volume: '33'
+  description: AISTATS 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v33
+  citeproc_url: https://proceedings.mlr.press/v33/assets/bib/citeproc.yaml
+- volume: '32'
+  description: ICML 2014 Proceedings
+  volume_url: https://proceedings.mlr.press/v32
+  citeproc_url: https://proceedings.mlr.press/v32/assets/bib/citeproc.yaml
+- volume: '31'
+  description: AISTATS 2013 Proceedings
+  volume_url: https://proceedings.mlr.press/v31
+  citeproc_url: https://proceedings.mlr.press/v31/assets/bib/citeproc.yaml
+- volume: '30'
+  description: COLT 2013 Proceedings
+  volume_url: https://proceedings.mlr.press/v30
+  citeproc_url: https://proceedings.mlr.press/v30/assets/bib/citeproc.yaml
+- volume: '29'
+  description: ACML 2013 Proceedings
+  volume_url: https://proceedings.mlr.press/v29
+  citeproc_url: https://proceedings.mlr.press/v29/assets/bib/citeproc.yaml
+- volume: '28'
+  description: ICML 2013 Proceedings
+  volume_url: https://proceedings.mlr.press/v28
+  citeproc_url: https://proceedings.mlr.press/v28/assets/bib/citeproc.yaml
+- volume: '27'
+  description: Unsupervised and Transfer Learning Workshop at ICML 2011
+  volume_url: https://proceedings.mlr.press/v27
+  citeproc_url: https://proceedings.mlr.press/v27/assets/bib/citeproc.yaml
+- volume: '26'
+  description: On-line Trading of Exploration and Exploitation 2011 Proceedings
+  volume_url: https://proceedings.mlr.press/v26
+  citeproc_url: https://proceedings.mlr.press/v26/assets/bib/citeproc.yaml
+- volume: '25'
+  description: ACML 2012 Proceedings
+  volume_url: https://proceedings.mlr.press/v25
+  citeproc_url: https://proceedings.mlr.press/v25/assets/bib/citeproc.yaml
+- volume: '24'
+  description: EWRL 2012 Proceedings
+  volume_url: https://proceedings.mlr.press/v24
+  citeproc_url: https://proceedings.mlr.press/v24/assets/bib/citeproc.yaml
+- volume: '23'
+  description: COLT 2012 Proceedings
+  volume_url: https://proceedings.mlr.press/v23
+  citeproc_url: https://proceedings.mlr.press/v23/assets/bib/citeproc.yaml
+- volume: '22'
+  description: AISTATS 2012 Proceedings
+  volume_url: https://proceedings.mlr.press/v22
+  citeproc_url: https://proceedings.mlr.press/v22/assets/bib/citeproc.yaml
+- volume: '21'
+  description: ICGI 2012 Proceedings
+  volume_url: https://proceedings.mlr.press/v21
+  citeproc_url: https://proceedings.mlr.press/v21/assets/bib/citeproc.yaml
+- volume: '20'
+  description: ACML 2011 Proceedings
+  volume_url: https://proceedings.mlr.press/v20
+  citeproc_url: https://proceedings.mlr.press/v20/assets/bib/citeproc.yaml
+- volume: '19'
+  description: COLT 2011 Proceedings
+  volume_url: https://proceedings.mlr.press/v19
+  citeproc_url: https://proceedings.mlr.press/v19/assets/bib/citeproc.yaml
+- volume: '18'
+  description: KDD Cup 2011
+  volume_url: https://proceedings.mlr.press/v18
+  citeproc_url: https://proceedings.mlr.press/v18/assets/bib/citeproc.yaml
+- volume: '17'
+  description: Workshop on Applications of Pattern Analysis (WAPA) 2011 Proceedings
+  volume_url: https://proceedings.mlr.press/v17
+  citeproc_url: https://proceedings.mlr.press/v17/assets/bib/citeproc.yaml
+- volume: '16'
+  description: Active Learning and Experimental Design Workshop
+  volume_url: https://proceedings.mlr.press/v16
+  citeproc_url: https://proceedings.mlr.press/v16/assets/bib/citeproc.yaml
+- volume: '15'
+  description: AISTATS 2011 Proceedings
+  volume_url: https://proceedings.mlr.press/v15
+  citeproc_url: https://proceedings.mlr.press/v15/assets/bib/citeproc.yaml
+- volume: '14'
+  description: Proceedings of the Learning to Rank Challenge
+  volume_url: https://proceedings.mlr.press/v14
+  citeproc_url: https://proceedings.mlr.press/v14/assets/bib/citeproc.yaml
+- volume: '13'
+  description: ACML 2010 Proceedings
+  volume_url: https://proceedings.mlr.press/v13
+  citeproc_url: https://proceedings.mlr.press/v13/assets/bib/citeproc.yaml
+- volume: '12'
+  description: NIPS Mini-Symposium on Causality in Time Series
+  volume_url: https://proceedings.mlr.press/v12
+  citeproc_url: https://proceedings.mlr.press/v12/assets/bib/citeproc.yaml
+- volume: '11'
+  description: Workshop on Applications of Pattern Analysis (WAPA) 2010 Proceedings
+  volume_url: https://proceedings.mlr.press/v11
+  citeproc_url: https://proceedings.mlr.press/v11/assets/bib/citeproc.yaml
+- volume: '10'
+  description: FSDM 2010 Proceedings
+  volume_url: https://proceedings.mlr.press/v10
+  citeproc_url: https://proceedings.mlr.press/v10/assets/bib/citeproc.yaml
+- volume: '9'
+  description: AISTATS 2010 Proceedings
+  volume_url: https://proceedings.mlr.press/v9
+  citeproc_url: https://proceedings.mlr.press/v9/assets/bib/citeproc.yaml
+- volume: '8'
+  description: Proceedings of MLSB 2009
+  volume_url: https://proceedings.mlr.press/v8
+  citeproc_url: https://proceedings.mlr.press/v8/assets/bib/citeproc.yaml
+- volume: '7'
+  description: Proceedings of KDD-Cup 2009 competition
+  volume_url: https://proceedings.mlr.press/v7
+  citeproc_url: https://proceedings.mlr.press/v7/assets/bib/citeproc.yaml
+- volume: '6'
+  description: 'Causality: Objectives and Assessment (NIPS 2008 Workshop)'
+  volume_url: https://proceedings.mlr.press/v6
+  citeproc_url: https://proceedings.mlr.press/v6/assets/bib/citeproc.yaml
+- volume: '5'
+  description: AISTATS 2009 Proceedings
+  volume_url: https://proceedings.mlr.press/v5
+  citeproc_url: https://proceedings.mlr.press/v5/assets/bib/citeproc.yaml
+- volume: '4'
+  description: New Challenges for Feature Selection in Data Mining and Knowledge Discovery
+  volume_url: https://proceedings.mlr.press/v4
+  citeproc_url: https://proceedings.mlr.press/v4/assets/bib/citeproc.yaml
+- volume: '3'
+  description: Causation and Prediction Challenge (WCCI 2008)
+  volume_url: https://proceedings.mlr.press/v3
+  citeproc_url: https://proceedings.mlr.press/v3/assets/bib/citeproc.yaml
+- volume: '2'
+  description: AISTATS 2007 Proceedings
+  volume_url: https://proceedings.mlr.press/v2
+  citeproc_url: https://proceedings.mlr.press/v2/assets/bib/citeproc.yaml
+- volume: '1'
+  description: Gaussian Processes in Practice
+  volume_url: https://proceedings.mlr.press/v1
+  citeproc_url: https://proceedings.mlr.press/v1/assets/bib/citeproc.yaml
