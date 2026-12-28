@@ -11,7 +11,7 @@ permalink: /04_candidates/
 #                 with normalised.json.gz on appearance)
 #   parameters    _data/04_candidates/parameters.yml (select pmlr-v1)
 #   output        _data/corpus/candidates.json.gz (one corpus row; inherited
-#                                                   by 05_clusters)
+#                                                   by 13_clusters)
 #
 # author_candidates reads the whole appearance table through column_args and
 # groups appearances inside each block (folded family name + first initial)
@@ -21,7 +21,7 @@ permalink: /04_candidates/
 # confidence band (high, medium, ambiguous, unblocked, or group for a
 # consortium clustered on its group key rather than as a person), its member forms, the
 # clusters an ambiguous form fits, its papers and its most frequent coauthors,
-# for review in 06_review. The button runs once on the first row (grain: corpus).
+# for review in 14_review. The button runs once on the first row (grain: corpus).
 # =============================================================================
 
 referia_config_version: 2
@@ -89,7 +89,7 @@ viewer:
       **Address.** **Find candidates** merges compatible forms that share
       coauthors, then forms that fit exactly one group. **Save** writes one
       corpus row to `_data/corpus/candidates.json.gz`. Ambiguous clusters
-      are resolved in `06_review`.
+      are resolved in `14_review`.
 
   - watch:
       - n_clusters
@@ -165,4 +165,4 @@ review:
 # PMLR names — candidate authors
 
 Address. Group appearances into candidate authors with a confidence band
-for each, ready for review in `06_review`.
+for each, ready for review in `14_review`.

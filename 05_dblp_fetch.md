@@ -1,21 +1,21 @@
 ---
 layout: referia
-permalink: /13_dblp_fetch/
+permalink: /05_dblp_fetch/
 # =============================================================================
-# PMLR author database — 13 take a snapshot of DBLP's PMLR author signatures
+# PMLR author database — 05 take a snapshot of DBLP's PMLR author signatures
 # =============================================================================
 #
 # Stores
 # ------
-#   parameters    _data/13_dblp_fetch/parameters.yml (select pmlr-v1)
-#   input         _data/13_dblp_fetch/sources.yml    (read-only: the endpoint)
+#   parameters    _data/05_dblp_fetch/parameters.yml (select pmlr-v1)
+#   input         _data/05_dblp_fetch/sources.yml    (read-only: the endpoint)
 #   output        _data/corpus/dblp_status.yml       (committed: which DBLP
 #                                                     release, when, checksum)
 #
 # Access only (Fynesse). fetch_dblp asks DBLP's public SPARQL service for the
 # author signatures of every record with a proceedings.mlr.press page and
 # writes them to files/dblp/signatures.json.gz, which is not committed and is
-# read by 14_dblp_match. A failed or incomplete fetch is a status and leaves
+# read by 06_dblp_match. A failed or incomplete fetch is a status and leaves
 # the last good snapshot in place. DBLP's data is CC0. The requests carry no
 # personal detail (CIP-0002).
 # =============================================================================
@@ -26,7 +26,7 @@ description: >
   Access. Take one snapshot of DBLP's author signatures for PMLR papers and
   record its release, date and checksum in _data/corpus/dblp_status.yml.
 date: 2026-12-28
-seq: 14
+seq: 6
 
 display:
   layout: inline_list
@@ -35,7 +35,7 @@ display:
 
 parameters:
   type: yaml
-  directory: _data/13_dblp_fetch
+  directory: _data/05_dblp_fetch
   filename: parameters.yml
   index: index
   select: pmlr-v1
@@ -43,7 +43,7 @@ parameters:
 input:
   type: yaml
   filename: sources.yml
-  directory: _data/13_dblp_fetch
+  directory: _data/05_dblp_fetch
   index: source
   mapping: {}
 
@@ -78,7 +78,7 @@ viewer:
       other than `ok`, and the last good snapshot stays on disk.
 
       **Address.** None. Signatures are matched to our papers in
-      `14_dblp_match`.
+      `06_dblp_match`.
 
   - watch:
       - status
@@ -127,4 +127,4 @@ review:
 # DBLP — fetch PMLR author signatures
 
 Access. Take one snapshot of what DBLP says about the authors of PMLR papers,
-to be matched to our own records in `14_dblp_match`.
+to be matched to our own records in `06_dblp_match`.

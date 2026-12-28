@@ -1,4 +1,4 @@
-"""Candidates for ``13_dblp_fetch`` and ``14_dblp_match``: DBLP as evidence (CIP-0002).
+"""Candidates for ``05_dblp_fetch`` and ``06_dblp_match``: DBLP as evidence (CIP-0002).
 
 ``fetch_dblp`` takes one snapshot of DBLP's author signatures for every record
 whose page is on proceedings.mlr.press, and writes it under ``files/dblp/``.
@@ -312,7 +312,7 @@ def match_dblp(
     if not len(ids) == len(forms) == len(places):
         raise ValueError("match_dblp: appearance columns differ in length")
     if not dblp_signatures:
-        raise ValueError("match_dblp: no DBLP snapshot; run 13_dblp_fetch first")
+        raise ValueError("match_dblp: no DBLP snapshot; run 05_dblp_fetch first")
 
     signed: Dict[str, Dict[str, List[Tuple[int, str, str, str]]]] = defaultdict(
         lambda: defaultdict(list)

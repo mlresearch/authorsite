@@ -217,3 +217,10 @@ def test_parameters_are_disjoint_from_constants_and_inherited_parameters():
             overlap = params[stage] & params.get(ancestor, set())
             assert not overlap, f"{stage} parameters collide with inherited {ancestor}: {overlap}"
             ancestor = _parent(ancestor)
+
+
+@pytest.mark.parametrize("stage, reads", [("15_authors", "14_review"), ("18_people", "17_two_names_review")])
+def test_decisions_are_read_from_their_store_not_through_the_queue(stage, reads):
+    """A decision stays in force after its row leaves the review queue."""
+    inherit = _frontmatter(stage)["inherit"]
+    assert inherit["filename"] == f"{reads}.md" and inherit.get("along") == "output"

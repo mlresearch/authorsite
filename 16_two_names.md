@@ -102,7 +102,7 @@ viewer:
       ## Access / Assess / Address
 
       **Access.** The author IDs from `15_authors`, DBLP's matches from
-      `14_dblp_match`, and paper titles and links from `04_candidates`.
+      `06_dblp_match`, and paper titles and links from `04_candidates`.
 
       **Assess.** `two_names_queue` lists the people DBLP has under
       several author IDs of ours that are not linked. **Save** writes one

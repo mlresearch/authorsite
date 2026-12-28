@@ -60,7 +60,7 @@ class Evidence:
         if not matched_appearances:
             return
         if [str(a) for a in matched_appearances] != list(ids) or len(matched_pids) != len(ids):
-            raise ValueError("the DBLP matches are for other appearances; run 14_dblp_match again")
+            raise ValueError("the DBLP matches are for other appearances; run 06_dblp_match again")
         ambiguous = set()
         for pid, name, orcids, unclear in matched_people:
             self.orcids[pid] = list(orcids)

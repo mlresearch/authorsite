@@ -32,6 +32,7 @@ seq: 19
 inherit:
   directory: .
   filename: 17_two_names_review.md
+  along: output
   ignore:
     - viewer
     - review

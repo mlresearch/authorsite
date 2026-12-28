@@ -53,7 +53,8 @@ class Study:
         return self
 
     def decide(self, cid, label):
-        self.decisions[cid] = (label, evidence_fingerprint(self.clusters[cid]))
+        people = sorted({pid for _, _, pid in self.spec[cid][1] if pid and pid[0] != "?"})
+        self.decisions[cid] = (label, evidence_fingerprint(self.clusters[cid], people))
         return self
 
     def ids(self, form, *places):
@@ -220,8 +221,9 @@ def test_other_decisions_dblp_disagrees_with_are_reported():
 @pytest.mark.parametrize("label, why", [("homonym", "homonym"), ("defer", "deferred")])
 def test_dblp_does_not_settle_what_a_reviewer_set_aside(label, why):
     s = Study().run(_solo("w|wei", ("v1/a", ""), ("v1/b", "")))
-    s.decide("w|wei", label).run(_solo("w|wei", ("v1/a", "P"), ("v1/b", "P")))
-    assert set(s.why.values()) == {why} and set(s.id.values()) == {""}
+    assert set(s.decide("w|wei", label).run().why.values()) == {why}
+    s.run(_solo("w|wei", ("v1/a", "P"), ("v1/b", "P")))  # new evidence: to look at again, but not settled
+    assert set(s.why.values()) == {"stale"} and set(s.id.values()) == {""}
 
 
 def test_an_undecided_cluster_is_linked_to_the_id_a_reviewer_confirmed():
@@ -328,6 +330,6 @@ def test_external_ids_keep_every_orcid_and_say_when_they_conflict():
 
 
 def test_matches_for_other_appearances_are_refused():
-    with pytest.raises(ValueError, match="14_dblp_match"):
+    with pytest.raises(ValueError, match="06_dblp_match"):
         resolve_authors(["v1/a:author:0"], ["a|ann"], ["a|ann"], ["v1/a"], ["Ann"], [],
                         matched_appearances=["v1/b:author:0"], matched_pids=["P"])

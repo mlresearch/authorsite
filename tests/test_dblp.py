@@ -1,4 +1,4 @@
-"""Cases for ``_compute.dblp`` (stages 13_dblp_fetch and 14_dblp_match); no network."""
+"""Cases for ``_compute.dblp`` (stages 05_dblp_fetch and 06_dblp_match); no network."""
 
 from __future__ import annotations
 
@@ -178,5 +178,5 @@ def test_people_carry_orcids_and_the_ambiguous_mark():
 
 
 def test_no_snapshot_is_an_error_not_an_empty_result():
-    with pytest.raises(ValueError, match="13_dblp_fetch"):
+    with pytest.raises(ValueError, match="05_dblp_fetch"):
         match_dblp(["v1.yaml:1:author:1"], ["lovelace|ada"], ["v1/a07a"], [])

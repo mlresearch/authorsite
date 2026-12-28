@@ -7,11 +7,11 @@ permalink: /15_authors/
 #
 # Stores
 # ------
-#   inherit       06_review.md, same grain (review_queue.json.gz joined with
+#   inherit       14_review.md, same grain (review_queue.json.gz joined with
 #                 the decisions in decisions.yml, by cluster_id)
 #   constants     _data/corpus/candidates.json.gz and
 #                 _data/corpus/dblp_matches.json.gz (the corpus rows written
-#                 by 04_candidates and 14_dblp_match, read only)
+#                 by 04_candidates and 06_dblp_match, read only)
 #   parameters    _data/15_authors/parameters.yml (select pmlr-v1)
 #   output        _data/corpus/authors.json.gz (one corpus row: authorships,
 #                 authors, and links between authors who are one person)
@@ -20,7 +20,7 @@ permalink: /15_authors/
 # (CIP-0002), then the clustering: a cluster DBLP says nothing about gets an
 # ID if its band is in accept_bands. Anything else is left unresolved with a
 # reason. The function is given what this stage saved last time (previous_*),
-# as 06_review is given its earlier stamps, so an ID is stored, not
+# as 14_review is given its earlier stamps, so an ID is stored, not
 # recomputed. An authorship (one author on one paper) has a permanent ID and
 # is what an author is attached to, so a corrected name moves nothing. Two
 # authors who are one person are linked, not merged. Accepting a band
@@ -39,7 +39,8 @@ seq: 16
 
 inherit:
   directory: .
-  filename: 06_review.md
+  filename: 14_review.md
+  along: output
   ignore:
     - viewer
     - review
@@ -107,7 +108,7 @@ viewer:
       ## Access / Assess / Address
 
       **Access.** The clusters from `04_candidates`, the decisions from
-      `06_review`, DBLP's signatures from `14_dblp_match` and the IDs this
+      `14_review`, DBLP's signatures from `06_dblp_match` and the IDs this
       stage has already given.
 
       **Assess.** A reviewer's decision comes first. Otherwise DBLP says
@@ -117,7 +118,7 @@ viewer:
 
       **Address.** **Resolve authors**, then **Save** to write one corpus
       row to `_data/corpus/authors.json.gz`. To change an identity, change
-      the decision in `06_review` and run this stage again.
+      the decision in `14_review` and run this stage again.
 
   - watch:
       - n_authors

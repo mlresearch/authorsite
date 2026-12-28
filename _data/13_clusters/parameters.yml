@@ -1,0 +1,12 @@
+- index: pmlr-v1
+  review_bands:
+  - ambiguous
+  - medium
+  medium_fraction: 0.0
+  sample_seed: 20261225
+  always_review:
+  - abbasiyadkori|yasin
+  - adenali|ishaq
+  - anders|christopher j
+  - andersen|michael riis
+  - dziugaite|gintare karolina
