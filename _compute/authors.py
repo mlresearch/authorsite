@@ -9,9 +9,11 @@ An *attribution* attaches one name form in one place (a paper, or a volume's
 editor list) to an ID. Each author keeps two layers of them:
 
 ``auto``
-    Made without a reviewer, from clusters whose band is in *accept_bands*.
-    These are only ever added to. A later run that groups names differently
-    does not move them.
+    Made without a reviewer: from DBLP's evidence where there is any (see
+    ``dblp_rules``), otherwise from clusters whose band is in *accept_bands*.
+    These are only ever added to. A later run that groups names differently,
+    or a later DBLP that does, does not move them. ``sources`` records which
+    evidence made each one that did not come from clustering alone.
 ``human``
     Made by a decision in ``06_review``. They override ``auto`` while the
     decision stands and go when it is withdrawn, which uncovers the ``auto``
@@ -27,19 +29,18 @@ from __future__ import annotations
 import hashlib
 from collections import Counter, defaultdict
 from datetime import date
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Container, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
+from _compute.dblp_rules import Att, Evidence, apply_dblp, disagreement, is_editorship
 from _compute.review import UNDECIDED, evidence_fingerprint
 
-Att = Tuple[str, str]  # (name form, place)
 _ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz"  # Crockford base 32
 _ID_LENGTH = 8
 
 
-def mint_id(key: str, taken: Iterable[str] = ()) -> str:
+def mint_id(key: str, taken: Container[str] = ()) -> str:
     """An opaque ID from a founding key; the same key gives the same ID unless it is *taken*."""
-    taken = set(taken)
     salt = 0
     while True:
         text = key if not salt else f"{key}#{salt}"
@@ -73,6 +74,7 @@ class _Registry:
         self.meta: Dict[str, Dict[str, Any]] = {}
         self.founded: Dict[str, List[str]] = defaultdict(list)
         self.auto: Dict[Att, str] = {}
+        self.source: Dict[Att, str] = {}  # "dblp:<person>", "coauthor:<person>" or "coverage:<person>"
         self.human: Dict[Att, Tuple[str, str, str]] = {}  # att -> (id, cluster, decision)
         for record in previous:
             aid = str(record["author_id"])
@@ -81,6 +83,9 @@ class _Registry:
             for form, places in (record.get("auto") or {}).items():
                 for place in places:
                     self.auto[(form, place)] = aid
+            for why, held in (record.get("sources") or {}).items():
+                for form, places in held.items():
+                    self.source.update({(form, place): why for place in places})
             for entry in record.get("human") or []:
                 for place in entry["places"]:
                     self.human[(entry["form"], place)] = (aid, entry["cluster_id"], entry["decision"])
@@ -89,9 +94,8 @@ class _Registry:
         self.meta[aid] = {"founded_on": key, "minted_on": on}
         self.founded[key].append(aid)
 
-    def identity_for(self, key: str, on: str, forbidden: Iterable[str] = ()) -> str:
+    def identity_for(self, key: str, on: str, forbidden: Container[str] = ()) -> str:
         """The ID founded on *key*, minting one if there is none outside *forbidden*."""
-        forbidden = set(forbidden)
         for aid in self.founded.get(key, ()):
             if aid not in forbidden:
                 return aid
@@ -115,6 +119,12 @@ class _Registry:
             "decided_fingerprints": "sequence",
             "previous_authors": "sequence",
             "accept_bands": "sequence",
+            "matched_appearances": "sequence",
+            "matched_pids": "sequence",
+            "matched_people": "sequence",
+            "paper_orcids": "sequence",
+            "matched_release": "str",
+            "min_dblp_coverage": "float",
             "on_date": "str",
         },
         outputs={
@@ -146,16 +156,28 @@ def resolve_authors(
     decided_fingerprints: Sequence[Any] = (),
     previous_authors: Any = None,
     accept_bands: Sequence[str] = ("high",),
+    matched_appearances: Sequence[Any] = (),
+    matched_pids: Sequence[Any] = (),
+    matched_people: Sequence[Any] = (),
+    paper_orcids: Sequence[Any] = (),
+    matched_release: str = "",
+    min_dblp_coverage: float = 0.8,
     on_date: Any = None,
 ) -> Dict[str, Any]:
     """Return the author registry and an ID, or a reason for none, per appearance.
 
     ``author_ids`` runs parallel to ``mapped_appearances`` and is empty where
     an appearance is unresolved. ``attributions`` says how each was settled:
-    ``auto``, ``human``, ``kept`` (an earlier ID stands although its cluster
-    would not be accepted today) or, when unresolved, ``undecided``,
+    ``human``; ``dblp`` (DBLP names the person on this paper), ``coauthor`` or
+    ``coverage`` (DBLP lacks the paper, and it joined the one person in its
+    cluster); ``auto`` (clustering alone); ``kept`` (an earlier ID stands
+    although it would not be given today); or, when unresolved, ``undecided``,
     ``not_reviewed``, ``deferred``, ``stale``, ``homonym``, ``conflict``,
-    ``join_unresolved``, ``same_name_on_paper``, ``group`` or ``unblocked``.
+    ``join_unresolved``, ``dblp_unmatched``, ``dblp_split``, ``dblp_unsure``,
+    ``same_name_on_paper``, ``group`` or ``unblocked``.
+
+    The *matched_* columns are the row written by ``14_dblp_match``. Without
+    them only clustering and decisions are used.
 
     *on_date* (``YYYY-MM-DD``) overrides today's date, for tests.
     """
@@ -180,6 +202,8 @@ def resolve_authors(
     decided = {c: (d, s) for c, d, s in zip(decision_clusters, labels, stamps) if d != UNDECIDED}
     registry = _Registry(_records(previous_authors))
     auto = registry.auto
+    evidence = Evidence(ids, forms, places, matched_appearances, matched_pids, matched_people,
+                        paper_orcids, matched_release)
     issues: List[Dict[str, str]] = []
 
     def issue(kind: str, cluster: str, detail: str) -> None:
@@ -217,6 +241,7 @@ def resolve_authors(
     released: Set[Att] = set()  # a homonym decision takes the ID away
     identity: Dict[str, str] = {}
     joins: Dict[str, str] = {}
+    for_dblp: Dict[str, List[Att]] = {}
 
     def keep(cid: str, why: str) -> None:
         """Leave existing IDs alone; anything new in the cluster is unresolved."""
@@ -239,6 +264,11 @@ def resolve_authors(
                 if label == "homonym":
                     released.update(atts)
                 continue
+            against = disagreement(
+                label, atts, [atts_of.get(str(f), []) for f in cluster.get("fits") or []],
+                atts_of.get(label.partition(":")[2], []), evidence)
+            if against:
+                issue("dblp_disagrees", cid, f"{label}: {against}")
             if label in ("confirm", "separate"):
                 claims = auto_ids(atts)
                 claims.update(kept[a][0] for a in atts if a in kept and kept[a][1] not in by_id)
@@ -276,12 +306,19 @@ def resolve_authors(
             else:
                 issue("unknown_decision", cid, label)
                 keep(cid, "undecided")
-        elif cluster.get("band") in accept:
+            continue
+        accepted = cluster.get("band") in accept
+        n_papers = sum(not is_editorship(a) for a in atts)
+        seen_by_dblp = any(a in evidence.pid for a in atts) or (
+            any(a in evidence.unsure for a in atts) and not (accepted and n_papers == 1))
+        if (accepted or seen_by_dblp) and any(a in kept for a in atts):
+            issue("stale", cid, "holds names decided under a cluster that no longer exists")
+            keep(cid, "stale")
+        elif seen_by_dblp:
+            for_dblp[cid] = atts
+        elif accepted:
             claims = auto_ids(atts)
-            if any(a in kept for a in atts):
-                issue("stale", cid, "holds names decided under a cluster that no longer exists")
-                keep(cid, "stale")
-            elif len(claims) > 1:
+            if len(claims) > 1:
                 issue("conflict", cid, "already holds " + ", ".join(sorted(claims)))
                 keep(cid, "conflict")
             else:
@@ -292,6 +329,17 @@ def resolve_authors(
         else:
             undecided = cid in queued or cluster.get("band") == "ambiguous"
             keep(cid, "undecided" if undecided else "not_reviewed")
+
+    team: Dict[str, Set[str]] = defaultdict(set)
+    for i in range(n):
+        if forms[i]:
+            team[places[i]].add(cluster_of[i])
+    confirmed = {c: atts_of.get(c, []) for c, (label, _) in decided.items()
+                 if label in ("confirm", "split_forms") and any(a in human for a in atts_of.get(c, []))}
+    by_dblp, why_not = apply_dblp(evidence, for_dblp, confirmed, human, registry, team, seen,
+                                  float(min_dblp_coverage), today, issue)
+    identity.update(by_dblp)
+    reason.update(why_not)
 
     for cid, target in sorted(joins.items()):
         path = [cid]
@@ -309,7 +357,8 @@ def resolve_authors(
     for cid, aid in identity.items():
         holders[aid].append(cid)
     for aid, cids in sorted(holders.items()):
-        if len(cids) > 1:
+        # DBLP may join clusters; anything else holding one ID twice is reported.
+        if len(cids) > 1 and any(c not in by_dblp for c in cids[1:]):
             issue("shared", cids[0], f"{aid} is also held by " + ", ".join(cids[1:]))
 
     for cid, (label, _) in sorted(decided.items()):
@@ -334,11 +383,12 @@ def resolve_authors(
             attributions[i] = "kept" if att in reason else "human"
         elif att in auto and att not in released:
             author_ids[i] = auto[att]
-            attributions[i] = "kept" if att in reason else "auto"
+            made_by = registry.source.get(att, "auto").partition(":")[0]
+            attributions[i] = "kept" if att in reason else made_by
         else:
             attributions[i] = reason[att]
 
-    authors = _author_records(registry, human, ids, forms, places, names, author_ids, attributions)
+    authors = _author_records(registry, evidence, human, ids, forms, places, names, author_ids, attributions)
     n_resolved = sum(1 for a in author_ids if a)
     return {
         "authors": authors,
@@ -357,6 +407,7 @@ def resolve_authors(
 
 def _author_records(
     registry: _Registry,
+    evidence: Evidence,
     human: Dict[Att, Tuple[str, str, str]],
     ids: Sequence[str],
     forms: Sequence[str],
@@ -379,6 +430,10 @@ def _author_records(
     autos: Dict[str, Dict[str, List[str]]] = defaultdict(lambda: defaultdict(list))
     for (form, place), aid in registry.auto.items():
         autos[aid][form].append(place)
+    sources: Dict[str, Dict[str, Dict[str, List[str]]]] = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(list)))
+    for (form, place), why in registry.source.items():
+        sources[registry.auto[(form, place)]][why][form].append(place)
     humans: Dict[str, Dict[Tuple[str, str, str], List[str]]] = defaultdict(lambda: defaultdict(list))
     for (form, place), (aid, cid, label) in human.items():
         humans[aid][(form, cid, label)].append(place)
@@ -415,9 +470,12 @@ def _author_records(
             "n_papers": len({ids[i].rsplit(":", 2)[0] for i in author_rows}),
             "n_volumes_edited": len({places[i] for i in mine if places[i].endswith("/#editors")}),
             "attributed_by": sorted({attributions[i] for i in mine}),
+            "external_ids": evidence.external_ids([(forms[i], places[i]) for i in author_rows]),
             "founded_on": meta["founded_on"],
             "minted_on": meta["minted_on"],
             "auto": {f: sorted(p) for f, p in sorted(autos.get(aid, {}).items())},
+            "sources": {why: {f: sorted(p) for f, p in sorted(held_by.items())}
+                        for why, held_by in sorted(sources.get(aid, {}).items())},
             "human": [{"form": f, "cluster_id": c, "decision": d, "places": sorted(p)}
                       for (f, c, d), p in sorted(humans.get(aid, {}).items())],
         })

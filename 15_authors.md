@@ -9,14 +9,16 @@ permalink: /15_authors/
 # ------
 #   inherit       06_review.md, same grain (review_queue.json.gz joined with
 #                 the decisions in decisions.yml, by cluster_id)
-#   constants     _data/corpus/candidates.json.gz (the corpus row written by
-#                 04_candidates, read only)
+#   constants     _data/corpus/candidates.json.gz and
+#                 _data/corpus/dblp_matches.json.gz (the corpus rows written
+#                 by 04_candidates and 14_dblp_match, read only)
 #   parameters    _data/15_authors/parameters.yml (select pmlr-v1)
 #   output        _data/corpus/authors.json.gz (one corpus row; the ID
 #                 registry and the appearance-to-ID map)
 #
-# resolve_authors gives an ID to every cluster in accept_bands and to every
-# cluster a reviewer has decided. Anything else is left unresolved with a
+# resolve_authors takes the reviewer's decision first, then DBLP's evidence
+# (CIP-0002), then the clustering: a cluster DBLP says nothing about gets an
+# ID if its band is in accept_bands. Anything else is left unresolved with a
 # reason. The function is given the registry this stage saved last time
 # (previous_authors), as 06_review is given its earlier stamps, so an ID is
 # stored, not recomputed, and later volumes do not move it. Accepting a band
@@ -50,12 +52,20 @@ display:
   list_paging: append
 
 constants:
-  type: json
-  filename: candidates.json.gz
-  directory: _data/corpus
-  compress: gzip
-  index: Name
-  select: corpus
+  type: hstack
+  specifications:
+    - type: json
+      filename: candidates.json.gz
+      directory: _data/corpus
+      compress: gzip
+      index: Name
+      select: corpus
+    - type: json
+      filename: dblp_matches.json.gz
+      directory: _data/corpus
+      compress: gzip
+      index: Name
+      select: corpus
 
 parameters:
   type: yaml
@@ -90,11 +100,13 @@ viewer:
       ## Access / Assess / Address
 
       **Access.** The clusters from `04_candidates`, the decisions from
-      `06_review` and the IDs this stage has already given.
+      `06_review`, DBLP's signatures from `14_dblp_match` and the IDs this
+      stage has already given.
 
-      **Assess.** A cluster in an accepted band, or one a reviewer has
-      decided, is one author. An ID already given stays where it is unless
-      a decision moves it.
+      **Assess.** A reviewer's decision comes first. Otherwise DBLP says
+      who signed each paper it has. Where DBLP says nothing, a cluster in an
+      accepted band is one author. An ID already given stays where it is
+      unless a decision moves it.
 
       **Address.** **Resolve authors**, then **Save** to write one corpus
       row to `_data/corpus/authors.json.gz`. To change an identity, change
@@ -170,6 +182,12 @@ review:
           clusters: clusters
           previous_authors: authors
           accept_bands: accept_bands
+          matched_appearances: matched_appearances
+          matched_pids: matched_pids
+          matched_people: matched_people
+          paper_orcids: paper_orcids
+          matched_release: matched_release
+          min_dblp_coverage: min_dblp_coverage
 
   - type: SaveButton
 ---
