@@ -32,6 +32,11 @@ from _compute.links import Links, Pair, People, pair
 _NUMBERED_RE = re.compile(r"\s\d{4}$")
 
 
+def is_numbered(name: str) -> bool:
+    """Whether DBLP numbers the name (``Wei Wang 0001``), so knows other people who have it."""
+    return bool(_NUMBERED_RE.search(name))
+
+
 class Evidence:
     """One DBLP snapshot, by authorship ID. Empty when there are no matches."""
 
@@ -55,11 +60,11 @@ class Evidence:
         if not matched_appearances:
             return
         if [str(a) for a in matched_appearances] != list(ids) or len(matched_pids) != len(ids):
-            raise ValueError("the DBLP matches are for other appearances; run 14_dblp_match again")
+            raise ValueError("the DBLP matches are for other appearances; run 06_dblp_match again")
         ambiguous = set()
         for pid, name, orcids, unclear in matched_people:
             self.orcids[pid] = list(orcids)
-            if _NUMBERED_RE.search(name):
+            if is_numbered(name):
                 self.numbered.add(pid)
             if unclear:
                 ambiguous.add(pid)

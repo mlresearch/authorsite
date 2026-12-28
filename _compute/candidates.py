@@ -216,7 +216,7 @@ def author_candidates(
                      if titles[i] and at_place[paper_path.get(papers[i], "")] > 1}
     paper_links: Dict[str, Tuple[str, str]] = {}
     for i in range(n):
-        paper_links.setdefault(papers[i], (edits[i], pdfs[i]))
+        paper_links.setdefault(papers[i], (edits[i], pdfs[i], titles[i]))
     block_keys = ["" if group_keys[i] else block_keys[i] for i in range(n)]
 
     tokens = [given_tokens(g) for g in given_norms]
@@ -310,6 +310,7 @@ def author_candidates(
         ordered = sorted(author_papers, key=lambda p: paper_path.get(p, p))
         return {
             "papers": [paper_path.get(p, p) for p in ordered],
+            "paper_titles": [paper_links[p][2] for p in ordered],
             "paper_edits": [paper_links[p][0] for p in ordered],
             "paper_pdfs": [paper_links[p][1] for p in ordered],
             "coauthors": [name for name, _ in coauthors.most_common(top_coauthors)],

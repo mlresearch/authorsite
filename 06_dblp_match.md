@@ -1,8 +1,8 @@
 ---
 layout: referia
-permalink: /14_dblp_match/
+permalink: /06_dblp_match/
 # =============================================================================
-# PMLR author database — 14 match DBLP's signatures to our appearances
+# PMLR author database — 06 match DBLP's signatures to our appearances
 # =============================================================================
 #
 # Stores
@@ -10,7 +10,7 @@ permalink: /14_dblp_match/
 #   inherit       04_candidates.md along output (the corpus row of
 #                 candidates.json.gz: each appearance's name form and place)
 #   constants     files/dblp/signatures.json.gz (read-only: the snapshot taken
-#                 by 13_dblp_fetch)
+#                 by 05_dblp_fetch)
 #   output        _data/corpus/dblp_matches.json.gz (one corpus row, parallel
 #                 to the appearances)
 #
@@ -27,7 +27,7 @@ description: >
   Assess. Match DBLP's author signatures to our appearances and write one
   corpus row to _data/corpus/dblp_matches.json.gz.
 date: 2026-12-28
-seq: 15
+seq: 7
 
 inherit:
   directory: .
@@ -78,7 +78,7 @@ viewer:
       ## Access / Assess / Address
 
       **Access.** The appearances from `04_candidates` and the DBLP snapshot
-      from `13_dblp_fetch`.
+      from `05_dblp_fetch`.
 
       **Assess.** **Match DBLP**, then **Save**. A paper matches on its
       proceedings address. An author matches on position and family name,

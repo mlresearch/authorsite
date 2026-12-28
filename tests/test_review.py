@@ -1,8 +1,8 @@
-"""Cases for ``_compute.review`` (stages 05_clusters and 06_review)."""
+"""Cases for ``_compute.review`` (stages 13_clusters and 14_review)."""
 
 from __future__ import annotations
 
-from _compute.review import evidence_fingerprint, in_sample, record_decision, review_queue
+from _compute.review import evidence_fingerprint, in_sample, matches_by_cluster, record_decision, review_queue
 
 
 def _cluster(cid, band, **extra):
@@ -63,3 +63,42 @@ def test_record_decision_lifecycle():
     assert renewed["review_status"] == "current"
     assert renewed["decided_on"] == "2027-03-01"
     assert renewed["reconfirm"] is False
+
+
+def _dblp(rows, unclear=()):
+    """*rows* is ``[(cluster, place, person)]``."""
+    people = [[p, f"Name {p}", ["0000-0001"], p in unclear] for p in sorted({r[2] for r in rows} - {""})]
+    return {"cluster_ids": [r[0] for r in rows], "appearance_places": [r[1] for r in rows],
+            "matched_pids": [r[2] for r in rows], "matched_people": people}
+
+
+def test_clusters_dblp_settles_leave_the_queue_unless_listed():
+    clusters = [_cluster(c, "medium") for c in ("a|sure", "b|shared", "c|none", "d|listed")]
+    dblp = _dblp([("a|sure", "v1/x", "P"), ("b|shared", "v1/y", "Q"), ("c|none", "v1/z", ""), ("d|listed", "v1/w", "R")],
+                 unclear=["Q"])
+    out = review_queue(clusters, ["medium"], always_review=["d|listed"], **dblp)
+    assert [(i["cluster_id"], i["selected_by"], i["dblp_says"]) for i in out["review_items"]] == [
+        ("b|shared", "band", "shared page"), ("c|none", "band", "nothing"), ("d|listed", "listed", "one person")]
+    assert out["n_settled_by_dblp"] == 1
+
+
+def test_evidence_shows_dblp_for_each_paper_and_for_the_clusters_it_could_join():
+    clusters = [_cluster("l|n", "ambiguous", fits=["l|neil"], papers=["v1/x"], paper_titles=["A Title"]),
+                _cluster("l|neil", "high")]
+    dblp = _dblp([("l|n", "v1/x", "Q"), ("l|neil", "v2/y", "P")], unclear=["Q"])
+    text = review_queue(clusters, ["ambiguous"], **dblp)["review_items"][0]["evidence"]
+    assert "[A Title](https://proceedings.mlr.press/v1/x.html)" in text
+    assert "DBLP: [Name Q](https://dblp.org/pid/Q.html) (a page several people share)" in text
+    assert "`l|neil` · DBLP: [Name P](https://dblp.org/pid/P.html) · ORCID [0000-0001]" in text
+
+
+def test_the_fingerprint_moves_with_dblps_people_not_with_each_match():
+    c = _cluster("a|b", "medium", papers=["v1/x", "v1/y"])
+    def stamp(rows, unclear=()):
+        d = _dblp(rows, unclear)
+        return evidence_fingerprint(c, sorted(matches_by_cluster(*d.values())["a|b"].people))
+    one = stamp([("a|b", "v1/x", "P")])
+    assert one != evidence_fingerprint(c)
+    assert one == stamp([("a|b", "v1/x", "P"), ("a|b", "v1/y", "P")])
+    assert one != stamp([("a|b", "v1/x", "P"), ("a|b", "v1/y", "R")])
+    assert stamp([("a|b", "v1/x", "P")], unclear=["P"]) == evidence_fingerprint(c)

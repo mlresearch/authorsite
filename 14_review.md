@@ -1,13 +1,13 @@
 ---
 layout: referia
-permalink: /06_review/
+permalink: /14_review/
 # =============================================================================
-# PMLR author database — 06 review clusters at cluster grain
+# PMLR author database — 14 review clusters at cluster grain
 # =============================================================================
 #
 # Stores
 # ------
-#   inherit       05_clusters.md along output (review_queue.json.gz)
+#   inherit       13_clusters.md along output (review_queue.json.gz)
 #   output        _data/corpus/decisions.yml (cluster grain; committed; read
 #                                             by 15_authors)
 #
@@ -15,7 +15,7 @@ permalink: /06_review/
 # clusters it fits, keep it separate, confirm a medium merge, split its
 # forms, mark a homonym, or defer — and records a handle and a note.
 # record_decision stamps the decision with the evidence fingerprint from
-# 05_clusters. When later volumes change the evidence the fingerprint moves
+# 13_clusters. When later volumes change the evidence the fingerprint moves
 # and the decision shows as stale until the reviewer ticks Reconfirm.
 # decisions.yml holds only the decision fields, keyed by cluster id; the
 # evidence stays in review_queue.json.gz. High-band clusters are accepted
@@ -25,15 +25,15 @@ permalink: /06_review/
 referia_config_version: 2
 title: "PMLR names — review clusters"
 description: >
-  Address. Decide each ambiguous or sampled cluster from 05_clusters and
+  Address. Decide each ambiguous or sampled cluster from 13_clusters and
   write the decisions, stamped with their evidence fingerprint, to
   _data/corpus/decisions.yml.
 date: 2026-12-25
-seq: 7
+seq: 15
 
 inherit:
   directory: .
-  filename: 05_clusters.md
+  filename: 13_clusters.md
   along: output
   ignore:
     - viewer
@@ -54,6 +54,10 @@ filters:
     type: categorical
     label: Band
     values: [medium, ambiguous]
+  - field: dblp_says
+    type: categorical
+    label: DBLP says
+    values: [nothing, shared page, one person, several people]
   - field: review_status
     type: categorical
     label: Status
@@ -102,15 +106,19 @@ viewer:
   - liquid: |
       ## Access / Assess / Address
 
-      **Access.** The clusters selected by `05_clusters`
+      **Access.** The clusters selected by `13_clusters`
       (`_data/corpus/review_queue.json.gz`), with their forms, the clusters
       they could join, their papers and coauthors.
 
       **Assess.** Open **Evidence** under each row: why it was flagged or
-      merged, and each paper with its proceedings page, PDF and edit links
+      merged, what DBLP says, and each paper with its proceedings page, PDF and edit links
       (they open in a new tab). **Fetch PDFs** downloads the first three
       papers to `files/pdf/`, which is not committed, and shows them in
       viewers under the row.
+
+      Clusters DBLP settles are not here. To overrule DBLP on one, add its id
+      to `always_review` in `_data/13_clusters/parameters.yml` and run
+      `13_clusters` again.
 
       **Address.** Choose a decision, give your handle and a note, and
       **Save** to `_data/corpus/decisions.yml`. A stale decision was made

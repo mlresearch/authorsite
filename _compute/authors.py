@@ -1,7 +1,7 @@
 """Candidate for stage ``15_authors``: stable author IDs.
 
 ``resolve_authors`` turns the candidate clusters of ``04_candidates``, the
-decisions of ``06_review`` and DBLP's evidence into author identities
+decisions of ``14_review`` and DBLP's evidence into author identities
 (CIP-0001, CIP-0002, REQ-0001 and REQ-0002). It is given what it wrote last
 time and builds on it, so an ID, once given, is stored rather than recomputed.
 
@@ -14,7 +14,7 @@ There are three layers:
     An author ID holds a set of authorships. ``auto`` memberships come from
     DBLP (see ``dblp_rules``) or, where it says nothing, from clusters whose
     band is in *accept_bands*. They are only ever added to. ``human`` ones come
-    from a decision in ``06_review``. They override ``auto`` while the decision
+    from a decision in ``14_review``. They override ``auto`` while the decision
     stands and go when it is withdrawn, which uncovers ``auto`` again.
 *Links*
     Two author IDs that are one person (see ``links``). Merging is a link and
@@ -34,8 +34,8 @@ from typing import Any, Container, Dict, Iterable, List, Optional, Sequence, Set
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
 from _compute.authorships import EDITORS, Authorship, identify_authorships, opaque_id, renamed
 from _compute.dblp_rules import Evidence, apply_dblp, disagreement, pick
-from _compute.links import REVIEWER, Links, Pair, People, pair
-from _compute.review import UNDECIDED, evidence_fingerprint
+from _compute.links import REVIEWER, Links, Pair, People, main_id, pair
+from _compute.review import UNDECIDED, evidence_fingerprint, matches_by_cluster
 
 Human = Tuple[str, str, str]  # (author ID, cluster, decision)
 
@@ -185,7 +185,7 @@ def resolve_authors(
     ``dblp_unmatched``, ``dblp_split``, ``dblp_unsure``,
     ``same_name_on_paper``, ``group`` or ``unblocked``.
 
-    The *matched_* columns are the row written by ``14_dblp_match``. Without
+    The *matched_* columns are the row written by ``06_dblp_match``. Without
     them only clustering and decisions are used. *on_date* (``YYYY-MM-DD``)
     overrides today's date, for tests.
     """
@@ -218,7 +218,11 @@ def resolve_authors(
     auto = registry.auto
     evidence = Evidence(ids, authorship_ids, matched_appearances, matched_pids, matched_people,
                         paper_orcids, matched_release)
+    matches = matches_by_cluster(clusters_of, places, matched_pids, matched_people) if len(matched_pids) else {}
     issues: List[Dict[str, str]] = []
+
+    def dblp_people(cid: str) -> List[str]:
+        return sorted(matches[cid].people) if cid in matches else []
 
     def issue(kind: str, cluster: str, detail: str) -> None:
         issues.append({"kind": kind, "cluster_id": cluster, "detail": detail})
@@ -305,7 +309,7 @@ def resolve_authors(
             continue  # a group, no block key, or only names listed twice on a paper
         if cid in decided:
             label, stamp = decided[cid]
-            if not stamp or stamp != evidence_fingerprint(cluster):
+            if not stamp or stamp != evidence_fingerprint(cluster, dblp_people(cid)):
                 issue("stale", cid, label)
                 keep(cid, "stale")
                 if label == "homonym":
@@ -514,9 +518,6 @@ def _author_records(
     for aid in registry.new:
         registry.meta[aid]["founded_with"] = len(rows[aid])
 
-    def main(aid: str) -> str:
-        return min(people.of(aid), key=lambda x: (registry.meta[x]["minted_on"], -registry.meta[x]["founded_with"], x))
-
     records: List[Dict[str, Any]] = []
     for aid, meta in sorted(registry.meta.items()):
         mine = rows.get(aid, [])
@@ -536,7 +537,7 @@ def _author_records(
         written = [authorships[k] for k in mine if not authorships[k].paper.endswith(EDITORS)]
         records.append({
             "author_id": aid,
-            "person": main(aid),
+            "person": main_id(people.of(aid), registry.meta),
             "name": name,
             "variants": variants,
             "status": status,

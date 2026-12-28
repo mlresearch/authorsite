@@ -50,7 +50,7 @@ Two other faults turned up while testing the author IDs: v316 lists one of its e
 
 - DBLP is a pointer and not the authority. Some authors do publish with the family name first, and DBLP makes mistakes.
 - For swapped names the words on the page may be right and only the `given` and `family` fields wrong, or the other way round. Check both.
-- Stage 07 runs before the DBLP stages, so either it moves or the comparison becomes a stage of its own that feeds the queue. Decide this first.
+- DBLP's matches (`06_dblp_match`) now come before stage 07, so it can read them. `17_two_names_review` also records names a reviewer marks as wrong in the volume.
 - Correct names in the volumes only after authorship IDs exist (amendment proposed in CIP-0002) or before any ID is published. Otherwise a corrected name loses its ID.
 - The corrections themselves are not made from this repository. Pilot on a few volumes first.
 

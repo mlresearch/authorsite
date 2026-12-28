@@ -89,3 +89,4 @@ _data/corpus/*
 !_data/corpus/name_fixes.yml
 !_data/corpus/group_notes.yml
 !_data/corpus/dblp_status.yml
+!_data/corpus/same_person.yml

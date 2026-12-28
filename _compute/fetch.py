@@ -9,7 +9,7 @@ fetched is visible rather than silently missing (CIP-0001).
 the row is not marked for refresh. It is the Fetch button's target, so a
 present file greys the button and Fetch all skips it.
 
-``fetch_pdfs`` downloads the PDFs of a review row (``06_review``,
+``fetch_pdfs`` downloads the PDFs of a review row (``14_review``,
 ``09_name_review``) into ``files/pdf/``, which is not committed. The rows carry
 ``pdf_file_1`` ... ``pdf_file_3`` (from ``pdf_files``), the paths the viewer
 shows once the files are on disk.
