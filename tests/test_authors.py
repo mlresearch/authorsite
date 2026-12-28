@@ -14,11 +14,16 @@ def _cluster(cid, places, band="high", forms=None, fits=()):
             "papers": sorted({p for ps in places.values() for p in ps})}
 
 
+def _previous(out):
+    """What the stage is given of its own last run, as read back from the store."""
+    return {f"previous_{k}": json.loads(json.dumps(out[k])) if out else None for k in ("authorships", "authors", "links")}
+
+
 class Study:
     """Clusters given as ``{cluster_id: (band, {form: [places]}, fits)}``, resolved run after run."""
 
     def __init__(self):
-        self.authors = None
+        self.out = {}
         self.decisions = {}
 
     def decide(self, cid, label, stamp=None):
@@ -36,12 +41,17 @@ class Study:
                     rows.append((f"{place}:author:{len(rows)}", cid, form, place, form))
         cols = list(zip(*rows))
         self.out = resolve_authors(
-            *cols, self.clusters, list(self.decisions), [d[0] for d in self.decisions.values()],
-            [d[1] for d in self.decisions.values()], self.authors, on_date=on, **kwargs)
-        self.authors = json.loads(json.dumps(self.out["authors"]))  # as read back from the store
-        self.id = {(r[2], r[3]): a for r, a in zip(rows, self.out["author_ids"])}
-        self.why = {(r[2], r[3]): a for r, a in zip(rows, self.out["attributions"])}
+            *cols, self.clusters, None, list(self.decisions), [d[0] for d in self.decisions.values()],
+            [d[1] for d in self.decisions.values()], on_date=on, **_previous(self.out), **kwargs)
+        self.authors, self.links = self.out["authors"], self.out["links"]
+        at = {a[0]: k for k, a in enumerate(self.out["authorships"])}
+        found = [at[s] for s in self.out["authorship_ids"]]
+        self.id = {(r[2], r[3]): self.out["author_ids"][k] for r, k in zip(rows, found)}
+        self.why = {(r[2], r[3]): self.out["attributions"][k] for r, k in zip(rows, found)}
         return self
+
+    def person(self, key):
+        return self.author(self.id[key])["person"]
 
     def author(self, aid):
         return next(a for a in self.authors if a["author_id"] == aid)
@@ -113,21 +123,25 @@ def test_join_and_its_reversal_touch_only_that_cluster():
     s = Study().run(_lawrences())
     before = dict(s.id)
     s.decide("l|n", "join:l|neil")
-    s.run()
-    assert s.id[N] == s.id[NEIL] == before[NEIL] and s.why[N] == "human"
-    assert s.author(before[NEIL])["human"][0]["decision"] == "join:l|neil"
+    s.run(on="2030-01-01")
+    assert s.person(N) == s.person(NEIL) == before[NEIL] and s.why[N] == "human"
+    assert s.id[N] not in ("", s.id[NEIL]) and s.id[NEIL] == before[NEIL]
+    assert s.author(s.id[N])["human"][0]["decision"] == "join:l|neil"
+    assert [x["made_by"] for x in s.links] == ["reviewer:l|n:join:l|neil"]
     s.decisions["l|n"] = ("undecided", "")
     s.run()
-    assert s.id == before and s.why[N] == "undecided"
+    assert s.id == before and s.why[N] == "undecided" and s.links == []
 
 
-def test_changing_join_to_separate_mints_a_new_id():
+def test_changing_join_to_separate_removes_the_link_and_nothing_else():
     s = Study().run(_lawrences())
     s.decide("l|n", "join:l|neil")
     s.run()
+    joined = dict(s.id)
     s.decide("l|n", "separate")
     s.run()
-    assert s.id[N] and s.id[N] not in (s.id[NEIL], s.id[NIGEL])
+    assert s.id == joined and s.links == []
+    assert len({s.person(k) for k in (N, NEIL, NIGEL)}) == 3
 
 
 def test_join_to_an_unresolved_cluster_waits():
@@ -145,12 +159,12 @@ def test_stale_decision_keeps_old_papers_and_reports_new_ones():
     s.decide("l|n", "join:l|neil")
     s.run()
     s.run(_lawrences(n_papers=("v2/c", "v9/new")))
-    assert s.id[N] == s.id[NEIL] and s.why[N] == "kept"
+    assert s.person(N) == s.person(NEIL) and s.why[N] == "kept"
     assert s.id[("l|n", "v9/new")] == "" and s.why[("l|n", "v9/new")] == "stale"
     assert ("stale", "l|n") in s.issues()
     s.decide("l|n", "join:l|neil")
     s.run()
-    assert s.id[("l|n", "v9/new")] == s.id[NEIL]
+    assert s.id[("l|n", "v9/new")] == s.id[N] and s.person(N) == s.person(NEIL)
 
 
 def test_stale_decision_never_applied_before_assigns_nothing():
@@ -173,19 +187,40 @@ def test_decision_whose_cluster_has_gone_is_kept_and_reported():
     assert ("orphaned", "l|n") in s.issues()
 
 
-def test_confirming_two_ids_merges_them_with_a_successor_and_can_be_undone():
+def _two_then_one():
+    """Two IDs that a later volume puts in one cluster."""
     s = Study().run({"l|neil": ("high", {"l|neil": ["v1/a"]}, ()), "l|neil d": ("high", {"l|neil d": ["v1/b"]}, ())})
-    before = dict(s.id)
-    s.run({"l|neil d": ("medium", {"l|neil d": ["v1/b"], "l|neil": ["v1/a"]}, ())})
-    s.decide("l|neil d", "confirm")
+    return s, dict(s.id), {"l|neil d": ("medium", {"l|neil d": ["v1/b"], "l|neil": ["v1/a"]}, ())}
+
+
+def test_a_merge_is_a_link_that_moves_nothing_and_can_be_undone():
+    s, before, spec = _two_then_one()
+    s.run(spec).decide("l|neil d", "confirm")
     s.run()
-    survivor, retired = before[("l|neil d", "v1/b")], before[NEIL]
-    assert set(s.id.values()) == {survivor}
-    assert (s.author(retired)["status"], s.author(retired)["successor"]) == ("merged", survivor)
-    s.decisions.clear()
+    assert s.id == before and len({s.person(k) for k in before}) == 1
+    assert {a["status"] for a in s.authors} == {"active"} and s.out["n_authors"] == 2 and s.out["n_people"] == 1
     s.decisions["l|neil d"] = ("undecided", "")
     s.run()
-    assert s.id == before and s.author(retired)["status"] == "active"
+    assert s.id == before and s.links == [] and s.out["n_people"] == 2
+
+
+def test_papers_added_after_a_merge_go_back_with_their_own_name():
+    s, before, spec = _two_then_one()
+    s.run(spec).decide("l|neil d", "confirm")
+    s.run()
+    spec = {"l|neil d": ("medium", {"l|neil d": ["v1/b", "v9/d"], "l|neil": ["v1/a", "v9/n"]}, ())}
+    s.run(spec).decide("l|neil d", "confirm")
+    s.run()
+    assert s.id[("l|neil", "v9/n")] == before[NEIL] and s.id[("l|neil d", "v9/d")] == before[("l|neil d", "v1/b")]
+
+
+def test_the_main_id_is_the_first_given_and_does_not_change():
+    s = Study().run({"l|neil": ("high", {"l|neil": ["v1/a"]}, ())}, on="2026-01-01")
+    first = s.id[NEIL]
+    spec = {"l|neil": ("high", {"l|neil": ["v1/a"]}, ()), "l|neil d": ("high", {"l|neil d": ["v2/b", "v2/c", "v2/d"]}, ())}
+    s.run(spec, on="2027-01-01")
+    s.run({"l|neil d": ("medium", {"l|neil d": ["v2/b", "v2/c", "v2/d"], "l|neil": ["v1/a"]}, ())}).decide("l|neil d", "confirm")
+    assert s.run(on="2027-02-01").person(("l|neil d", "v2/b")) == first
 
 
 def test_split_forms_leaves_the_id_with_its_founder():
@@ -230,17 +265,23 @@ def _candidates(rows):
 
 def _resolve(c, previous=None):
     return resolve_authors(c["appearance_ids"], c["cluster_ids"], c["appearance_forms"], c["appearance_places"],
-                           c["appearance_names"], c["clusters"], previous_authors=previous, on_date="2026-12-27")
+                           c["appearance_names"], c["clusters"], c["shared_titles"], on_date="2026-12-27",
+                           **_previous(previous))
+
+
+def _by_appearance(out, column):
+    at = {a[0]: value for a, value in zip(out["authorships"], out[column])}
+    return [at[s] for s in out["authorship_ids"]]
 
 
 def test_paper_order_within_a_volume_does_not_matter():
     rows = [("v1", 1, "ann07a", "Ann", "alpha"), ("v1", 2, "bob07a", "Bob", "beta")]
     first = _candidates(rows)
     out = _resolve(first)
-    ids = dict(zip(first["appearance_names"], out["author_ids"]))
+    ids = dict(zip(first["appearance_names"], _by_appearance(out, "author_ids")))
     moved = _candidates([("v1", 1, "new07a", "Cat", "gamma"), ("v1", 2, *rows[0][2:]), ("v1", 3, *rows[1][2:])])
-    again = _resolve(moved, out["authors"])
-    now = dict(zip(moved["appearance_names"], again["author_ids"]))
+    again = _resolve(moved, out)
+    now = dict(zip(moved["appearance_names"], _by_appearance(again, "author_ids")))
     assert {k: now[k] for k in ids} == ids
     assert now["Cat gamma"] not in ids.values()
 
@@ -248,8 +289,8 @@ def test_paper_order_within_a_volume_does_not_matter():
 def test_one_name_twice_on_a_paper_is_left_unresolved():
     rows = [("v1", 1, "wang07a", "Wei", "wang"), ("v1", 1, "wang07a", "Wei", "wang"), ("v1", 2, "li07a", "Wei", "wang")]
     out = _resolve(_candidates(rows))
-    assert out["attributions"][:2] == ["same_name_on_paper"] * 2
-    assert out["attributions"][2] == "auto"
+    assert _by_appearance(out, "attributions") == ["same_name_on_paper"] * 2 + ["cluster"]
+    assert len(set(out["authorship_ids"])) == 3
 
 
 def test_no_id_is_minted_for_a_cluster_with_nothing_to_attach():

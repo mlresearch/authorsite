@@ -10,6 +10,10 @@ from _compute.authors import mint_id, resolve_authors
 from _compute.review import evidence_fingerprint
 
 
+def _previous(out):
+    return {f"previous_{k}": json.loads(json.dumps(out[k])) if out else None for k in ("authorships", "authors", "links")}
+
+
 class Study:
     """Clusters ``{id: (band, [(form, place, person), ...])}``, resolved run after run.
 
@@ -18,7 +22,7 @@ class Study:
     """
 
     def __init__(self):
-        self.authors, self.decisions, self.names, self.orcids, self.paper_orcids = None, {}, {}, {}, {}
+        self.out, self.decisions, self.names, self.orcids, self.paper_orcids = {}, {}, {}, {}, {}
 
     def run(self, spec=None, on="2026-12-28", **kwargs):
         if spec is not None:
@@ -34,16 +38,18 @@ class Study:
         *cols, people = list(zip(*rows))
         pids = [p.lstrip("?") for p in people]
         self.out = resolve_authors(
-            *cols, clusters, list(self.decisions), [d[0] for d in self.decisions.values()],
-            [d[1] for d in self.decisions.values()], self.authors, on_date=on,
+            *cols, clusters, None, list(self.decisions), [d[0] for d in self.decisions.values()],
+            [d[1] for d in self.decisions.values()], on_date=on,
             matched_appearances=cols[0], matched_pids=pids,
             matched_people=[[p.lstrip("?"), self.names.get(p, p), self.orcids.get(p, []), p[0] == "?"]
                             for p in sorted({p for p in people if p})],
             paper_orcids=[[r[0], self.paper_orcids[r[3]]] for r in rows if r[3] in self.paper_orcids],
-            matched_release="r1", **kwargs)
-        self.authors = json.loads(json.dumps(self.out["authors"]))
-        self.id = {(r[2], r[3]): a for r, a in zip(rows, self.out["author_ids"])}
-        self.why = {(r[2], r[3]): a for r, a in zip(rows, self.out["attributions"])}
+            matched_release="r1", **_previous(self.out), **kwargs)
+        self.authors, self.links = self.out["authors"], self.out["links"]
+        at = {a[0]: k for k, a in enumerate(self.out["authorships"])}
+        found = [at[s] for s in self.out["authorship_ids"]]
+        self.id = {(r[2], r[3]): self.out["author_ids"][k] for r, k in zip(rows, found)}
+        self.why = {(r[2], r[3]): self.out["attributions"][k] for r, k in zip(rows, found)}
         return self
 
     def decide(self, cid, label):
@@ -55,6 +61,9 @@ class Study:
 
     def whys(self, form, *places):
         return [self.why[(form, p)] for p in places]
+
+    def person(self, form, place):
+        return self.author(self.id[(form, place)])["person"]
 
     def issues(self):
         return {(x["kind"], x["cluster_id"]) for x in self.out["issues"]}
@@ -123,20 +132,53 @@ def test_several_people_are_split_by_paper():
 
 # 3. One person in several clusters
 
-def test_compatible_names_are_joined_and_incompatible_ones_reported():
+def test_compatible_names_are_linked_and_incompatible_ones_reported():
     spec = {**_solo("l|neil d", ("v1/a", "P"), ("v1/b", "P")), **_solo("l|n", ("v2/c", "P"), band="ambiguous"),
             **_solo("m|neil", ("v3/d", "P"), band="high")}
     s = Study().run(spec)
-    assert s.id[("l|n", "v2/c")] == s.id[("l|neil d", "v1/a")] == mint_id("l|neil d")
-    assert s.id[("m|neil", "v3/d")] not in ("", s.id[("l|n", "v2/c")])
+    assert s.id[("l|neil d", "v1/a")] == mint_id("l|neil d") and s.id[("l|n", "v2/c")] == mint_id("l|n")
+    assert s.person("l|n", "v2/c") == s.person("l|neil d", "v1/a") == mint_id("l|neil d")
+    assert s.person("m|neil", "v3/d") == s.id[("m|neil", "v3/d")]
     assert s.issues() == {("dblp_two_names", "l|neil d")}
+
+
+@pytest.mark.parametrize("a, b, numbered, shared, linked", [
+    ("jebara|tony", "tony|jebara", False, False, True),       # swapped
+    ("gool|luc van", "vangool|luc", False, False, True),      # split differently
+    ("xu|xingyu", "xingyu|xu", True, False, False),           # DBLP knows namesakes
+    ("xu|xingyu", "xingyu|xu", True, True, True),
+    ("chen|zhuoyuan", "chen|zhouyuan", False, False, False),  # transposed
+    ("indyk|piotr", "indyk|pitor", False, True, True),
+    ("tarlow|daniel", "tarlow|danny", False, True, False),    # a nickname is for a reviewer
+])
+def test_names_with_the_same_letters(a, b, numbered, shared, linked):
+    s = Study()
+    s.names["P"] = "Some Name 0001" if numbered else "Some Name"
+    s.run({**_solo(a, ("v1/a", "P")), **_solo(b, ("v2/b", "P")),
+           **_solo("k|kim", ("v1/a", "K"), ("v2/b" if shared else "v3/c", "K"))})
+    assert (s.person(a, "v1/a") == s.person(b, "v2/b")) is linked
+    assert s.id[(a, "v1/a")] != s.id[(b, "v2/b")]
+    assert s.issues() == (set() if linked else {("dblp_two_names", min(a, b))})
+
+
+def test_every_spelling_an_id_holds_counts_not_only_those_dblp_matched():
+    s = Study().run({"b|rianne van den": ("high", [("b|rianne", "v1/a", "P"), ("b|rianne van den", "v1/b", "")]),
+                     **_solo("vandenb|rianne", ("v2/c", "P")), **_solo("k|kim", ("v1/a", ""), ("v1/b", ""))})
+    assert s.person("vandenb|rianne", "v2/c") == s.person("b|rianne", "v1/a") and s.issues() == set()
+
+
+def test_two_authors_with_one_name_on_a_paper_are_told_apart_by_dblp():
+    s = Study().run({"w|wei": ("high", [("w|wei", "v1/a", "P"), ("w|wei", "v1/a", "Q"), ("w|wei", "v1/b", "P")])})
+    assert sorted(s.out["attributions"]) == ["dblp"] * 3 and s.out["n_authors"] == 2
+    s = Study().run({"w|wei": ("high", [("w|wei", "v1/a", ""), ("w|wei", "v1/a", ""), ("w|wei", "v1/b", "P")])})
+    assert sorted(s.out["attributions"]) == ["dblp", "same_name_on_paper", "same_name_on_paper"]
 
 
 # 4 and 5. No data, or DBLP is unsure
 
 def test_no_data_leaves_the_clustering_to_decide():
     s = Study().run({**_solo("a|ann", ("v1/a", ""), band="high"), **_solo("b|bob", ("v1/b", ""))})
-    assert s.why == {("a|ann", "v1/a"): "auto", ("b|bob", "v1/b"): "not_reviewed"}
+    assert s.why == {("a|ann", "v1/a"): "cluster", ("b|bob", "v1/b"): "not_reviewed"}
 
 
 def test_an_ambiguous_page_settles_nothing():
@@ -144,7 +186,7 @@ def test_an_ambiguous_page_settles_nothing():
                      **_solo("b|bob", ("v1/b", "?X"), ("v1/c", "?X"), band="high"),
                      **_solo("c|cat", ("v1/d", "?X")),
                      **_solo("d|dan", ("v1/e", "P"), ("v1/f", "?X"), ("v1/g", ""), band="high")})
-    assert s.why[("a|ann", "v1/a")] == "auto"  # high, one paper
+    assert s.why[("a|ann", "v1/a")] == "cluster"  # high, one paper
     assert s.whys("b|bob", "v1/b", "v1/c") + s.whys("c|cat", "v1/d") == ["dblp_unsure"] * 3
     assert s.whys("d|dan", "v1/e", "v1/f", "v1/g") == ["dblp", "dblp_unsure", "dblp_unsure"]
 
@@ -153,8 +195,10 @@ def test_an_ambiguous_page_settles_nothing():
 
 def test_a_confirmed_cluster_stands_against_dblp_and_is_reported():
     s = Study().run(_solo("w|wei", ("v1/a", "P"), ("v1/b", "Q")))
+    before = dict(s.id)
     s.decide("w|wei", "confirm").run()
-    assert len(set(s.id.values())) == 1 and set(s.why.values()) == {"human"}
+    assert s.id == before and set(s.why.values()) == {"human"}
+    assert s.person("w|wei", "v1/a") == s.person("w|wei", "v1/b")
     assert ("dblp_disagrees", "w|wei") in s.issues()
 
 
@@ -168,9 +212,9 @@ def test_other_decisions_dblp_disagrees_with_are_reported():
     assert s.id[("m|a b", "v1/d")] != s.id[("m|a", "v1/e")]
     assert {("dblp_disagrees", "l|n"), ("dblp_disagrees", "m|a b")} <= s.issues()
     s.decide("l|n", "join:l|nigel").run()
-    assert s.id[("l|n", "v2/c")] == s.id[("l|nigel", "v1/b")] and ("dblp_disagrees", "l|n") in s.issues()
+    assert s.person("l|n", "v2/c") == s.person("l|nigel", "v1/b") and ("dblp_disagrees", "l|n") in s.issues()
     s.decide("l|n", "join:l|neil").run()
-    assert s.id[("l|n", "v2/c")] == s.id[("l|neil", "v1/a")] and ("dblp_disagrees", "l|n") not in s.issues()
+    assert s.person("l|n", "v2/c") == s.person("l|neil", "v1/a") and ("dblp_disagrees", "l|n") not in s.issues()
 
 
 @pytest.mark.parametrize("label, why", [("homonym", "homonym"), ("defer", "deferred")])
@@ -180,21 +224,20 @@ def test_dblp_does_not_settle_what_a_reviewer_set_aside(label, why):
     assert set(s.why.values()) == {why} and set(s.id.values()) == {""}
 
 
-def test_an_undecided_cluster_joins_the_id_a_reviewer_confirmed():
+def test_an_undecided_cluster_is_linked_to_the_id_a_reviewer_confirmed():
     spec = {**_solo("l|neil d", ("v1/a", "P")), **_solo("l|n", ("v2/c", "P"), band="ambiguous")}
     s = Study()
     s.run({"l|neil d": spec["l|neil d"]}).decide("l|neil d", "confirm")
     s.run(spec)
-    assert s.id[("l|n", "v2/c")] == s.id[("l|neil d", "v1/a")] and s.issues() == set()
+    assert s.person("l|n", "v2/c") == s.person("l|neil d", "v1/a") and s.issues() == set()
 
 
 # IDs do not move
 
 def test_a_rerun_is_identical():
     s = Study().run({**_four_of_five(), **_solo("k|kim", ("v1/a", "K"), ("v1/b", "J"), ("v1/z", "?X"))})
-    first, ids, why = s.authors, s.id, s.why
-    s.run(on="2030-01-01")
-    assert (s.authors, s.id, s.why) == (first, ids, why)
+    first = s.out
+    assert s.run(on="2030-01-01").out == first
 
 
 def test_a_paper_dblp_moves_keeps_its_id_and_is_reported():
@@ -229,13 +272,37 @@ def test_dblp_catching_up_with_a_clustered_author_keeps_the_id():
     assert s.why[("a|ann", "v1/a")] == "dblp"
 
 
-def test_dblp_does_not_merge_two_ids_already_given():
+def test_dblp_proposes_but_does_not_link_two_ids_already_given():
     s = Study().run({**_solo("l|neil", ("v1/a", ""), band="high"), **_solo("l|neil d", ("v1/b", ""), band="high")})
     before = dict(s.id)
     s.run({**_solo("l|neil", ("v1/a", "P"), ("v9/new", "P"), band="high"), **_solo("l|neil d", ("v1/b", "P"), band="high")})
-    assert {k: s.id[k] for k in before} == before
-    assert s.id[("l|neil", "v9/new")] == "" and s.why[("l|neil", "v9/new")] == "conflict"
-    assert "conflict" in {k for k, _ in s.issues()}
+    assert {k: s.id[k] for k in before} == before and s.links == []
+    assert s.id[("l|neil", "v9/new")] == before[("l|neil", "v1/a")]
+    assert s.issues() == {("link_proposed", "l|neil")}
+
+
+def test_a_new_id_does_not_bridge_two_that_were_already_given():
+    s = Study().run({**_solo("l|neil a", ("v1/a", "P"), band="high"), **_solo("l|neil b", ("v1/b", "P"), band="high")})
+    assert s.links == [] and s.issues() == {("dblp_two_names", "l|neil a")}
+    s.run({**s.spec, **_solo("l|neil", ("v9/new", "P"), band="high")})
+    assert len(s.links) == 1 and s.out["n_people"] == 2 and ("link_proposed", "l|neil") in s.issues()
+
+
+def test_a_link_dblp_no_longer_supports_stands_and_is_reported():
+    spec = {**_solo("jebara|tony", ("v1/a", "P")), **_solo("tony|jebara", ("v2/b", "P"))}
+    s = Study().run(spec)
+    links = s.links
+    s.run({**spec, **_solo("tony|jebara", ("v2/b", "Q"))})
+    assert s.links == links and len(links) == 1 and "link_unsupported" in {k for k, _ in s.issues()}
+
+
+def test_correcting_a_name_in_its_volume_keeps_both_ids():
+    s = Study().run({**_solo("jebara|tony", ("v1/a", "P"), ("v1/b", "P")), **_solo("tony|jebara", ("v2/c", "P"))})
+    was, people = dict(s.id), s.out["n_people"]
+    s.run(_solo("jebara|tony", ("v1/a", "P"), ("v1/b", "P"), ("v2/c", "P")))
+    assert s.id[("jebara|tony", "v2/c")] == was[("tony|jebara", "v2/c")]
+    assert s.out["n_people"] == people == 1 and s.issues() == set()
+    assert {a["status"] for a in s.authors} == {"active"}
 
 
 def test_a_new_person_does_not_take_an_id_held_by_an_unmatched_paper():

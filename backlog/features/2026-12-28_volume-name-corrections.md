@@ -33,6 +33,8 @@ v245 has 136 of the first kind, v267 has 56, v157 35 and v189 33. The name revie
 
 A further 321 author appearances match no DBLP author although DBLP has the paper. Many of the ones looked at are misspellings on one side.
 
+Two other faults turned up while testing the author IDs: v316 lists one of its editors twice, and v229 lists one paper twice (`rana23a`). 17 ids are used by two entries in the same volume, and these should be checked for other repeated papers.
+
 ## Acceptance Criteria
 
 - [ ] `07_name_forms` flags names whose word order or letters differ from DBLP's on the same paper, and shows DBLP's version as a suggestion

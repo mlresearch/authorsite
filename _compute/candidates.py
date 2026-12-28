@@ -121,6 +121,7 @@ def _coauthor_components(papers: Dict[str, set], min_papers: int) -> int:
             "group_names": "sequence",
             "edits": "sequence",
             "pdfs": "sequence",
+            "titles": "sequence",
         },
         outputs={
             "appearance_ids": "sequence",
@@ -129,6 +130,7 @@ def _coauthor_components(papers: Dict[str, set], min_papers: int) -> int:
             "appearance_places": "sequence",
             "appearance_names": "sequence",
             "clusters": "sequence",
+            "shared_titles": "mapping",
             "n_appearances": "int",
             "n_clusters": "int",
             "band_counts": "mapping",
@@ -155,6 +157,7 @@ def author_candidates(
     group_names: Sequence[Any] = (),
     edits: Sequence[Any] = (),
     pdfs: Sequence[Any] = (),
+    titles: Sequence[Any] = (),
 ) -> Dict[str, Any]:
     """Return a cluster id for every appearance and one summary record per cluster.
 
@@ -173,8 +176,9 @@ def author_candidates(
     parallel to ``appearance_ids``: the name form (empty when unblocked or a
     group), where it was published (``v1/a07a`` for an author,
     ``v1/#editors`` for an editor) and the normalised name. ``15_authors``
-    keys its stored identities on form and place, which survive a change of
-    paper order within a volume.
+    gives each author on each paper a permanent ID from these. A place that two
+    papers of a volume share does not tell them apart, so ``shared_titles``
+    gives those papers' titles.
     """
     appearances = [str(a) for a in appearances]
     papers = [str(p) for p in papers]
@@ -206,6 +210,10 @@ def author_candidates(
     group_names = _column(group_names, "group_names")
     edits = _column(edits, "edits")
     pdfs = _column(pdfs, "pdfs")
+    titles = _column(titles, "titles")
+    at_place = Counter(paper_path.values())
+    shared_titles = {papers[i]: titles[i] for i in range(n)
+                     if titles[i] and at_place[paper_path.get(papers[i], "")] > 1}
     paper_links: Dict[str, Tuple[str, str]] = {}
     for i in range(n):
         paper_links.setdefault(papers[i], (edits[i], pdfs[i]))
@@ -370,6 +378,7 @@ def author_candidates(
             for i in range(n)],
         "appearance_names": name_norms,
         "clusters": clusters,
+        "shared_titles": shared_titles,
         "n_appearances": n,
         "n_clusters": len(clusters),
         "band_counts": {b: bands.get(b, 0) for b in _BAND_ORDER},
