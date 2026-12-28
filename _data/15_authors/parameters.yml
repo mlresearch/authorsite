@@ -1,3 +1,4 @@
 - index: pmlr-v1
   accept_bands:
   - high
+  min_dblp_coverage: 0.8

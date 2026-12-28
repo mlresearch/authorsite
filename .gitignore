@@ -88,3 +88,4 @@ _data/corpus/*
 !_data/corpus/decisions.yml
 !_data/corpus/name_fixes.yml
 !_data/corpus/group_notes.yml
+!_data/corpus/dblp_status.yml

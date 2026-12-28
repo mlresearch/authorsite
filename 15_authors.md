@@ -1,25 +1,29 @@
 ---
 layout: referia
-permalink: /13_authors/
+permalink: /15_authors/
 # =============================================================================
-# PMLR author database — 13 stable author IDs
+# PMLR author database — 15 stable author IDs
 # =============================================================================
 #
 # Stores
 # ------
 #   inherit       06_review.md, same grain (review_queue.json.gz joined with
 #                 the decisions in decisions.yml, by cluster_id)
-#   constants     _data/corpus/candidates.json.gz (the corpus row written by
-#                 04_candidates, read only)
-#   parameters    _data/13_authors/parameters.yml (select pmlr-v1)
-#   output        _data/corpus/authors.json.gz (one corpus row; the ID
-#                 registry and the appearance-to-ID map)
+#   constants     _data/corpus/candidates.json.gz and
+#                 _data/corpus/dblp_matches.json.gz (the corpus rows written
+#                 by 04_candidates and 14_dblp_match, read only)
+#   parameters    _data/15_authors/parameters.yml (select pmlr-v1)
+#   output        _data/corpus/authors.json.gz (one corpus row: authorships,
+#                 authors, and links between authors who are one person)
 #
-# resolve_authors gives an ID to every cluster in accept_bands and to every
-# cluster a reviewer has decided. Anything else is left unresolved with a
-# reason. The function is given the registry this stage saved last time
-# (previous_authors), as 06_review is given its earlier stamps, so an ID is
-# stored, not recomputed, and later volumes do not move it. Accepting a band
+# resolve_authors takes the reviewer's decision first, then DBLP's evidence
+# (CIP-0002), then the clustering: a cluster DBLP says nothing about gets an
+# ID if its band is in accept_bands. Anything else is left unresolved with a
+# reason. The function is given what this stage saved last time (previous_*),
+# as 06_review is given its earlier stamps, so an ID is stored, not
+# recomputed. An authorship (one author on one paper) has a permanent ID and
+# is what an author is attached to, so a corrected name moves nothing. Two
+# authors who are one person are linked, not merged. Accepting a band
 # is one way: taking it out of accept_bands later stops new IDs but keeps the
 # ones already given.
 # =============================================================================
@@ -31,7 +35,7 @@ description: >
   IDs and write the registry and the appearance map to
   _data/corpus/authors.json.gz.
 date: 2026-12-27
-seq: 14
+seq: 16
 
 inherit:
   directory: .
@@ -50,16 +54,24 @@ display:
   list_paging: append
 
 constants:
-  type: json
-  filename: candidates.json.gz
-  directory: _data/corpus
-  compress: gzip
-  index: Name
-  select: corpus
+  type: hstack
+  specifications:
+    - type: json
+      filename: candidates.json.gz
+      directory: _data/corpus
+      compress: gzip
+      index: Name
+      select: corpus
+    - type: json
+      filename: dblp_matches.json.gz
+      directory: _data/corpus
+      compress: gzip
+      index: Name
+      select: corpus
 
 parameters:
   type: yaml
-  directory: _data/13_authors
+  directory: _data/15_authors
   filename: parameters.yml
   index: index
   select: pmlr-v1
@@ -73,12 +85,17 @@ output:
   select: corpus
   strict_columns: false
   columns:
+    - authorships
     - authors
+    - links
     - mapped_appearances
+    - authorship_ids
     - author_ids
     - attributions
     - issues
+    - n_authorships
     - n_authors
+    - n_people
     - n_resolved
     - n_unresolved
     - attribution_counts
@@ -90,11 +107,13 @@ viewer:
       ## Access / Assess / Address
 
       **Access.** The clusters from `04_candidates`, the decisions from
-      `06_review` and the IDs this stage has already given.
+      `06_review`, DBLP's signatures from `14_dblp_match` and the IDs this
+      stage has already given.
 
-      **Assess.** A cluster in an accepted band, or one a reviewer has
-      decided, is one author. An ID already given stays where it is unless
-      a decision moves it.
+      **Assess.** A reviewer's decision comes first. Otherwise DBLP says
+      who signed each paper it has. Where DBLP says nothing, a cluster in an
+      accepted band is one author. An ID already given stays where it is
+      unless a decision moves it.
 
       **Address.** **Resolve authors**, then **Save** to write one corpus
       row to `_data/corpus/authors.json.gz`. To change an identity, change
@@ -110,10 +129,11 @@ viewer:
       ## Authors
 
       {% if n_authors %}
-      {{ n_authors }} authors hold {{ n_resolved }} appearances;
-      {{ n_unresolved }} appearances are unresolved.
+      {{ n_people }} people, under {{ n_authors }} author IDs, hold
+      {{ n_resolved }} of {{ n_authorships }} authorships.
+      {{ n_unresolved }} are unresolved.
 
-      | Appearances settled by | Count |
+      | Authorships settled by | Count |
       |---|---|
       {% for c in attribution_counts %}| {{ c[0] }} | {{ c[1] }} |
       {% endfor %}
@@ -145,12 +165,17 @@ review:
       compute:
         function: resolve_authors
         field:
+          - authorships
           - authors
+          - links
           - mapped_appearances
+          - authorship_ids
           - author_ids
           - attributions
           - issues
+          - n_authorships
           - n_authors
+          - n_people
           - n_resolved
           - n_unresolved
           - attribution_counts
@@ -168,8 +193,17 @@ review:
           appearance_places: appearance_places
           appearance_names: appearance_names
           clusters: clusters
+          shared_titles: shared_titles
+          previous_authorships: authorships
           previous_authors: authors
+          previous_links: links
           accept_bands: accept_bands
+          matched_appearances: matched_appearances
+          matched_pids: matched_pids
+          matched_people: matched_people
+          paper_orcids: paper_orcids
+          matched_release: matched_release
+          min_dblp_coverage: min_dblp_coverage
 
   - type: SaveButton
 ---

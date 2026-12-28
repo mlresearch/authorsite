@@ -69,6 +69,7 @@ output:
     - appearance_places
     - appearance_names
     - clusters
+    - shared_titles
     - n_appearances
     - n_clusters
     - band_counts
@@ -132,6 +133,7 @@ review:
           - appearance_places
           - appearance_names
           - clusters
+          - shared_titles
           - n_appearances
           - n_clusters
           - band_counts
@@ -150,6 +152,7 @@ review:
           group_names: group_name
           edits: edit
           pdfs: PDF
+          titles: title
         row_args:
           min_shared_coauthors: min_shared_coauthors
           editor_coauthors: editor_coauthors

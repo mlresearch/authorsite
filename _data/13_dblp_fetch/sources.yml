@@ -1,0 +1,4 @@
+# Where 13_dblp_fetch takes its snapshot from. Read only.
+- source: dblp
+  endpoint: https://sparql.dblp.org/sparql
+  licence: CC0-1.0
