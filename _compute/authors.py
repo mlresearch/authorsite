@@ -34,7 +34,7 @@ from typing import Any, Container, Dict, Iterable, List, Optional, Sequence, Set
 from _compute._candidate import Spec, candidate, clean_str, is_missing_scalar
 from _compute.authorships import EDITORS, Authorship, identify_authorships, opaque_id, renamed
 from _compute.dblp_rules import Evidence, apply_dblp, disagreement, pick
-from _compute.links import REVIEWER, Links, Pair, People, pair
+from _compute.links import REVIEWER, Links, Pair, People, main_id, pair
 from _compute.review import UNDECIDED, evidence_fingerprint
 
 Human = Tuple[str, str, str]  # (author ID, cluster, decision)
@@ -514,9 +514,6 @@ def _author_records(
     for aid in registry.new:
         registry.meta[aid]["founded_with"] = len(rows[aid])
 
-    def main(aid: str) -> str:
-        return min(people.of(aid), key=lambda x: (registry.meta[x]["minted_on"], -registry.meta[x]["founded_with"], x))
-
     records: List[Dict[str, Any]] = []
     for aid, meta in sorted(registry.meta.items()):
         mine = rows.get(aid, [])
@@ -536,7 +533,7 @@ def _author_records(
         written = [authorships[k] for k in mine if not authorships[k].paper.endswith(EDITORS)]
         records.append({
             "author_id": aid,
-            "person": main(aid),
+            "person": main_id(people.of(aid), registry.meta),
             "name": name,
             "variants": variants,
             "status": status,

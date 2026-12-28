@@ -7,12 +7,17 @@ changes no attribution, so removing it restores exactly what was there.
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Any, Dict, Iterable, List, Set, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Set, Tuple
 
 from _compute._candidate import is_missing_scalar
 
 Pair = Tuple[str, str]
 REVIEWER = "reviewer:"
+
+
+def main_id(aids: Iterable[str], meta: Mapping[str, Mapping[str, Any]]) -> str:
+    """The ID shown for a person: the first given, or the one that started with more authorships."""
+    return min(aids, key=lambda x: (meta[x]["minted_on"], -meta[x]["founded_with"], x))
 
 
 def pair(a: str, b: str) -> Pair:
